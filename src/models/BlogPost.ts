@@ -21,12 +21,23 @@ export const blogPostSchema = z.object({
   heroImageCreditUrl: z.string(),
 })
 
-type BlogPost = z.infer<typeof blogPostSchema>
+export interface BlogPostData {
+  title: string
+  date: string
+  visible: boolean
+  excerpt: string
+  heroImageUrl: string
+  heroVideoUrl?: string
+  heroImageCreditUrl: string
+  author: Author
+}
 
-export type BlogPostPreview = Pick<BlogPost, 'title' | 'heroImageUrl'> & {
+export interface BlogPostPreview {
   id: string
+  title: string
   date: string
   author: Author
+  heroImageUrl: string
 }
 
 export const getBlogPostPreviews = async (): Promise<BlogPostPreview[]> => {

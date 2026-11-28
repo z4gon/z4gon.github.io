@@ -52,19 +52,18 @@ export const projectSchema = z.object({
   youtubeVideoIds: z.array(z.string()).optional(),
 })
 
-type Project = z.infer<typeof projectSchema>
-
-export type ProjectPreview = Pick<
-  Project,
-  | 'title'
-  | 'tags'
-  | 'technology'
-  | 'category'
-  | 'subtitle'
-  | 'details'
-  | 'thumbnailUrl'
-  | 'priority'
-> & { id: string; matchedTexts?: string[] }
+export interface ProjectPreview {
+  id: string
+  title: string
+  tags: Tag[]
+  technology?: Technology
+  category: Category
+  subtitle: string
+  details: string[]
+  thumbnailUrl: string
+  priority: number
+  matchedTexts?: string[]
+}
 
 export const getProjectPreviews = async (): Promise<ProjectPreview[]> => {
   const entries = await getCollection('projects')

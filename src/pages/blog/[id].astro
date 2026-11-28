@@ -30,7 +30,7 @@ const author = await getAuthor(entry.data.author)
   <Page>
     <Container wide={false}>
       <Spacer amount="xl" />
-      <Post post={{ id: entry.id, ...entry.data, author }}>
+      <Post post={{ ...entry.data, author }}>
         <Content />
       </Post>
       <Spacer amount="xl" />
