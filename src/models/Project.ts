@@ -52,6 +52,8 @@ export const projectSchema = z.object({
   youtubeVideoIds: z.array(z.string()).optional(),
 })
 
+export type ProjectData = z.infer<typeof projectSchema>
+
 export interface ProjectPreview {
   id: string
   title: string
