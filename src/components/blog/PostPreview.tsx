@@ -1,5 +1,4 @@
 import type { BlogPostPreview } from '../../models/BlogPost'
-import { authors } from '../../config'
 import DateTag from '../DateTag'
 import Link from '../link/Link'
 import Avatar from './Avatar'
@@ -14,8 +13,6 @@ const PostPreview = ({
   author,
   id,
 }: PostPreviewProps) => {
-  const authorData = authors[author]
-
   return (
     <section className={styles.postPreview}>
       <div className={styles.imageWrapper}>
@@ -31,11 +28,7 @@ const PostPreview = ({
           <Link href={`/blog/${id}`}>{title}</Link>
         </h3>
         <div className={styles.authorAndDate}>
-          <Avatar
-            name={authorData.name}
-            pictureUrl={authorData.pictureUrl}
-            small
-          />
+          <Avatar name={author.id} pictureUrl={author.pictureUrl} small />
           <DateTag dateIsoString={date} />
         </div>
       </div>

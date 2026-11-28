@@ -1,8 +1,6 @@
 import { defineCollection } from 'astro:content'
-import {
-  glob,
-  // , file
-} from 'astro/loaders'
+import { file, glob } from 'astro/loaders'
+import { authorSchema } from './models/Author'
 import { blogPostSchema } from './models/BlogPost'
 import { projectSchema } from './models/Project'
 
@@ -21,4 +19,10 @@ const projects = defineCollection({
   schema: projectSchema,
 })
 
-export const collections = { blog, projects }
+// Entry ids are usernames, the value of blog posts' `author` field
+const authors = defineCollection({
+  loader: file('src/content/authors/authors.json'),
+  schema: authorSchema,
+})
+
+export const collections = { blog, projects, authors }

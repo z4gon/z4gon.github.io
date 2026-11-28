@@ -1,14 +1,17 @@
-import { getCollection } from 'astro:content'
+import { getCollection, reference } from 'astro:content'
 import { z } from 'astro/zod'
+import { type Author, getAuthor } from './Author'
 
-// Frontmatter; collection ids come from file names, and author is a username.
+// Frontmatter; collection ids come from file names.
 // Markdown lives in the entry body, so no schema field is needed for it
 export const blogPostSchema = z.object({
   title: z.string(),
   date: z.string(),
   visible: z.boolean().default(true),
 
-  author: z.string(),
+  // Reference into the `authors` collection by username (the entry id)
+  // https://docs.astro.build/en/guides/content-collections/#defining-collection-references
+  author: reference('authors'),
 
   excerpt: z.string(),
 
@@ -23,20 +26,21 @@ type BlogPost = z.infer<typeof blogPostSchema>
 export type BlogPostPreview = Pick<BlogPost, 'title' | 'heroImageUrl'> & {
   id: string
   date: string
-  author: string
+  author: Author
 }
 
 export const getBlogPostPreviews = async (): Promise<BlogPostPreview[]> => {
   const entries = await getCollection('blog')
 
-  return entries
-    .filter(({ data }) => data.visible)
-    .map(({ id, data }) => ({
-      id,
-      title: data.title,
-      author: data.author,
-      date: data.date,
-      heroImageUrl: data.heroImageUrl,
-    }))
-    .sort((a, b) => b.date.localeCompare(a.date))
+  return Promise.all(
+    entries
+      .filter(({ data }) => data.visible)
+      .map(async ({ id, data }) => ({
+        id,
+        title: data.title,
+        author: await getAuthor(data.author),
+        date: data.date,
+        heroImageUrl: data.heroImageUrl,
+      })),
+  ).then((previews) => previews.sort((a, b) => b.date.localeCompare(a.date)))
 }

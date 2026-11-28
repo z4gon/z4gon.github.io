@@ -1,4 +1,5 @@
 import type { ComponentChildren } from 'preact'
+import type { Author } from '../../models/Author'
 import PostHeader from './PostHeader'
 import styles from './Post.module.scss'
 
@@ -6,7 +7,7 @@ interface BlogPostData {
   id: string
   title: string
   date: string
-  author: string
+  author: Author
   excerpt: string
   heroImageUrl: string
   heroImageCreditUrl: string
