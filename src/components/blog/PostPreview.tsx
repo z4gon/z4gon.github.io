@@ -28,7 +28,7 @@ const PostPreview = ({
           <Link href={`/blog/${id}`}>{title}</Link>
         </h3>
         <div className={styles.authorAndDate}>
-          <Avatar name={author.id} pictureUrl={author.pictureUrl} small />
+          <Avatar username={author.id} pictureUrl={author.pictureUrl} small />
           <DateTag dateIsoString={date} />
         </div>
       </div>

@@ -28,7 +28,7 @@ const PostHeader = ({
     <div className={styles.postHeader}>
       <PostTitle>{title}</PostTitle>
       <div className={styles.authorAndDate}>
-        <Avatar name={author.id} pictureUrl={author.pictureUrl} />
+        <Avatar username={author.id} pictureUrl={author.pictureUrl} />
         <DateTag dateIsoString={date} includeDay />
       </div>
       {excerpt && <p className={styles.excerpt}>{excerpt}</p>}
