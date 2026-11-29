@@ -54,33 +54,35 @@ export const projectSchema = z.object({
 
 export type ProjectData = z.infer<typeof projectSchema>
 
-export interface ProjectPreview {
-  id: string
-  title: string
-  tags: Tag[]
-  technology?: Technology
-  category: Category
-  subtitle: string
-  details: string[]
-  thumbnailUrl: string
-  priority: number
-  matchedTexts?: string[]
-}
+export type ProjectPreview = { id: string; matchedTexts?: string[] } & Pick<
+  ProjectData,
+  | 'title'
+  | 'tags'
+  | 'technology'
+  | 'category'
+  | 'subtitle'
+  | 'details'
+  | 'thumbnailUrl'
+  | 'priority'
+>
 
 export const getProjectPreviews = async (): Promise<ProjectPreview[]> => {
   const entries = await getCollection('projects')
 
   return entries
-    .map(({ id, data }) => ({
-      id,
-      title: data.title,
-      tags: data.tags,
-      thumbnailUrl: data.thumbnailUrl,
-      technology: data.technology,
-      category: data.category,
-      subtitle: data.subtitle,
-      details: data.details,
-      priority: data.priority,
-    }))
+    .map(
+      ({ id, data }) =>
+        ({
+          id,
+          title: data.title,
+          tags: data.tags,
+          thumbnailUrl: data.thumbnailUrl,
+          technology: data.technology,
+          category: data.category,
+          subtitle: data.subtitle,
+          details: data.details,
+          priority: data.priority,
+        }) satisfies ProjectPreview,
+    )
     .sort((a, b) => a.priority - b.priority)
 }

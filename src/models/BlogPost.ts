@@ -21,24 +21,15 @@ export const blogPostSchema = z.object({
   heroImageCreditUrl: z.string(),
 })
 
-export interface BlogPostData {
-  title: string
-  date: string
-  visible: boolean
-  excerpt: string
-  heroImageUrl: string
-  heroVideoUrl?: string
-  heroImageCreditUrl: string
+// swap the author reference with an actual resolved author property
+export type BlogPostData = Omit<z.infer<typeof blogPostSchema>, 'author'> & {
   author: Author
 }
 
-export interface BlogPostPreview {
-  id: string
-  title: string
-  date: string
-  author: Author
-  heroImageUrl: string
-}
+export type BlogPostPreview = { id: string } & Pick<
+  BlogPostData,
+  'title' | 'date' | 'author' | 'heroImageUrl'
+>
 
 export const getBlogPostPreviews = async (): Promise<BlogPostPreview[]> => {
   const entries = await getCollection('blog')
@@ -46,12 +37,15 @@ export const getBlogPostPreviews = async (): Promise<BlogPostPreview[]> => {
   return Promise.all(
     entries
       .filter(({ data }) => data.visible)
-      .map(async ({ id, data }) => ({
-        id,
-        title: data.title,
-        author: await getAuthor(data.author),
-        date: data.date,
-        heroImageUrl: data.heroImageUrl,
-      })),
+      .map(
+        async ({ id, data }) =>
+          ({
+            id,
+            title: data.title,
+            author: await getAuthor(data.author),
+            date: data.date,
+            heroImageUrl: data.heroImageUrl,
+          }) satisfies BlogPostPreview,
+      ),
   ).then((previews) => previews.sort((a, b) => b.date.localeCompare(a.date)))
 }
