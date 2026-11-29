@@ -27,7 +27,10 @@ author: 'z4gon'
 
 ## Transform
 
-![Picture](/res/blog/metal-render-pipeline-part-6-transform-component-mesh-renderer/cover.jpg)
+<figure>
+  <img src="/res/blog/metal-render-pipeline-part-6-transform-component-mesh-renderer/cover.jpg" alt="Picture" />
+  <figcaption>Picture</figcaption>
+</figure>
 
 The **Transform** class will have information about **position**, **rotation** and **scale**.
 

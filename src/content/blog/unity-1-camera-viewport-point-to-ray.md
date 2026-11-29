@@ -64,7 +64,10 @@ private void PositionCorner(Vector2 viewportPoint, Transform corner)
 }
 ```
 
-![Picture](/res/blog/unity-1-camera-viewport-point-to-ray/3.jpg)
+<figure>
+  <img src="/res/blog/unity-1-camera-viewport-point-to-ray/3.jpg" alt="Picture" />
+  <figcaption>Picture</figcaption>
+</figure>
 
 ---
 
@@ -92,4 +95,7 @@ void OnDrawGizmos()
 }
 ```
 
-![Picture](/res/blog/unity-1-camera-viewport-point-to-ray/1.jpg)
+<figure>
+  <img src="/res/blog/unity-1-camera-viewport-point-to-ray/1.jpg" alt="Picture" />
+  <figcaption>Picture</figcaption>
+</figure>

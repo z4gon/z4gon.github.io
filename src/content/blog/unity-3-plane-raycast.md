@@ -91,4 +91,7 @@ public void OnPointerPosition(InputAction.CallbackContext context)
 }
 ```
 
-![Picture](/res/blog/unity-3-plane-raycast/1.jpg)
+<figure>
+  <img src="/res/blog/unity-3-plane-raycast/1.jpg" alt="Picture" />
+  <figcaption>Picture</figcaption>
+</figure>

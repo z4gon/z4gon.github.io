@@ -167,4 +167,7 @@ vertex FragmentData basic_vertex_shader(
 
 Pressing the keyboard arrows now moves the camera along the x and y coordinates.
 
-![Picture](/res/blog/metal-render-pipeline-part-10-camera-view-matrix/cover.jpg)
+<figure>
+  <img src="/res/blog/metal-render-pipeline-part-10-camera-view-matrix/cover.jpg" alt="Picture" />
+  <figcaption>Picture</figcaption>
+</figure>

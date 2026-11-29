@@ -38,9 +38,10 @@ struct Vertex {
 }
 ```
 
-![Picture](/res/blog/metal-render-pipeline-part-3-vertex-fragment-shaders/2.png)
-
-[Image Source 🔗](https://developer.apple.com/documentation/metal/using_a_render_pipeline_to_render_primitives)
+<figure>
+  <img src="/res/blog/metal-render-pipeline-part-3-vertex-fragment-shaders/2.png" alt="Picture" />
+  <figcaption>Fig. — <a href="https://developer.apple.com/documentation/metal/using_a_render_pipeline_to_render_primitives">source</a></figcaption>
+</figure>
 
 The vertices array now holds objects of this type, and we also need to account for this when calculating the **memory stride**.
 
@@ -74,9 +75,10 @@ The attribute `[[ position ]]` prevents the values interpolation from happening 
 
 The interpolation happens at the **Rasterizer** stage.
 
-![Picture](/res/blog/metal-render-pipeline-part-3-vertex-fragment-shaders/3.png)
-
-[Image Source 🔗](https://developer.apple.com/documentation/metal/using_a_render_pipeline_to_render_primitives)
+<figure>
+  <img src="/res/blog/metal-render-pipeline-part-3-vertex-fragment-shaders/3.png" alt="Picture" />
+  <figcaption>Fig. — <a href="https://developer.apple.com/documentation/metal/using_a_render_pipeline_to_render_primitives">source</a></figcaption>
+</figure>
 
 ```swift
 struct VertexData {
@@ -110,9 +112,10 @@ vertex FragmentData basic_vertex_shader(
 }
 ```
 
-![Picture](/res/blog/metal-render-pipeline-part-3-vertex-fragment-shaders/4.png)
-
-[Image Source 🔗](https://developer.apple.com/documentation/metal/using_a_render_pipeline_to_render_primitives)
+<figure>
+  <img src="/res/blog/metal-render-pipeline-part-3-vertex-fragment-shaders/4.png" alt="Picture" />
+  <figcaption>Fig. — <a href="https://developer.apple.com/documentation/metal/using_a_render_pipeline_to_render_primitives">source</a></figcaption>
+</figure>
 
 ---
 
@@ -129,12 +132,16 @@ fragment half4 basic_fragment_shader(FragmentData IN [[ stage_in ]]){
 }
 ```
 
-![Picture](/res/blog/metal-render-pipeline-part-3-vertex-fragment-shaders/5.png)
-
-[Image Source 🔗](https://developer.apple.com/documentation/metal/using_a_render_pipeline_to_render_primitives)
+<figure>
+  <img src="/res/blog/metal-render-pipeline-part-3-vertex-fragment-shaders/5.png" alt="Picture" />
+  <figcaption>Fig. — <a href="https://developer.apple.com/documentation/metal/using_a_render_pipeline_to_render_primitives">source</a></figcaption>
+</figure>
 
 ---
 
 ## Result
 
-![Picture](/res/blog/metal-render-pipeline-part-3-vertex-fragment-shaders/cover.jpg)
+<figure>
+  <img src="/res/blog/metal-render-pipeline-part-3-vertex-fragment-shaders/cover.jpg" alt="Picture" />
+  <figcaption>Picture</figcaption>
+</figure>

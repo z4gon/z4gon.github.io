@@ -32,9 +32,10 @@ The **Mesh** now also sets an array of indices to go along the array of vertices
 
 This allows to eliminate duplicates and optimize memory utilization.
 
-![Picture](/res/blog/metal-render-pipeline-part-9-draw-indexed-primitives/cover.jpg)
-
-[Image Source 🔗](https://vulkan-tutorial.com/Vertex_buffers/Index_buffer)
+<figure>
+  <img src="/res/blog/metal-render-pipeline-part-9-draw-indexed-primitives/cover.jpg" alt="Picture" />
+  <figcaption>Fig. — <a href="https://vulkan-tutorial.com/Vertex_buffers/Index_buffer">source</a></figcaption>
+</figure>
 
 ```swift
 class Mesh {

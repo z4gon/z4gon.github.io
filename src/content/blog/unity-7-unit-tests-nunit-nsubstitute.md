@@ -34,7 +34,10 @@ visible: false
 
 - Make sure the `Test Framework` package is installed in the project and updated.
 
-![Picture](/res/blog/unity-7-unit-tests-nunit-nsubstitute/1.jpg)
+<figure>
+  <img src="/res/blog/unity-7-unit-tests-nunit-nsubstitute/1.jpg" alt="Picture" />
+  <figcaption>Picture</figcaption>
+</figure>
 
 ---
 
@@ -43,13 +46,25 @@ visible: false
 - Create two `Assembly Definitions`, one for the `Edit Mode` tests and another for the `Play Mode` tests.
 - `Edit Mode` tests only run in the `Unity Editor` and have access to the `Editor` code in addition to the game code.
 
-![Picture](/res/blog/unity-7-unit-tests-nunit-nsubstitute/2.jpg)
-![Picture](/res/blog/unity-7-unit-tests-nunit-nsubstitute/3.jpg)
-![Picture](/res/blog/unity-7-unit-tests-nunit-nsubstitute/15.jpg)
+<figure>
+  <img src="/res/blog/unity-7-unit-tests-nunit-nsubstitute/2.jpg" alt="Picture" />
+  <figcaption>Picture</figcaption>
+</figure>
+<figure>
+  <img src="/res/blog/unity-7-unit-tests-nunit-nsubstitute/3.jpg" alt="Picture" />
+  <figcaption>Picture</figcaption>
+</figure>
+<figure>
+  <img src="/res/blog/unity-7-unit-tests-nunit-nsubstitute/15.jpg" alt="Picture" />
+  <figcaption>Picture</figcaption>
+</figure>
 
 - Make sure to add a reference to the `Assembly Definition` with the code for your game, so you can tests its classes.
 
-![Picture](/res/blog/unity-7-unit-tests-nunit-nsubstitute/6.jpg)
+<figure>
+  <img src="/res/blog/unity-7-unit-tests-nunit-nsubstitute/6.jpg" alt="Picture" />
+  <figcaption>Picture</figcaption>
+</figure>
 
 ---
 
@@ -57,12 +72,27 @@ visible: false
 
 - Create test files using the template or write your own from scratch.
 
-![Picture](/res/blog/unity-7-unit-tests-nunit-nsubstitute/4.jpg)
-![Picture](/res/blog/unity-7-unit-tests-nunit-nsubstitute/5.jpg)
-![Picture](/res/blog/unity-7-unit-tests-nunit-nsubstitute/7.jpg)
-![Picture](/res/blog/unity-7-unit-tests-nunit-nsubstitute/8.jpg)
+<figure>
+  <img src="/res/blog/unity-7-unit-tests-nunit-nsubstitute/4.jpg" alt="Picture" />
+  <figcaption>Picture</figcaption>
+</figure>
+<figure>
+  <img src="/res/blog/unity-7-unit-tests-nunit-nsubstitute/5.jpg" alt="Picture" />
+  <figcaption>Picture</figcaption>
+</figure>
+<figure>
+  <img src="/res/blog/unity-7-unit-tests-nunit-nsubstitute/7.jpg" alt="Picture" />
+  <figcaption>Picture</figcaption>
+</figure>
+<figure>
+  <img src="/res/blog/unity-7-unit-tests-nunit-nsubstitute/8.jpg" alt="Picture" />
+  <figcaption>Picture</figcaption>
+</figure>
 
-![Picture](/res/blog/unity-7-unit-tests-nunit-nsubstitute/15.jpg)
+<figure>
+  <img src="/res/blog/unity-7-unit-tests-nunit-nsubstitute/15.jpg" alt="Picture" />
+  <figcaption>Picture</figcaption>
+</figure>
 
 ---
 
@@ -71,21 +101,36 @@ visible: false
 - You will need to obtain the `.dll` from the `NuGet` registry manually, and add it to the Unity project as a `Managed Plug-in` (Which is a .NET assembly).
 - Go to the `NuGet` package for `NSubstitue` and download the `.nupkg`
 
-![Picture](/res/blog/unity-7-unit-tests-nunit-nsubstitute/10.jpg)
+<figure>
+  <img src="/res/blog/unity-7-unit-tests-nunit-nsubstitute/10.jpg" alt="Picture" />
+  <figcaption>Picture</figcaption>
+</figure>
 
 - Change the extension to `.zip` to be able to extract its contents.
 
-![Picture](/res/blog/unity-7-unit-tests-nunit-nsubstitute/9.jpg)
+<figure>
+  <img src="/res/blog/unity-7-unit-tests-nunit-nsubstitute/9.jpg" alt="Picture" />
+  <figcaption>Picture</figcaption>
+</figure>
 
 - Copy over the `.dll` corresponding to the `Api Compatibility Level` set in the `Player Settings` of your project. (Most likely `.NET Standard 2.1`)
 - Repeat the process for any dependency of the library.
 
-![Picture](/res/blog/unity-7-unit-tests-nunit-nsubstitute/16.jpg)
-![Picture](/res/blog/unity-7-unit-tests-nunit-nsubstitute/14.jpg)
+<figure>
+  <img src="/res/blog/unity-7-unit-tests-nunit-nsubstitute/16.jpg" alt="Picture" />
+  <figcaption>Picture</figcaption>
+</figure>
+<figure>
+  <img src="/res/blog/unity-7-unit-tests-nunit-nsubstitute/14.jpg" alt="Picture" />
+  <figcaption>Picture</figcaption>
+</figure>
 
 - Reference the `Assembly` in the `Assembly Definition` of your tests, to be able to use `NSubstitute`.
 
-![Picture](/res/blog/unity-7-unit-tests-nunit-nsubstitute/11.jpg)
+<figure>
+  <img src="/res/blog/unity-7-unit-tests-nunit-nsubstitute/11.jpg" alt="Picture" />
+  <figcaption>Picture</figcaption>
+</figure>
 
 ---
 

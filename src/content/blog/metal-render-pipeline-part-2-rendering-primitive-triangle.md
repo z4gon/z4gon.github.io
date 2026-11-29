@@ -102,4 +102,7 @@ renderCommandEncoder?.drawPrimitives(type: MTLPrimitiveType.triangle, vertexStar
 
 ## Result
 
-![Picture](/res/blog/metal-render-pipeline-part-2-rendering-primitive-triangle/cover.jpg)
+<figure>
+  <img src="/res/blog/metal-render-pipeline-part-2-rendering-primitive-triangle/cover.jpg" alt="Picture" />
+  <figcaption>Picture</figcaption>
+</figure>

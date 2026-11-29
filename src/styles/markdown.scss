@@ -1,5 +1,12 @@
-@mixin content {
+@mixin markdownBody {
   padding: 1em;
+
+  // contain floated figures at the container end so they don't spill past the box
+  &::after {
+    content: '';
+    display: table;
+    clear: both;
+  }
 
   p,
   ul,
@@ -12,6 +19,69 @@
 
   img {
     max-height: 480px;
+  }
+
+  figure {
+    margin: 1em 0;
+
+    img {
+      display: block;
+      margin-inline: auto;
+    }
+
+    // sized figures: width-driven and centered by default
+    &.img-small {
+      width: 25%;
+      margin: 1em auto;
+    }
+
+    &.img-medium {
+      width: 50%;
+      margin: 1em auto;
+    }
+
+    &.img-large {
+      width: 75%;
+      margin: 1em auto;
+    }
+
+    &.img-full {
+      width: 100%;
+    }
+
+    &.img-small,
+    &.img-medium,
+    &.img-large,
+    &.img-full {
+      img {
+        width: 100%;
+      }
+    }
+
+    &.img-full img {
+      max-height: none;
+    }
+
+    // floated figures: text wraps around them
+    &.align-left {
+      float: left;
+      margin: 1em 1.5em 1em 0;
+    }
+
+    &.align-right {
+      float: right;
+      margin: 1em 0 1em 1.5em;
+    }
+
+    figcaption {
+      color: var(--text-color-secondary);
+      font-size: 0.9em;
+      text-align: center;
+
+      a {
+        font-weight: normal;
+      }
+    }
   }
 
   ul,

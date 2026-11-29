@@ -70,7 +70,10 @@ public void Initialize(Boundaries boundaries)
 }
 ```
 
-![Picture](/res/blog/unity-6-dynamic-colliders-release-pooled-objects/2.jpg)
+<figure>
+  <img src="/res/blog/unity-6-dynamic-colliders-release-pooled-objects/2.jpg" alt="Picture" />
+  <figcaption>Picture</figcaption>
+</figure>
 
 ---
 
@@ -102,5 +105,11 @@ public class Gun : MonoBehaviour
 }
 ```
 
-![Picture](/res/blog/unity-6-dynamic-colliders-release-pooled-objects/3.jpg)
-![Picture](/res/blog/unity-6-dynamic-colliders-release-pooled-objects/1.jpg)
+<figure>
+  <img src="/res/blog/unity-6-dynamic-colliders-release-pooled-objects/3.jpg" alt="Picture" />
+  <figcaption>Picture</figcaption>
+</figure>
+<figure>
+  <img src="/res/blog/unity-6-dynamic-colliders-release-pooled-objects/1.jpg" alt="Picture" />
+  <figcaption>Picture</figcaption>
+</figure>

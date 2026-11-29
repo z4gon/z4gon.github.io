@@ -170,4 +170,7 @@ class Engine {
 
 Now the scene contains lots of game objects and all **update** and **render** accordingly.
 
-![Picture](/res/blog/metal-render-pipeline-part-8-scene-graph/cover.jpg)
+<figure>
+  <img src="/res/blog/metal-render-pipeline-part-8-scene-graph/cover.jpg" alt="Picture" />
+  <figcaption>Picture</figcaption>
+</figure>

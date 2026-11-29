@@ -36,8 +36,14 @@ author: 'z4gon'
 
 We just need to create a very basic **macOS** app using **Swift** and **Storyboards** for the UI.
 
-![Picture](/res/blog/metal-render-pipeline-part-1-setting-up-the-project/1.jpg)
-![Picture](/res/blog/metal-render-pipeline-part-1-setting-up-the-project/2.jpg)
+<figure>
+  <img src="/res/blog/metal-render-pipeline-part-1-setting-up-the-project/1.jpg" alt="Picture" />
+  <figcaption>Picture</figcaption>
+</figure>
+<figure>
+  <img src="/res/blog/metal-render-pipeline-part-1-setting-up-the-project/2.jpg" alt="Picture" />
+  <figcaption>Picture</figcaption>
+</figure>
 
 ---
 
@@ -49,9 +55,18 @@ Create a new **Cocoa Class** file, extending from **MTKView**, which in turn ext
 
 This will be connected to your main **Storyboard** for the **Game View**, where we will output the rendering of the pipeline.
 
-![Picture](/res/blog/metal-render-pipeline-part-1-setting-up-the-project/3.jpg)
-![Picture](/res/blog/metal-render-pipeline-part-1-setting-up-the-project/4.jpg)
-![Picture](/res/blog/metal-render-pipeline-part-1-setting-up-the-project/5.jpg)
+<figure>
+  <img src="/res/blog/metal-render-pipeline-part-1-setting-up-the-project/3.jpg" alt="Picture" />
+  <figcaption>Picture</figcaption>
+</figure>
+<figure>
+  <img src="/res/blog/metal-render-pipeline-part-1-setting-up-the-project/4.jpg" alt="Picture" />
+  <figcaption>Picture</figcaption>
+</figure>
+<figure>
+  <img src="/res/blog/metal-render-pipeline-part-1-setting-up-the-project/5.jpg" alt="Picture" />
+  <figcaption>Picture</figcaption>
+</figure>
 
 ---
 
@@ -61,16 +76,26 @@ This will be connected to your main **Storyboard** for the **Game View**, where 
 
 The **Metal** Graphics **API** uses a **Command Structure** to handle all the petitions from the **CPU** to render graphics in the **GPU**.
 
-![Picture](/res/blog/metal-render-pipeline-part-1-setting-up-the-project/6.png)
-![Picture](/res/blog/metal-render-pipeline-part-1-setting-up-the-project/9.jpg)
-
-[Render Pipeline Descriptor Image Source](https://lcellentani.github.io/post/metal_introduction/)
+<figure>
+  <img src="/res/blog/metal-render-pipeline-part-1-setting-up-the-project/6.png" alt="Picture" />
+  <figcaption>Picture</figcaption>
+</figure>
+<figure>
+  <img src="/res/blog/metal-render-pipeline-part-1-setting-up-the-project/9.jpg" alt="Picture" />
+  <figcaption>Fig. — <a href="https://lcellentani.github.io/post/metal_introduction/">source</a></figcaption>
+</figure>
 
 The **Command Buffers** contain the instructions the the **CPU** needs to execute.
-![Picture](/res/blog/metal-render-pipeline-part-1-setting-up-the-project/7.png)
+<figure>
+  <img src="/res/blog/metal-render-pipeline-part-1-setting-up-the-project/7.png" alt="Picture" />
+  <figcaption>Picture</figcaption>
+</figure>
 
 The **Command Queue** holds all the **Command Buffers** and ensures they execute timely and in order. It also handles executions and results coming to/from **Compute Shaders**.
-![Picture](/res/blog/metal-render-pipeline-part-1-setting-up-the-project/8.png)
+<figure>
+  <img src="/res/blog/metal-render-pipeline-part-1-setting-up-the-project/8.png" alt="Picture" />
+  <figcaption>Picture</figcaption>
+</figure>
 
 ### Resources
 
@@ -122,8 +147,14 @@ The **Command Queue** holds all the **Command Buffers** and ensures they execute
 
 For defining the **Shaders**, we need to create a **Metal** file.
 
-![Picture](/res/blog/metal-render-pipeline-part-1-setting-up-the-project/10.jpg)
-![Picture](/res/blog/metal-render-pipeline-part-1-setting-up-the-project/11.jpg)
+<figure>
+  <img src="/res/blog/metal-render-pipeline-part-1-setting-up-the-project/10.jpg" alt="Picture" />
+  <figcaption>Picture</figcaption>
+</figure>
+<figure>
+  <img src="/res/blog/metal-render-pipeline-part-1-setting-up-the-project/11.jpg" alt="Picture" />
+  <figcaption>Picture</figcaption>
+</figure>
 
 ```c
 #include <metal_stdlib>
@@ -225,4 +256,7 @@ class GameView: MTKView {
 
 ### Result
 
-![Picture](/res/blog/metal-render-pipeline-part-1-setting-up-the-project/12.jpg)
+<figure>
+  <img src="/res/blog/metal-render-pipeline-part-1-setting-up-the-project/12.jpg" alt="Picture" />
+  <figcaption>Picture</figcaption>
+</figure>

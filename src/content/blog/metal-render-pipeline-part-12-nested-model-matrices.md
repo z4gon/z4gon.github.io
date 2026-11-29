@@ -83,4 +83,7 @@ class Transform {
 
 Now the cube moves along the parent quad.
 
-![Picture](/res/blog/metal-render-pipeline-part-12-nested-model-matrices/cover.jpg)
+<figure>
+  <img src="/res/blog/metal-render-pipeline-part-12-nested-model-matrices/cover.jpg" alt="Picture" />
+  <figcaption>Picture</figcaption>
+</figure>

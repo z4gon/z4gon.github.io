@@ -375,4 +375,7 @@ let samusGameObject = ModelGameObject(
 
 The screen now shows the **3D model of Samus**, with its **base texture** correctly sampled.
 
-![Picture](/res/blog/metal-render-pipeline-part-15-loading-and-rendering-obj-models/cover.jpg)
+<figure>
+  <img src="/res/blog/metal-render-pipeline-part-15-loading-and-rendering-obj-models/cover.jpg" alt="Picture" />
+  <figcaption>Picture</figcaption>
+</figure>

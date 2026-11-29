@@ -213,4 +213,7 @@ vertex FragmentData basic_vertex_shader(
 
 Now the mesh translates, scales and rotates.
 
-![Picture](/res/blog/metal-render-pipeline-part-7-3d-affine-transformation-matrices/cover.jpg)
+<figure>
+  <img src="/res/blog/metal-render-pipeline-part-7-3d-affine-transformation-matrices/cover.jpg" alt="Picture" />
+  <figcaption>Picture</figcaption>
+</figure>

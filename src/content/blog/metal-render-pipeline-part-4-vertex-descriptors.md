@@ -68,9 +68,10 @@ The Stride will always be greater than or equal to the size.
 
 It can be greater sometimes to favor memory alignment.
 
-![Picture](/res/blog/metal-render-pipeline-part-4-vertex-descriptors/1.png)
-
-[Image Source 🔗](https://swiftunboxed.com/internals/size-stride-alignment/)
+<figure>
+  <img src="/res/blog/metal-render-pipeline-part-4-vertex-descriptors/1.png" alt="Picture" />
+  <figcaption>Fig. — <a href="https://swiftunboxed.com/internals/size-stride-alignment/">source</a></figcaption>
+</figure>
 
 ---
 
@@ -108,4 +109,7 @@ vertex FragmentData basic_vertex_shader(
 
 The end result hasn't changed.
 
-![Picture](/res/blog/metal-render-pipeline-part-4-vertex-descriptors/2.jpg)
+<figure>
+  <img src="/res/blog/metal-render-pipeline-part-4-vertex-descriptors/2.jpg" alt="Picture" />
+  <figcaption>Picture</figcaption>
+</figure>

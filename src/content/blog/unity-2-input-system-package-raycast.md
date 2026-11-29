@@ -31,9 +31,18 @@ visible: false
 - Add a `Player Input` component to the Game Object, and set its behavior to `Invoke Unity Events`.
 - Bind the events to `OnMoveAction` and `OnPointerPosition`
 
-![Picture](/res/blog/unity-2-input-system-package-raycast/1.jpg)
-![Picture](/res/blog/unity-2-input-system-package-raycast/2.jpg)
-![Picture](/res/blog/unity-2-input-system-package-raycast/3.jpg)
+<figure>
+  <img src="/res/blog/unity-2-input-system-package-raycast/1.jpg" alt="Picture" />
+  <figcaption>Picture</figcaption>
+</figure>
+<figure>
+  <img src="/res/blog/unity-2-input-system-package-raycast/2.jpg" alt="Picture" />
+  <figcaption>Picture</figcaption>
+</figure>
+<figure>
+  <img src="/res/blog/unity-2-input-system-package-raycast/3.jpg" alt="Picture" />
+  <figcaption>Picture</figcaption>
+</figure>
 
 ---
 
@@ -80,4 +89,7 @@ public void OnPointerPosition(InputAction.CallbackContext context)
 }
 ```
 
-![Picture](/res/blog/unity-2-input-system-package-raycast/4.jpg)
+<figure>
+  <img src="/res/blog/unity-2-input-system-package-raycast/4.jpg" alt="Picture" />
+  <figcaption>Picture</figcaption>
+</figure>
