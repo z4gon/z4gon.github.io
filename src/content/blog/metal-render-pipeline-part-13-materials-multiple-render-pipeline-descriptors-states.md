@@ -32,14 +32,14 @@ The **materials** will have references to the names of the **functions** used fo
 
 ```swift
 class Material {
-    public var vertexFunctionName: String = VertexFunctionNames.Basic
-    public var fragmentFunctionName: String = FragmentFunctionNames.VertexColor
+  public var vertexFunctionName: String = VertexFunctionNames.Basic
+  public var fragmentFunctionName: String = FragmentFunctionNames.VertexColor
 
-    public var renderPipelineStateId: String {
-        return "\(vertexFunctionName)/\(fragmentFunctionName)"
-    }
+  public var renderPipelineStateId: String {
+    return "\(vertexFunctionName)/\(fragmentFunctionName)"
+  }
 
-    func setGpuValues() {}
+  func setGpuValues() {}
 }
 ```
 
@@ -50,21 +50,21 @@ And also will set **values** to the **GPU** via the **Render Command Encoder**, 
 ```swift
 class FillColorMaterial: Material {
 
-    private var _color: float4 = float4(repeating: 0)
+  private var _color: float4 = float4(repeating: 0)
 
-    init(_ color: float4) {
-        super.init()
-        fragmentFunctionName = FragmentFunctionNames.FillColor
-        _color = color
-    }
+  init(_ color: float4) {
+    super.init()
+    fragmentFunctionName = FragmentFunctionNames.FillColor
+    _color = color
+  }
 
-    func setColor(_ color: float4) {
-        _color = color
-    }
+  func setColor(_ color: float4) {
+    _color = color
+  }
 
-    override func setGpuValues() {
-        Graphics.renderCommandEncoder.setFragmentBytes(&_color, length: float4.stride, index: 1)
-    }
+  override func setGpuValues() {
+    Graphics.renderCommandEncoder.setFragmentBytes(&_color, length: float4.stride, index: 1)
+  }
 }
 ```
 
@@ -76,20 +76,20 @@ The **render pipeline descriptor** will use the functions defined in the **mater
 
 ```swift
 public struct RenderPipelineDescriptor{
+  ...
+
+  init(material: Material){
+
+    // create the descriptor for the render pipeline
+    _renderPipelineDescriptor = MTLRenderPipelineDescriptor()
+
     ...
 
-    init(material: Material){
+    _renderPipelineDescriptor.vertexFunction = VertexShaderCache.get(material.vertexFunctionName)
+    _renderPipelineDescriptor.fragmentFunction = FragmentShaderCache.get(material.fragmentFunctionName)
 
-        // create the descriptor for the render pipeline
-        _renderPipelineDescriptor = MTLRenderPipelineDescriptor()
-
-        ...
-
-        _renderPipelineDescriptor.vertexFunction = VertexShaderCache.get(material.vertexFunctionName)
-        _renderPipelineDescriptor.fragmentFunction = FragmentShaderCache.get(material.fragmentFunctionName)
-
-        ...
-    }
+    ...
+  }
 }
 ```
 
@@ -97,15 +97,15 @@ There will also be a **render pipeline state** associated to the combination of 
 
 ```swift
 public struct RenderPipelineState {
-    var renderPipelineState: MTLRenderPipelineState!
+  var renderPipelineState: MTLRenderPipelineState!
 
-    init(material: Material){
-        do{
-            renderPipelineState = try Engine.device.makeRenderPipelineState(descriptor: RenderPipelineDescriptorCache.get(material))
-        }catch let error as NSError {
-            print("ERROR::CREATE::RENDER_PIPELINE_STATE::__\(material.renderPipelineStateId)__::\(error)")
-        }
+  init(material: Material){
+    do{
+      renderPipelineState = try Engine.device.makeRenderPipelineState(descriptor: RenderPipelineDescriptorCache.get(material))
+    }catch let error as NSError {
+      print("ERROR::CREATE::RENDER_PIPELINE_STATE::__\(material.renderPipelineStateId)__::\(error)")
     }
+  }
 }
 ```
 
@@ -120,27 +120,27 @@ Also, before rendering, it will execute the material function to setGpuValues()
 ```swift
 class MeshRenderer : Component, Renderable, LateUpdatable {
 
-    ...
-    private var _material: Material!
+  ...
+  private var _material: Material!
 
-    init(mesh: Mesh, material: Material) {
-        ...
-
-        _material = material
-    }
-
+  init(mesh: Mesh, material: Material) {
     ...
 
-    func doRender() {
+    _material = material
+  }
 
-        Graphics.renderCommandEncoder.setRenderPipelineState(RenderPipelineStateCache.get(_material))
+  ...
 
-        ...
+  func doRender() {
 
-        _material.setGpuValues()
+    Graphics.renderCommandEncoder.setRenderPipelineState(RenderPipelineStateCache.get(_material))
 
-        ...
-    }
+    ...
+
+    _material.setGpuValues()
+
+    ...
+  }
 }
 ```
 
@@ -152,10 +152,10 @@ The **metal shader** can now pickup the **passed in values** directly off of the
 
 ```c
 fragment half4 fill_color_fragment_shader(
-    const FragmentData IN [[ stage_in ]],
-    constant float4 &color [[ buffer(1) ]]
+  const FragmentData IN [[ stage_in ]],
+  constant float4 &color [[ buffer(1) ]]
 ){
-    return half4(color.r, color.g, color.b, color.a);
+  return half4(color.r, color.g, color.b, color.a);
 }
 ```
 
@@ -163,7 +163,7 @@ These values were set by the material earlier:
 
 ```swift
 override func setGpuValues() {
-    Graphics.renderCommandEncoder.setFragmentBytes(&_color, length: float4.stride, index: 1)
+  Graphics.renderCommandEncoder.setFragmentBytes(&_color, length: float4.stride, index: 1)
 }
 ```
 

@@ -36,19 +36,19 @@ We need to update the class that represents the **vertices** in the **mesh** by 
 
 ```swift
 struct Vertex: sizeable{
-    var position: float3
-    var color: float4
-    var uv: float2
+  var position: float3
+  var color: float4
+  var uv: float2
 
-    init(
-        position: float3,
-        color: float4 = float4(repeating: 0),
-        uv: float2 = float2(repeating: 0)
-    ) {
-        self.position = position
-        self.color = color
-        self.uv = uv
-    }
+  init(
+    position: float3,
+    color: float4 = float4(repeating: 0),
+    uv: float2 = float2(repeating: 0)
+  ) {
+    self.position = position
+    self.color = color
+    self.uv = uv
+  }
 }
 ```
 
@@ -56,18 +56,18 @@ Similarly, we also need to update the **MTLVertexDescriptor**.
 
 ```swift
 public struct BasicVertexDescriptor : VertexDescriptor{
+  ...
+
+  init(){
     ...
 
-    init(){
-        ...
+    // uv
+    vertexDescriptor.attributes[2].format = MTLVertexFormat.float2
+    vertexDescriptor.attributes[2].bufferIndex = 0
+    vertexDescriptor.attributes[2].offset = float3.size + float4.size
 
-        // uv
-        vertexDescriptor.attributes[2].format = MTLVertexFormat.float2
-        vertexDescriptor.attributes[2].bufferIndex = 0
-        vertexDescriptor.attributes[2].offset = float3.size + float4.size
-
-        ...
-    }
+    ...
+  }
 }
 ```
 
@@ -77,17 +77,17 @@ Finally, we also need to update the **VertexData** and **FragmentData** structs 
 
 ```c
 struct VertexData {
-    float3 position [[ attribute(0) ]];
-    float4 color [[ attribute(1) ]];
-    float2 uv [[ attribute(2) ]];
+  float3 position [[ attribute(0) ]];
+  float4 color [[ attribute(1) ]];
+  float2 uv [[ attribute(2) ]];
 };
 
 struct FragmentData {
-    // use position attribute to prevent interpolation of the value
-    float4 position [[ position ]];
-    float4 color;
-    float2 uv;
-    float time;
+  // use position attribute to prevent interpolation of the value
+  float4 position [[ position ]];
+  float4 color;
+  float2 uv;
+  float time;
 };
 ```
 
@@ -95,20 +95,20 @@ struct FragmentData {
 
 ```c
 vertex FragmentData basic_vertex_shader(
-  // metal can infer the data because we are describing it using the vertex descriptor
-  const VertexData IN [[ stage_in ]],
-  constant ModelConstants &modelConstants [[ buffer(1) ]],
-  constant SceneConstants &sceneConstants [[ buffer(2) ]]
+ // metal can infer the data because we are describing it using the vertex descriptor
+ const VertexData IN [[ stage_in ]],
+ constant ModelConstants &modelConstants [[ buffer(1) ]],
+ constant SceneConstants &sceneConstants [[ buffer(2) ]]
 ){
-    FragmentData OUT;
+  FragmentData OUT;
 
-    ...
+  ...
 
-    OUT.uv = IN.uv;
+  OUT.uv = IN.uv;
 
-    ...
+  ...
 
-    return OUT;
+  return OUT;
 }
 ```
 
@@ -120,19 +120,19 @@ We update the Quad mesh to have uv coordinates.
 
 ```swift
 class QuadMesh : Mesh{
-    override func createMesh() {
-        vertices = [
-            Vertex(position: float3( 0.5, 0.5,0), uv: float2(1,0)), //Top Right
-            Vertex(position: float3(-0.5, 0.5,0), uv: float2(0,0)), //Top Left
-            Vertex(position: float3(-0.5,-0.5,0), uv: float2(0,1)), //Bottom Left
-            Vertex(position: float3( 0.5,-0.5,0), uv: float2(1,1))  //Bottom Right
-        ]
+  override func createMesh() {
+    vertices = [
+      Vertex(position: float3( 0.5, 0.5,0), uv: float2(1,0)), //Top Right
+      Vertex(position: float3(-0.5, 0.5,0), uv: float2(0,0)), //Top Left
+      Vertex(position: float3(-0.5,-0.5,0), uv: float2(0,1)), //Bottom Left
+      Vertex(position: float3( 0.5,-0.5,0), uv: float2(1,1))  //Bottom Right
+    ]
 
-        indices = [
-            0,1,2,
-            0,2,3
-        ]
-    }
+    indices = [
+      0,1,2,
+      0,2,3
+    ]
+  }
 }
 ```
 
@@ -144,14 +144,14 @@ Right now we can define a **simple fragment shader** to display the **uv coordin
 
 ```c
 fragment half4 uvs_fragment_shader(
-    const FragmentData IN [[ stage_in ]]
+  const FragmentData IN [[ stage_in ]]
 ){
-    return half4(
-        sin(IN.uv.x + IN.time),
-        sin(IN.uv.y + IN.time),
-        0,
-        1
-    );
+  return half4(
+    sin(IN.uv.x + IN.time),
+    sin(IN.uv.y + IN.time),
+    0,
+    1
+  );
 }
 ```
 
@@ -170,27 +170,27 @@ We will create a cache to store built in textures, using **MTLTexture** and **MT
 
 ```swift
 class TextureLoader {
-    private var _name: String!
-    private var _fileExtension: String!
-    private var _origin: MTKTextureLoader.Origin
+  private var _name: String!
+  private var _fileExtension: String!
+  private var _origin: MTKTextureLoader.Origin
 
+  ...
+
+  public func load()->MTLTexture {
+    var result: MTLTexture!
+
+    if let url = Bundle.main.url(forResource: _name, withExtension: _fileExtension) {
+
+      let loader = MTKTextureLoader(device: Engine.device)
+      let options: [MTKTextureLoader.Option: Any] = [MTKTextureLoader.Option.origin : _origin]
+
+      do {
+        result = try loader.newTexture(URL: url, options: options)
+        result.label = _name
     ...
 
-    public func load()->MTLTexture {
-        var result: MTLTexture!
-
-        if let url = Bundle.main.url(forResource: _name, withExtension: _fileExtension) {
-
-            let loader = MTKTextureLoader(device: Engine.device)
-            let options: [MTKTextureLoader.Option: Any] = [MTKTextureLoader.Option.origin : _origin]
-
-            do {
-                result = try loader.newTexture(URL: url, options: options)
-                result.label = _name
-        ...
-
-        return result
-    }
+    return result
+  }
 }
 ```
 
@@ -205,16 +205,16 @@ Similarly, we will keep a cache of **MTLSamplerState** to use when sampling the 
 ```swift
 class LinearSamplerState : SamplerState {
 
-    override init() {
-        super.init()
+  override init() {
+    super.init()
 
-        let samplerDescriptor = MTLSamplerDescriptor()
+    let samplerDescriptor = MTLSamplerDescriptor()
 
-        samplerDescriptor.minFilter = .linear
-        samplerDescriptor.magFilter = .linear
+    samplerDescriptor.minFilter = .linear
+    samplerDescriptor.magFilter = .linear
 
-        samplerState = Engine.device.makeSamplerState(descriptor: samplerDescriptor)
-    }
+    samplerState = Engine.device.makeSamplerState(descriptor: samplerDescriptor)
+  }
 }
 ```
 
@@ -227,22 +227,22 @@ The **material** will be in charge of passing the **Texture** and the **SamplerS
 ```swift
 class TextureSampleMaterial: Material {
 
-    private var _textureType: BuiltInTexture!
+  private var _textureType: BuiltInTexture!
 
-    init(_ textureType: BuiltInTexture) {
-        super.init()
-        fragmentFunctionName = FragmentFunctionNames.TextureSample
-        setTextureType(textureType)
-    }
+  init(_ textureType: BuiltInTexture) {
+    super.init()
+    fragmentFunctionName = FragmentFunctionNames.TextureSample
+    setTextureType(textureType)
+  }
 
-    func setTextureType(_ textureType: BuiltInTexture) {
-        _textureType = textureType
-    }
+  func setTextureType(_ textureType: BuiltInTexture) {
+    _textureType = textureType
+  }
 
-    override func setGpuValues() {
-        Graphics.renderCommandEncoder.setFragmentSamplerState(SamplerStateCache.get(.Linear), index: 0)
-        Graphics.renderCommandEncoder.setFragmentTexture(TextureCache.get(_textureType), index: 0)
-    }
+  override func setGpuValues() {
+    Graphics.renderCommandEncoder.setFragmentSamplerState(SamplerStateCache.get(.Linear), index: 0)
+    Graphics.renderCommandEncoder.setFragmentTexture(TextureCache.get(_textureType), index: 0)
+  }
 }
 ```
 
@@ -265,14 +265,14 @@ In the **Metal Shader** code, we will access the **Texture** and **SamplerState*
 
 ```c
 fragment half4 texture_sample_fragment_shader(
-    const FragmentData IN [[ stage_in ]],
+  const FragmentData IN [[ stage_in ]],
 
-    // sampler and texture2d coming in their corresponding memory blocks
-    sampler sampler2d [[ sampler(0) ]],
-    texture2d<float> texture [[ texture(0) ]]
+  // sampler and texture2d coming in their corresponding memory blocks
+  sampler sampler2d [[ sampler(0) ]],
+  texture2d<float> texture [[ texture(0) ]]
 ){
-    float4 color = texture.sample(sampler2d, IN.uv);
-    return half4(color.r, color.g, color.b, color.a);
+  float4 color = texture.sample(sampler2d, IN.uv);
+  return half4(color.r, color.g, color.b, color.a);
 }
 ```
 

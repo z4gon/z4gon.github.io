@@ -43,31 +43,31 @@ Also generates the **Light Data** whenever requested.
 
 ```swift
 enum LightType {
-    case Point
-    case Directional
+  case Point
+  case Directional
 }
 
 class Light : Component {
 
-    public var type: LightType = LightType.Point
+  public var type: LightType = LightType.Point
 
-    public var intensity: Float = 1
-    public var ambient: Float = 0.3
-    public var color: float4 = Colors.White
+  public var intensity: Float = 1
+  public var ambient: Float = 0.3
+  public var color: float4 = Colors.White
 
-    public var range: Float = 0.6
+  public var range: Float = 0.6
 
-    private var _data: LightData = LightData()
-    public var data: LightData! {
+  private var _data: LightData = LightData()
+  public var data: LightData! {
 
-        _data.position = gameObject.position
-        _data.color = color
-        _data.intensity = intensity
-        _data.ambient = ambient
-        _data.range = range
+    _data.position = gameObject.position
+    _data.color = color
+    _data.intensity = intensity
+    _data.ambient = ambient
+    _data.range = range
 
-        return _data
-    }
+    return _data
+  }
 }
 ```
 
@@ -79,11 +79,11 @@ Is just a **struct** that can be passed down to the **GPU** with the relevant **
 
 ```swift
 struct LightData: sizeable {
-    var position: float3 = float3(repeating: 0)
-    var color: float4 = Colors.White
-    var intensity: Float = 1
-    var ambient: Float = 0.3
-    var range: Float = 0.6
+  var position: float3 = float3(repeating: 0)
+  var color: float4 = Colors.White
+  var intensity: Float = 1
+  var ambient: Float = 0.3
+  var range: Float = 0.6
 }
 ```
 
@@ -91,11 +91,11 @@ The **GPU** will also define a struct to access the data from the **buffer**.
 
 ```c
 struct LightData {
-    float3 position;
-    float4 color;
-    float intensity;
-    float ambient;
-    float range;
+  float3 position;
+  float4 color;
+  float intensity;
+  float ambient;
+  float range;
 };
 ```
 
@@ -107,22 +107,22 @@ Each time a **light component** is added to a **game object**, the **light manag
 
 ```swift
 class GameObject : Transform {
-    private var _components: [Component]! = []
+  private var _components: [Component]! = []
 
-    public func addComponent(_ component: Component){
-        _components.append(component)
-        component.setGameObject(self)
+  public func addComponent(_ component: Component){
+    _components.append(component)
+    component.setGameObject(self)
 
-        // set the camera as the main camera
-        if let camera  = component as? Camera {
-            CameraManager.mainCamera = camera
-        }
-
-        // keep track of the lights
-        if let light  = component as? Light {
-            LightManager.addLight(light)
-        }
+    // set the camera as the main camera
+    if let camera  = component as? Camera {
+      CameraManager.mainCamera = camera
     }
+
+    // keep track of the lights
+    if let light  = component as? Light {
+      LightManager.addLight(light)
+    }
+  }
 }
 ```
 
@@ -132,30 +132,30 @@ It's very inefficient to do this on each cycle, but for siplicity we will keep i
 
 ```swift
 class LightManager {
-    public static var lightsBuffer: MTLBuffer? {
-        if(_lights.count == 0) { return nil }
+  public static var lightsBuffer: MTLBuffer? {
+    if(_lights.count == 0) { return nil }
 
-        _lightDatas = []
-        for light in _lights {
-            _lightDatas.append(light.data)
-        }
-
-        // ineficcient, but will do for now
-        // we need an updated position of the lights
-        return Engine.device.makeBuffer(bytes: _lightDatas, length: LightData.stride * _lightDatas.count , options: [])
+    _lightDatas = []
+    for light in _lights {
+      _lightDatas.append(light.data)
     }
 
-    public static var lightsCount: Int! {
-        return _lights.count
-    }
+    // ineficcient, but will do for now
+    // we need an updated position of the lights
+    return Engine.device.makeBuffer(bytes: _lightDatas, length: LightData.stride * _lightDatas.count , options: [])
+  }
 
-    private static var _lightDatas: [LightData]! = []
-    private static var _lights: [Light]! = []
-    private static var _lightsBuffer: MTLBuffer!
+  public static var lightsCount: Int! {
+    return _lights.count
+  }
 
-    static func addLight(_ light: Light) {
-        _lights.append(light)
-    }
+  private static var _lightDatas: [LightData]! = []
+  private static var _lights: [Light]! = []
+  private static var _lightsBuffer: MTLBuffer!
+
+  static func addLight(_ light: Light) {
+    _lights.append(light)
+  }
 }
 ```
 
@@ -168,19 +168,19 @@ Now also sets the **Light Data** buffer whenever there are lights on the **scene
 ```swift
 override func render() {
 
-    updateSceneConstants()
+  updateSceneConstants()
 
-    // set the view matrix and projection matrix
-    Graphics.renderCommandEncoder.setVertexBytes(&_sceneConstants, length: SceneConstants.stride, index: 2)
+  // set the view matrix and projection matrix
+  Graphics.renderCommandEncoder.setVertexBytes(&_sceneConstants, length: SceneConstants.stride, index: 2)
 
-    // set light data
-    if LightManager.lightsCount > 0 {
-        var lightsCount = LightManager.lightsCount
-        Graphics.renderCommandEncoder.setFragmentBuffer(LightManager.lightsBuffer, offset: 0, index: 1)
-        Graphics.renderCommandEncoder.setFragmentBytes(&lightsCount, length: Int32.stride, index: 2)
-    }
+  // set light data
+  if LightManager.lightsCount > 0 {
+    var lightsCount = LightManager.lightsCount
+    Graphics.renderCommandEncoder.setFragmentBuffer(LightManager.lightsBuffer, offset: 0, index: 1)
+    Graphics.renderCommandEncoder.setFragmentBytes(&lightsCount, length: Int32.stride, index: 2)
+  }
 
-    super.render()
+  super.render()
 }
 ```
 
@@ -195,26 +195,26 @@ By default, **Materials** set their **values** to the **GPU** in the **fragment 
 
 ```swift
 class Material {
-    public var materialData: MaterialData = MaterialData()
+  public var materialData: MaterialData = MaterialData()
 
-    public var vertexFunctionName: String = VertexFunctionNames.Basic
-    public var fragmentFunctionName: String = FragmentFunctionNames.VertexColor
+  public var vertexFunctionName: String = VertexFunctionNames.Basic
+  public var fragmentFunctionName: String = FragmentFunctionNames.VertexColor
 
-    public var renderPipelineStateId: String {
-        return "\(vertexFunctionName)/\(fragmentFunctionName)"
-    }
+  public var renderPipelineStateId: String {
+    return "\(vertexFunctionName)/\(fragmentFunctionName)"
+  }
 
-    func setColor(_ color: float4){
-        materialData.color = color
-    }
+  func setColor(_ color: float4){
+    materialData.color = color
+  }
 
-    func setGlossiness(_ glossiness: Float){
-        materialData.glossiness = glossiness
-    }
+  func setGlossiness(_ glossiness: Float){
+    materialData.glossiness = glossiness
+  }
 
-    func setGpuValues() {
-        Graphics.renderCommandEncoder.setFragmentBytes(&materialData, length: MaterialData.stride, index: 0)
-    }
+  func setGpuValues() {
+    Graphics.renderCommandEncoder.setFragmentBytes(&materialData, length: MaterialData.stride, index: 0)
+  }
 }
 ```
 
@@ -226,8 +226,8 @@ Is just a **struct** that can be passed down to the **GPU** with the relevant **
 
 ```swift
 struct MaterialData: sizeable {
-    public var color: float4 = Colors.White
-    public var glossiness: Float = 2
+  public var color: float4 = Colors.White
+  public var glossiness: Float = 2
 }
 ```
 
@@ -235,8 +235,8 @@ The **GPU** will also define a struct to access the data from the **buffer**.
 
 ```c
 struct MaterialData {
-    float4 color;
-    float glossiness;
+  float4 color;
+  float glossiness;
 };
 ```
 
@@ -252,30 +252,30 @@ The **fragment shader** will also have access to **the camera position**, and th
 
 ```c
 fragment half4 lit_texture_sample_fragment_shader(
-    const FragmentData IN [[ stage_in ]],
+  const FragmentData IN [[ stage_in ]],
 
-    constant MaterialData & materialData [[ buffer(0) ]],
+  constant MaterialData & materialData [[ buffer(0) ]],
 
-    constant LightData * lights [[ buffer(1) ]],
-    constant int & lightsCount [[ buffer(2) ]],
+  constant LightData * lights [[ buffer(1) ]],
+  constant int & lightsCount [[ buffer(2) ]],
 
-    // sampler and texture2d coming in their corresponding memory blocks
-    sampler sampler2d [[ sampler(0) ]],
-    texture2d<float> texture [[ texture(0) ]]
+  // sampler and texture2d coming in their corresponding memory blocks
+  sampler sampler2d [[ sampler(0) ]],
+  texture2d<float> texture [[ texture(0) ]]
 ){
-    // sample texture
-    float4 color = texture.sample(sampler2d, IN.uv);
+  // sample texture
+  float4 color = texture.sample(sampler2d, IN.uv);
 
-    for(int i = 0; i < lightsCount; i++){
-        LightData light = lights[i];
+  for(int i = 0; i < lightsCount; i++){
+    LightData light = lights[i];
 
-        // TODO: CALCULATE PHONG LIGHTING
-    }
+    // TODO: CALCULATE PHONG LIGHTING
+  }
 
-    float4 phong = totalAmbient + totalDiffuse + totalSpecular;
-    color = color * phong;
+  float4 phong = totalAmbient + totalDiffuse + totalSpecular;
+  color = color * phong;
 
-    return half4(color.r, color.g, color.b, color.a);
+  return half4(color.r, color.g, color.b, color.a);
 }
 ```
 

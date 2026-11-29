@@ -80,21 +80,21 @@ This is what it looks like in code:
 
 ```swift
 mutating func projectPerspective(fieldOfView: Float, aspectRatio: Float, farClippingDistance: Float, nearClippingDistance: Float) {
-    var result = matrix_identity_float4x4
+  var result = matrix_identity_float4x4
 
-    let fov = fieldOfView
-    let aspect = aspectRatio
-    let far = farClippingDistance
-    let near = nearClippingDistance
+  let fov = fieldOfView
+  let aspect = aspectRatio
+  let far = farClippingDistance
+  let near = nearClippingDistance
 
-    result.columns = (
-        float4(Float(1) / ( aspect * tan(fov / Float(2)) ), 0, 0, 0),
-        float4(0, Float(2) / tan(fov / Float(2)), 0, 0),
-        float4(0, 0, -((far + near)/(far - near)), -1),
-        float4(0, 0, -((2 * far * near)/(far - near)), 0)
-    )
+  result.columns = (
+    float4(Float(1) / ( aspect * tan(fov / Float(2)) ), 0, 0, 0),
+    float4(0, Float(2) / tan(fov / Float(2)), 0, 0),
+    float4(0, 0, -((far + near)/(far - near)), -1),
+    float4(0, 0, -((2 * far * near)/(far - near)), 0)
+  )
 
-    self = matrix_multiply(self, result)
+  self = matrix_multiply(self, result)
 }
 ```
 
@@ -108,47 +108,47 @@ And then an array of indexes to define all the counter clockwise triangles that 
 
 ```swift
 class CubeMesh : Mesh{
-    override func createMesh() {
-        vertices = [
-            Vertex(position: float3( 0.5, 0.5, 0.5), color: float4(1,0,0,1)), // FRONT Top Right
-            Vertex(position: float3(-0.5, 0.5, 0.5), color: float4(0,1,0,1)), // FRONT Top Left
-            Vertex(position: float3(-0.5,-0.5, 0.5), color: float4(0,0,1,1)), // FRONT Bottom Left
-            Vertex(position: float3( 0.5,-0.5, 0.5), color: float4(1,0,1,1)),  // FRONT Bottom Right
+  override func createMesh() {
+    vertices = [
+      Vertex(position: float3( 0.5, 0.5, 0.5), color: float4(1,0,0,1)), // FRONT Top Right
+      Vertex(position: float3(-0.5, 0.5, 0.5), color: float4(0,1,0,1)), // FRONT Top Left
+      Vertex(position: float3(-0.5,-0.5, 0.5), color: float4(0,0,1,1)), // FRONT Bottom Left
+      Vertex(position: float3( 0.5,-0.5, 0.5), color: float4(1,0,1,1)),  // FRONT Bottom Right
 
-            Vertex(position: float3( 0.5, 0.5, -0.5), color: float4(0,0,1,1)), // BACK Top Right
-            Vertex(position: float3(-0.5, 0.5, -0.5), color: float4(1,0,1,1)), // BACK Top Left
-            Vertex(position: float3(-0.5,-0.5, -0.5), color: float4(1,0,0,1)), // BACK Bottom Left
-            Vertex(position: float3( 0.5,-0.5, -0.5), color: float4(0,1,0,1))  // BACK Bottom Right
-        ]
+      Vertex(position: float3( 0.5, 0.5, -0.5), color: float4(0,0,1,1)), // BACK Top Right
+      Vertex(position: float3(-0.5, 0.5, -0.5), color: float4(1,0,1,1)), // BACK Top Left
+      Vertex(position: float3(-0.5,-0.5, -0.5), color: float4(1,0,0,1)), // BACK Bottom Left
+      Vertex(position: float3( 0.5,-0.5, -0.5), color: float4(0,1,0,1))  // BACK Bottom Right
+    ]
 
-        // counter clockwise mean out facing
-        indices = [
+    // counter clockwise mean out facing
+    indices = [
 
-            // FRONT face
-            0,1,2,
-            0,2,3,
+      // FRONT face
+      0,1,2,
+      0,2,3,
 
-            // BACK face
-            5,4,7,
-            5,7,6,
+      // BACK face
+      5,4,7,
+      5,7,6,
 
-            // TOP face
-            4,5,1,
-            4,1,0,
+      // TOP face
+      4,5,1,
+      4,1,0,
 
-            // BOTTOM face
-            6,7,3,
-            6,3,2,
+      // BOTTOM face
+      6,7,3,
+      6,3,2,
 
-            // LEFT face
-            1,5,6,
-            1,6,2,
+      // LEFT face
+      1,5,6,
+      1,6,2,
 
-            // RIGHT face
-            4,0,3,
-            4,3,7
-        ]
-    }
+      // RIGHT face
+      4,0,3,
+      4,3,7
+    ]
+  }
 }
 ```
 
@@ -166,17 +166,17 @@ We will use the descriptor to create the **Depth Stencil State**, and pass it on
 
 ```swift
 public struct LessDepthStencilState: DepthStencilState {
-    var name: String = "Less DepthTest"
-    var depthStencilState: MTLDepthStencilState!
+  var name: String = "Less DepthTest"
+  var depthStencilState: MTLDepthStencilState!
 
-    init(){
+  init(){
 
-        let depthStencilDescriptor = MTLDepthStencilDescriptor()
-        depthStencilDescriptor.depthCompareFunction = MTLCompareFunction.less
-        depthStencilDescriptor.isDepthWriteEnabled = true
+    let depthStencilDescriptor = MTLDepthStencilDescriptor()
+    depthStencilDescriptor.depthCompareFunction = MTLCompareFunction.less
+    depthStencilDescriptor.isDepthWriteEnabled = true
 
-        depthStencilState = Engine.device.makeDepthStencilState(descriptor: depthStencilDescriptor)
-    }
+    depthStencilState = Engine.device.makeDepthStencilState(descriptor: depthStencilDescriptor)
+  }
 }
 ```
 
@@ -186,39 +186,39 @@ The **Render Pipeline Descriptor** and the **MTKView** will both need to set the
 
 ```swift
 public struct BasicRenderPipelineDescriptor: RenderPipelineDescriptor{
+  ...
+
+  init(){
+
     ...
 
-    init(){
+    // make the pixel format match the device
+    renderPipelineDescriptor.colorAttachments[0].pixelFormat = Preferences.PixelFormat
+    renderPipelineDescriptor.depthAttachmentPixelFormat = Preferences.DepthStencilPixelFormat
 
-        ...
-
-        // make the pixel format match the device
-        renderPipelineDescriptor.colorAttachments[0].pixelFormat = Preferences.PixelFormat
-        renderPipelineDescriptor.depthAttachmentPixelFormat = Preferences.DepthStencilPixelFormat
-
-        ...
-    }
+    ...
+  }
 }
 ```
 
 ```swift
 class GameView: MTKView {
 
-    var renderer: GameViewRenderer!
+  var renderer: GameViewRenderer!
 
-    required init(coder: NSCoder) {
-        super.init(coder: coder)
+  required init(coder: NSCoder) {
+    super.init(coder: coder)
 
-        device = MTLCreateSystemDefaultDevice()
-        clearColor = Preferences.ClearColor
-        colorPixelFormat = Preferences.PixelFormat
-        depthStencilPixelFormat = Preferences.DepthStencilPixelFormat
+    device = MTLCreateSystemDefaultDevice()
+    clearColor = Preferences.ClearColor
+    colorPixelFormat = Preferences.PixelFormat
+    depthStencilPixelFormat = Preferences.DepthStencilPixelFormat
 
-        Engine.initialize(device: device!)
+    Engine.initialize(device: device!)
 
-        renderer = GameViewRenderer(self)
-        delegate = renderer
-    }
+    renderer = GameViewRenderer(self)
+    delegate = renderer
+  }
 }
 ```
 
@@ -230,9 +230,9 @@ The mesh renderer will pass the **Depth Stencil State** to the **Render Command 
 
 ```swift
 func doRender(renderCommandEncoder: MTLRenderCommandEncoder) {
-    ...
-    renderCommandEncoder.setDepthStencilState(DepthStencilStateCache.getDepthStencilState(.Less))
-    ...
+  ...
+  renderCommandEncoder.setDepthStencilState(DepthStencilStateCache.getDepthStencilState(.Less))
+  ...
 }
 ```
 
@@ -245,37 +245,37 @@ The camera will use its properties to calculate the **Perspective Projection Mat
 ```swift
 class Camera : Component, EarlyUpdatable {
 
-    public var viewMatrix: float4x4 = matrix_identity_float4x4
-    public var projectionMatrix: float4x4 = matrix_identity_float4x4
+  public var viewMatrix: float4x4 = matrix_identity_float4x4
+  public var projectionMatrix: float4x4 = matrix_identity_float4x4
 
-    public var type: CameraType = CameraType.Perspective
+  public var type: CameraType = CameraType.Perspective
 
-    public var fieldOfView: Float = 60
-    public var nearClippingDistance: Float = 0.1
-    public var farClippingDistance: Float = 1000
+  public var fieldOfView: Float = 60
+  public var nearClippingDistance: Float = 0.1
+  public var farClippingDistance: Float = 1000
 
-    ...
+  ...
 
-    func updateProjectionMatrix() {
-        var result: float4x4 = matrix_identity_float4x4
+  func updateProjectionMatrix() {
+    var result: float4x4 = matrix_identity_float4x4
 
-        if(type == CameraType.Perspective) {
-            result.projectPerspective(
-                fieldOfViewDegrees: fieldOfView,
-                aspectRatio: GameViewRenderer.AspectRatio,
-                farClippingDistance: farClippingDistance,
-                nearClippingDistance: nearClippingDistance
-            )
-        }
-
-        projectionMatrix = result
+    if(type == CameraType.Perspective) {
+      result.projectPerspective(
+        fieldOfViewDegrees: fieldOfView,
+        aspectRatio: GameViewRenderer.AspectRatio,
+        farClippingDistance: farClippingDistance,
+        nearClippingDistance: nearClippingDistance
+      )
     }
 
-    // to ensure all other components get the accurate camera position
-    func doEarlyUpdate(deltaTime: Float) {
-        updateViewMatrix()
-        updateProjectionMatrix()
-    }
+    projectionMatrix = result
+  }
+
+  // to ensure all other components get the accurate camera position
+  func doEarlyUpdate(deltaTime: Float) {
+    updateViewMatrix()
+    updateProjectionMatrix()
+  }
 }
 ```
 
@@ -288,24 +288,24 @@ The Scene will include the **projection matrix** in its **Scene Constants** that
 ```swift
 class Scene : Transform {
 
-    private var _sceneConstants: SceneConstants! = SceneConstants()
+  private var _sceneConstants: SceneConstants! = SceneConstants()
 
-    ...
+  ...
 
-    func updateSceneConstants() {
-        _sceneConstants.viewMatrix = CameraManager.mainCamera.viewMatrix
-        _sceneConstants.projectionMatrix = CameraManager.mainCamera.projectionMatrix
-    }
+  func updateSceneConstants() {
+    _sceneConstants.viewMatrix = CameraManager.mainCamera.viewMatrix
+    _sceneConstants.projectionMatrix = CameraManager.mainCamera.projectionMatrix
+  }
 
-    override func render(renderCommandEncoder: MTLRenderCommandEncoder) {
+  override func render(renderCommandEncoder: MTLRenderCommandEncoder) {
 
-        updateSceneConstants()
+    updateSceneConstants()
 
-        // set the view matrix
-        renderCommandEncoder.setVertexBytes(&_sceneConstants, length: SceneConstants.stride, index: 2)
+    // set the view matrix
+    renderCommandEncoder.setVertexBytes(&_sceneConstants, length: SceneConstants.stride, index: 2)
 
-        super.render(renderCommandEncoder: renderCommandEncoder)
-    }
+    super.render(renderCommandEncoder: renderCommandEncoder)
+  }
 }
 ```
 
@@ -321,28 +321,28 @@ float4 HCPosition = ProjMatrix * ViewMatrix * ModelMatrix * objectPosition;
 
 ```swift
 struct SceneConstants {
-    float4x4 viewMatrix;
-    float4x4 projectionMatrix;
+  float4x4 viewMatrix;
+  float4x4 projectionMatrix;
 };
 
 vertex FragmentData basic_vertex_shader(
-  // metal can infer the data because we are describing it using the vertex descriptor
-  const VertexData IN [[ stage_in ]],
-  constant ModelConstants &modelConstants [[ buffer(1) ]],
-  constant SceneConstants &sceneConstants [[ buffer(2) ]]
+ // metal can infer the data because we are describing it using the vertex descriptor
+ const VertexData IN [[ stage_in ]],
+ constant ModelConstants &modelConstants [[ buffer(1) ]],
+ constant SceneConstants &sceneConstants [[ buffer(2) ]]
 ){
-    FragmentData OUT;
+  FragmentData OUT;
 
-    // return the vertex position in homogeneous screen space
-    // ProjectionMatrix * ViewMatrix * ModelMatrix * ObjectPosition = HSCPosition
-    OUT.position = sceneConstants.projectionMatrix
-                    * sceneConstants.viewMatrix
-                    * modelConstants.modelMatrix
-                    * float4(IN.position, 1);
+  // return the vertex position in homogeneous screen space
+  // ProjectionMatrix * ViewMatrix * ModelMatrix * ObjectPosition = HSCPosition
+  OUT.position = sceneConstants.projectionMatrix
+          * sceneConstants.viewMatrix
+          * modelConstants.modelMatrix
+          * float4(IN.position, 1);
 
-    OUT.color = IN.color;
+  OUT.color = IN.color;
 
-    return OUT;
+  return OUT;
 }
 ```
 

@@ -39,32 +39,32 @@ This allows to eliminate duplicates and optimize memory utilization.
 
 ```swift
 class Mesh {
-    public var vertices: [Vertex]! = []
-    public var indices: [UInt32]! = []
+  public var vertices: [Vertex]! = []
+  public var indices: [UInt32]! = []
 
-    init(){
-        createMesh()
-    }
+  init(){
+    createMesh()
+  }
 
-    func createMesh() {}
+  func createMesh() {}
 }
 ```
 
 ```swift
 class QuadMesh : Mesh{
-    override func createMesh() {
-        vertices = [
-            Vertex(position: float3( 0.5, 0.5,0), color: float4(1,0,0,1)), //Top Right
-            Vertex(position: float3(-0.5, 0.5,0), color: float4(0,1,0,1)), //Top Left
-            Vertex(position: float3(-0.5,-0.5,0), color: float4(0,0,1,1)), //Bottom Left
-            Vertex(position: float3( 0.5,-0.5,0), color: float4(1,0,1,1))  //Bottom Right
-        ]
+  override func createMesh() {
+    vertices = [
+      Vertex(position: float3( 0.5, 0.5,0), color: float4(1,0,0,1)), //Top Right
+      Vertex(position: float3(-0.5, 0.5,0), color: float4(0,1,0,1)), //Top Left
+      Vertex(position: float3(-0.5,-0.5,0), color: float4(0,0,1,1)), //Bottom Left
+      Vertex(position: float3( 0.5,-0.5,0), color: float4(1,0,1,1))  //Bottom Right
+    ]
 
-        indices = [
-            0,1,2,
-            0,2,3
-        ]
-    }
+    indices = [
+      0,1,2,
+      0,2,3
+    ]
+  }
 }
 ```
 
@@ -77,22 +77,22 @@ The **Mesh Renderer** will create another **MTLBuffer** to send these indexes to
 ```swift
 class MeshRenderer : Component, Renderable {
 
-    ...
+  ...
 
-    private var _vertexBuffer: MTLBuffer!
-    private var _indexBuffer: MTLBuffer!
+  private var _vertexBuffer: MTLBuffer!
+  private var _indexBuffer: MTLBuffer!
 
-    ...
+  ...
 
-    init(mesh: Mesh) {
-        _mesh = mesh
+  init(mesh: Mesh) {
+    _mesh = mesh
 
-        _vertexBuffer = Engine.device.makeBuffer(bytes: _mesh.vertices, length: Vertex.stride * _mesh.vertices.count, options: [])
+    _vertexBuffer = Engine.device.makeBuffer(bytes: _mesh.vertices, length: Vertex.stride * _mesh.vertices.count, options: [])
 
-        if(_mesh.indices.count > 0){
-            _indexBuffer = Engine.device.makeBuffer(bytes: _mesh.indices, length: UInt32.stride * _mesh.indices.count, options: [])
-        }
+    if(_mesh.indices.count > 0){
+      _indexBuffer = Engine.device.makeBuffer(bytes: _mesh.indices, length: UInt32.stride * _mesh.indices.count, options: [])
     }
+  }
 }
 ```
 
@@ -105,23 +105,23 @@ The **Mesh Renderer** will draw the primitives by sending the indices as instruc
 ```swift
 func doRender(renderCommandEncoder: MTLRenderCommandEncoder) {
 
-    ...
+  ...
 
-    if(_mesh.indices.count > 0){
-        renderCommandEncoder.drawIndexedPrimitives(
-            type: MTLPrimitiveType.triangle,
-            indexCount: _mesh.indices.count,
-            indexType: MTLIndexType.uint32,
-            indexBuffer: _indexBuffer,
-            indexBufferOffset: 0,
-            instanceCount: 1 // for now, might change in the future
-        )
-    } else {
-        renderCommandEncoder.drawPrimitives(
-            type: MTLPrimitiveType.triangle,
-            vertexStart: 0,
-            vertexCount: _mesh.vertices.count
-        )
-    }
+  if(_mesh.indices.count > 0){
+    renderCommandEncoder.drawIndexedPrimitives(
+      type: MTLPrimitiveType.triangle,
+      indexCount: _mesh.indices.count,
+      indexType: MTLIndexType.uint32,
+      indexBuffer: _indexBuffer,
+      indexBufferOffset: 0,
+      instanceCount: 1 // for now, might change in the future
+    )
+  } else {
+    renderCommandEncoder.drawPrimitives(
+      type: MTLPrimitiveType.triangle,
+      vertexStart: 0,
+      vertexCount: _mesh.vertices.count
+    )
+  }
 }
 ```

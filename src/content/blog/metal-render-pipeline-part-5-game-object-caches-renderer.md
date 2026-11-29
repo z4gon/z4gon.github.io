@@ -36,24 +36,24 @@ The pseudocode structure of these library classes will be like:
 
 ```swift
 enum ElementType{
-    case Basic
+  case Basic
 }
 
 class ElementsCache<T> {
 
-    private static var _elements: [ElementType: T] = [:]
+  private static var _elements: [ElementType: T] = [:]
 
-    public static func Initialize(){
-        createElements()
-    }
+  public static func Initialize(){
+    createElements()
+  }
 
-    public static func createElements(){
-        _elements.updateValue(BasicElement(), forKey: .Basic)
-    }
+  public static func createElements(){
+    _elements.updateValue(BasicElement(), forKey: .Basic)
+  }
 
-    public static func GetElement(_ elementType: ElementType)->T{
-        return _elements[elementType]!
-    }
+  public static func GetElement(_ elementType: ElementType)->T{
+    return _elements[elementType]!
+  }
 
 }
 ```
@@ -63,23 +63,23 @@ This will allow us to initialize the libraries in the **Engine** class:
 ```swift
 class Engine {
 
-    public static var Device: MTLDevice!
-    public static var CommandQueue: MTLCommandQueue!
+  public static var Device: MTLDevice!
+  public static var CommandQueue: MTLCommandQueue!
 
-    public static func Initialize(device: MTLDevice){
+  public static func Initialize(device: MTLDevice){
 
-        // device is an abstract representation of the GPU
-        // allows to create Metal GPU objects and send them down to the GPU
-        self.Device = device
+    // device is an abstract representation of the GPU
+    // allows to create Metal GPU objects and send them down to the GPU
+    self.Device = device
 
-        // create the command queue to handle commands for the GPU
-        self.CommandQueue = device.makeCommandQueue()
+    // create the command queue to handle commands for the GPU
+    self.CommandQueue = device.makeCommandQueue()
 
-        ShaderCache.Initialize()
-        VertexDescriptorCache.Initialize()
-        RenderPipelineDescriptorCache.Initialize()
-        RenderPipelineStateCache.Initialize()
-    }
+    ShaderCache.Initialize()
+    VertexDescriptorCache.Initialize()
+    RenderPipelineDescriptorCache.Initialize()
+    RenderPipelineStateCache.Initialize()
+  }
 }
 ```
 
@@ -94,33 +94,33 @@ The game object also has the **vertices** array for now, in the future this shou
 ```swift
 class GameObject {
 
-    var vertices: [Vertex]!
-    var vertexBuffer: MTLBuffer!
+  var vertices: [Vertex]!
+  var vertexBuffer: MTLBuffer!
 
-    init() {
-        createVertices()
-        createBuffers()
-    }
+  init() {
+    createVertices()
+    createBuffers()
+  }
 
-    func createVertices() {
-        // counter clock wise to define the face
-        vertices = [
-            Vertex(position: float3(0, 1, 0),   color: float4(0, 0, 1, 1)), // top mid
-            Vertex(position: float3(-1, -1, 0), color: float4(0, 1, 0, 1)), // bot left
-            Vertex(position: float3(1, -1, 0),  color: float4(1, 0, 0, 1)), // top right
-        ]
-    }
+  func createVertices() {
+    // counter clock wise to define the face
+    vertices = [
+      Vertex(position: float3(0, 1, 0),   color: float4(0, 0, 1, 1)), // top mid
+      Vertex(position: float3(-1, -1, 0), color: float4(0, 1, 0, 1)), // bot left
+      Vertex(position: float3(1, -1, 0),  color: float4(1, 0, 0, 1)), // top right
+    ]
+  }
 
-    func createBuffers() {
-        vertexBuffer = Engine.Device.makeBuffer(bytes: vertices, length: Vertex.stride * vertices.count, options: [])
-    }
+  func createBuffers() {
+    vertexBuffer = Engine.Device.makeBuffer(bytes: vertices, length: Vertex.stride * vertices.count, options: [])
+  }
 
-    func render(renderCommandEncoder: MTLRenderCommandEncoder){
+  func render(renderCommandEncoder: MTLRenderCommandEncoder){
 
-        renderCommandEncoder.setRenderPipelineState(RenderPipelineStateLibrary.PipelineState(.Basic))
-        renderCommandEncoder.setVertexBuffer(self.vertexBuffer, offset: 0, index: 0)
-        renderCommandEncoder.drawPrimitives(type: MTLPrimitiveType.triangle, vertexStart: 0, vertexCount: self.vertices.count)
-    }
+    renderCommandEncoder.setRenderPipelineState(RenderPipelineStateLibrary.PipelineState(.Basic))
+    renderCommandEncoder.setVertexBuffer(self.vertexBuffer, offset: 0, index: 0)
+    renderCommandEncoder.drawPrimitives(type: MTLPrimitiveType.triangle, vertexStart: 0, vertexCount: self.vertices.count)
+  }
 }
 ```
 
@@ -134,29 +134,29 @@ For now it is also in charge of initializing the game objects, but that will be 
 
 ```swift
 class GameViewRenderer: NSObject {
-    var gameObject: GameObject = GameObject()
+  var gameObject: GameObject = GameObject()
 }
 
 // we will delegate the rendering to this class
 extension GameViewRenderer: MTKViewDelegate {
 
-    func mtkView(_ view: MTKView, drawableSizeWillChange size: CGSize) {
-        // when the window is resized
-    }
+  func mtkView(_ view: MTKView, drawableSizeWillChange size: CGSize) {
+    // when the window is resized
+  }
 
-    func draw(in view: MTKView){
-        guard let drawable = view.currentDrawable, let renderPassDescriptor = view.currentRenderPassDescriptor else { return }
+  func draw(in view: MTKView){
+    guard let drawable = view.currentDrawable, let renderPassDescriptor = view.currentRenderPassDescriptor else { return }
 
-        let commandBuffer = Engine.CommandQueue.makeCommandBuffer()
+    let commandBuffer = Engine.CommandQueue.makeCommandBuffer()
 
-        let renderCommandEncoder = commandBuffer?.makeRenderCommandEncoder(descriptor: renderPassDescriptor)
+    let renderCommandEncoder = commandBuffer?.makeRenderCommandEncoder(descriptor: renderPassDescriptor)
 
-        self.gameObject.render(renderCommandEncoder: renderCommandEncoder!)
+    self.gameObject.render(renderCommandEncoder: renderCommandEncoder!)
 
-        renderCommandEncoder?.endEncoding()
-        commandBuffer?.present(drawable)
-        commandBuffer?.commit()
-    }
+    renderCommandEncoder?.endEncoding()
+    commandBuffer?.present(drawable)
+    commandBuffer?.commit()
+  }
 }
 ```
 
@@ -171,19 +171,19 @@ In the future this view will also be in charge of **capturing mouse and keyboard
 ```swift
 class GameView: MTKView {
 
-    var renderer: GameViewRenderer!
+  var renderer: GameViewRenderer!
 
-    required init(coder: NSCoder) {
-        super.init(coder: coder)
+  required init(coder: NSCoder) {
+    super.init(coder: coder)
 
-        self.device = MTLCreateSystemDefaultDevice()
-        self.clearColor = Preferences.ClearColor
-        self.colorPixelFormat = Preferences.PixelFormat
+    self.device = MTLCreateSystemDefaultDevice()
+    self.clearColor = Preferences.ClearColor
+    self.colorPixelFormat = Preferences.PixelFormat
 
-        Engine.Initialize(device: self.device!)
+    Engine.Initialize(device: self.device!)
 
-        self.renderer = GameViewRenderer()
-        self.delegate = self.renderer
-    }
+    self.renderer = GameViewRenderer()
+    self.delegate = self.renderer
+  }
 }
 ```

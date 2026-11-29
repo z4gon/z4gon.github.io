@@ -107,23 +107,23 @@ private void OnOrbit(InputValue value) => orbitAmount = value.Get<Vector2>();
 ```cs
 private void OnPointerDelta(InputValue value)
 {
-    orbitAmount = isOrbiting ? value.Get<Vector2>() : Vector2.zero;
-    panAmount = isPanning ? value.Get<Vector2>() * -1.0f : Vector2.zero;
+  orbitAmount = isOrbiting ? value.Get<Vector2>() : Vector2.zero;
+  panAmount = isPanning ? value.Get<Vector2>() * -1.0f : Vector2.zero;
 }
 
 private void OnOrbitStart(InputValue value)
 {
-    isOrbiting = value.isPressed;
+  isOrbiting = value.isPressed;
 }
 
 private void OnPanStart(InputValue value)
 {
-    isPanning = value.isPressed;
+  isPanning = value.isPressed;
 }
 
 private void OnZoom(InputValue value)
 {
-    zoomAmount = value.Get<float>();
+  zoomAmount = value.Get<float>();
 }
 ```
 
@@ -135,12 +135,12 @@ private void OnZoom(InputValue value)
 ```cs
 private void HandlePan()
 {
-    if (panAmount == Vector2.zero) { return; }
+  if (panAmount == Vector2.zero) { return; }
 
-    var direction = camera.transform.right * panAmount.x + camera.transform.up * panAmount.y;
+  var direction = camera.transform.right * panAmount.x + camera.transform.up * panAmount.y;
 
-    camera.transform.position += (direction * panSpeed * Time.deltaTime);
-    PositionPivot();
+  camera.transform.position += (direction * panSpeed * Time.deltaTime);
+  PositionPivot();
 }
 ```
 
@@ -149,14 +149,14 @@ private void HandlePan()
 ```cs
 private void PositionPivot()
 {
-    var distance = 0.0f;
+  var distance = 0.0f;
 
-    var ray = new Ray(cameraTransform.position, cameraTransform.forward);
+  var ray = new Ray(cameraTransform.position, cameraTransform.forward);
 
-    if (floorPlane.Raycast(ray, out distance))
-    {
-        transform.position = ray.GetPoint(distance);
-    }
+  if (floorPlane.Raycast(ray, out distance))
+  {
+    transform.position = ray.GetPoint(distance);
+  }
 }
 ```
 
@@ -167,10 +167,10 @@ private void PositionPivot()
 ```cs
 private void HandleZoom()
 {
-    if (zoomAmount == 0.0f) { return; }
+  if (zoomAmount == 0.0f) { return; }
 
-    var direction = camera.transform.forward;
-    camera.transform.position += (direction * zoomAmount * Time.deltaTime);
+  var direction = camera.transform.forward;
+  camera.transform.position += (direction * zoomAmount * Time.deltaTime);
 }
 ```
 
@@ -182,10 +182,10 @@ private void HandleZoom()
 ```cs
 private void HandleOrbit()
 {
-    if (orbitAmount == Vector2.zero) { return; }
+  if (orbitAmount == Vector2.zero) { return; }
 
-    cameraTransform.RotateAround(transform.position, Vector3.up, -1.0f * orbitAmount.x * orbitSpeed * Time.deltaTime);
-    cameraTransform.RotateAround(transform.position, cameraTransform.right, orbitAmount.y * orbitSpeed * Time.deltaTime);
+  cameraTransform.RotateAround(transform.position, Vector3.up, -1.0f * orbitAmount.x * orbitSpeed * Time.deltaTime);
+  cameraTransform.RotateAround(transform.position, cameraTransform.right, orbitAmount.y * orbitSpeed * Time.deltaTime);
 }
 ```
 

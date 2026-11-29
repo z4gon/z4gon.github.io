@@ -19,3 +19,8 @@
 - Trust deprecation messages literally: try importing the suggested replacement from the package namespace (e.g. `import type { HTMLAttributes } from "preact"`) before assuming it doesn't exist.
 - Keep SCSS nested to mirror the corresponding HTML structure.
 - Use Astro's native Markdown rendering and code highlighting; don't add a separate Markdown renderer or syntax highlighter.
+
+## Content style
+
+- Code fences in `src/content`: 2-space indent per level. Never 4.
+- Images in Markdown: `<figure>` + `<figcaption>`, with source/credit link when known.

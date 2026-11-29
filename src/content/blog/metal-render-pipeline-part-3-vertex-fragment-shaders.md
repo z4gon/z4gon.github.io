@@ -33,8 +33,8 @@ We will expand the data definition for the vertices, including not only the **po
 
 ```swift
 struct Vertex {
-    var position: SIMD3<Float>
-    var color: SIMD4<Float>
+  var position: SIMD3<Float>
+  var color: SIMD4<Float>
 }
 ```
 
@@ -49,18 +49,18 @@ The vertices array now holds objects of this type, and we also need to account f
 var vertices: [Vertex]!
 
 func createVertices() {
-    // counter clock wise to define the face
-    vertices = [
-        Vertex(position: SIMD3<Float>(0, 1, 0),   color: SIMD4<Float>(0, 0, 1, 1)), // top mid
-        Vertex(position: SIMD3<Float>(-1, -1, 0), color: SIMD4<Float>(0, 1, 0, 1)), // bot left
-        Vertex(position: SIMD3<Float>(1, -1, 0),  color: SIMD4<Float>(1, 0, 0, 1)), // top right
-    ]
+  // counter clock wise to define the face
+  vertices = [
+    Vertex(position: SIMD3<Float>(0, 1, 0),   color: SIMD4<Float>(0, 0, 1, 1)), // top mid
+    Vertex(position: SIMD3<Float>(-1, -1, 0), color: SIMD4<Float>(0, 1, 0, 1)), // bot left
+    Vertex(position: SIMD3<Float>(1, -1, 0),  color: SIMD4<Float>(1, 0, 0, 1)), // top right
+  ]
 }
 
 func createBuffers() {
-    let vertexMemSize = MemoryLayout<Vertex>.stride
+  let vertexMemSize = MemoryLayout<Vertex>.stride
 
-    vertexBuffer = device?.makeBuffer(bytes: vertices, length: vertexMemSize * vertices.count, options: [])
+  vertexBuffer = device?.makeBuffer(bytes: vertices, length: vertexMemSize * vertices.count, options: [])
 }
 ```
 
@@ -82,13 +82,13 @@ The interpolation happens at the **Rasterizer** stage.
 
 ```swift
 struct VertexData {
-    float3 position;
-    float4 color;
+  float3 position;
+  float4 color;
 };
 
 struct FragmentData {
-    float4 position [[ position ]]; // use position attribute to prevent interpolation of the value
-    float4 color;
+  float4 position [[ position ]]; // use position attribute to prevent interpolation of the value
+  float4 color;
 };
 ```
 
@@ -98,17 +98,17 @@ We also need to create a new **FragmentData** structure and populate it with the
 
 ```swift
 vertex FragmentData basic_vertex_shader(
-  device VertexData *vertices [[ buffer(0) ]], // access the vertices buffer at buffer with index 0
-  uint vertexID [[ vertex_id ]] // get the vertex id, which corresponds to the index of the vertex in the buffer
+ device VertexData *vertices [[ buffer(0) ]], // access the vertices buffer at buffer with index 0
+ uint vertexID [[ vertex_id ]] // get the vertex id, which corresponds to the index of the vertex in the buffer
 ){
-    VertexData IN = vertices[vertexID];
+  VertexData IN = vertices[vertexID];
 
-    FragmentData OUT;
+  FragmentData OUT;
 
-    OUT.position = float4(IN.position, 1); // return the vertex position in homogeneous screen space
-    OUT.color = IN.color;
+  OUT.position = float4(IN.position, 1); // return the vertex position in homogeneous screen space
+  OUT.color = IN.color;
 
-    return OUT; // return the vertex position in homogeneous screen space
+  return OUT; // return the vertex position in homogeneous screen space
 }
 ```
 
@@ -127,8 +127,8 @@ We get an **interpolated color** coming in, which we can use to paint the corres
 
 ```swift
 fragment half4 basic_fragment_shader(FragmentData IN [[ stage_in ]]){
-    float4 color = IN.color;
-    return half4(color.r, color.g, color.b, color.a);
+  float4 color = IN.color;
+  return half4(color.r, color.g, color.b, color.a);
 }
 ```
 

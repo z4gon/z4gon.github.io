@@ -37,9 +37,9 @@ Define an array of vectors representing the vertices we want to draw in the scre
 ```swift
 // counter clock wise to define the face
 var vertices: [float3] = [
-    float3(0, 1, 0),    // top mid
-    float3(-1, -1, 0),  // bot left
-    float3(1, -1, 0),   // top right
+  float3(0, 1, 0),    // top mid
+  float3(-1, -1, 0),  // bot left
+  float3(1, -1, 0),   // top right
 ]
 ```
 
@@ -55,9 +55,9 @@ The **content** is going to be the **vertices array**, the **total memory amount
 
 ```swift
 func createBuffers() {
-    let vertexMemSize = MemoryLayout<float3>.stride
+  let vertexMemSize = MemoryLayout<float3>.stride
 
-    vertexBuffer = device?.makeBuffer(bytes: vertices, length: vertexMemSize * vertices.count, options: [])
+  vertexBuffer = device?.makeBuffer(bytes: vertices, length: vertexMemSize * vertices.count, options: [])
 }
 ```
 
@@ -74,10 +74,10 @@ The attribute `[[vertex_id]]` allows us to get the vertex index in the buffer.
 
 ```c
 vertex float4 basic_vertex_shader(
-  device float3 *vertices [[ buffer(0) ]], // access the vertices buffer at buffer with index 0
-  uint vertexID [[ vertex_id ]] // get the vertex id, which corresponds to the index of the vertex in the buffer
+ device float3 *vertices [[ buffer(0) ]], // access the vertices buffer at buffer with index 0
+ uint vertexID [[ vertex_id ]] // get the vertex id, which corresponds to the index of the vertex in the buffer
 ){
-    return float4(vertices[vertexID], 1); // return the vertex position in homogeneous screen space
+  return float4(vertices[vertexID], 1); // return the vertex position in homogeneous screen space
 }
 ```
 

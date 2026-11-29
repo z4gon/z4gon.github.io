@@ -135,6 +135,8 @@
     // Monospace font for code blocks
     font-family: 'JetBrains Mono', monospace;
     font-variant-ligatures: none;
+    // 0.875em = 14px at the default 16px base, but scales with user prefs
+    font-size: 0.875em;
     line-height: 1.6;
 
     // dont hash .line, so it matches astro/shiki

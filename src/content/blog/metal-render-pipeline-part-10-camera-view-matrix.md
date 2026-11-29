@@ -36,27 +36,27 @@ The calculation of the **view matrix** is done in the early update method.
 ```swift
 class Camera : Component, EarlyUpdatable {
 
-    public var viewMatrix: float4x4 = matrix_identity_float4x4
-    public var type: CameraType = CameraType.Perspective
+  public var viewMatrix: float4x4 = matrix_identity_float4x4
+  public var type: CameraType = CameraType.Perspective
 
-    func updateViewMatrix() {
-        var result: float4x4 = matrix_identity_float4x4
+  func updateViewMatrix() {
+    var result: float4x4 = matrix_identity_float4x4
 
-        // the world needs to move in the opposite direction than the camera
-        result.translate(position: -gameObject.position)
+    // the world needs to move in the opposite direction than the camera
+    result.translate(position: -gameObject.position)
 //        result.scale(scale: gameObject.scale)
 //
 //        result.rotateX(angle: gameObject.rotation.x)
 //        result.rotateY(angle: gameObject.rotation.y)
 //        result.rotateZ(angle: gameObject.rotation.z)
 
-        viewMatrix = result
-    }
+    viewMatrix = result
+  }
 
-    // to ensure all other components get the accurate camera position
-    func doEarlyUpdate(deltaTime: Float) {
-        updateViewMatrix()
-    }
+  // to ensure all other components get the accurate camera position
+  func doEarlyUpdate(deltaTime: Float) {
+    updateViewMatrix()
+  }
 }
 ```
 
@@ -67,26 +67,26 @@ This is done in the **early update** as well, so that other components can use t
 ```swift
 class DebugCameraComponent : Camera {
 
-    override func doEarlyUpdate(deltaTime: Float) {
+  override func doEarlyUpdate(deltaTime: Float) {
 
-        if(Keyboard.isKeyPressed(KeyCodes.upArrow)){
-            gameObject.position.y += deltaTime
-        }
-
-        if(Keyboard.isKeyPressed(KeyCodes.downArrow)){
-            gameObject.position.y -= deltaTime
-        }
-
-        if(Keyboard.isKeyPressed(KeyCodes.leftArrow)){
-            gameObject.position.x -= deltaTime
-        }
-
-        if(Keyboard.isKeyPressed(KeyCodes.rightArrow)){
-            gameObject.position.x += deltaTime
-        }
-
-        super.doEarlyUpdate(deltaTime: deltaTime)
+    if(Keyboard.isKeyPressed(KeyCodes.upArrow)){
+      gameObject.position.y += deltaTime
     }
+
+    if(Keyboard.isKeyPressed(KeyCodes.downArrow)){
+      gameObject.position.y -= deltaTime
+    }
+
+    if(Keyboard.isKeyPressed(KeyCodes.leftArrow)){
+      gameObject.position.x -= deltaTime
+    }
+
+    if(Keyboard.isKeyPressed(KeyCodes.rightArrow)){
+      gameObject.position.x += deltaTime
+    }
+
+    super.doEarlyUpdate(deltaTime: deltaTime)
+  }
 }
 ```
 
@@ -94,8 +94,8 @@ The components can then use the camera position when trying to get the mouse pos
 
 ```swift
 public static func getMouseViewportPosition(_ camera: Camera)->float2{
-    let viewportPosition = getMouseViewportPosition()
-    return float2(viewportPosition.x + camera.gameObject.position.x, viewportPosition.y + camera.gameObject.position.y)
+  let viewportPosition = getMouseViewportPosition()
+  return float2(viewportPosition.x + camera.gameObject.position.x, viewportPosition.y + camera.gameObject.position.y)
 }
 ```
 
@@ -112,21 +112,21 @@ The **view matrix** is updated by the camera itself, and since the camera will b
 ```swift
 class Scene : Transform {
 
-    private var _sceneConstants: SceneConstants! = SceneConstants()
+  private var _sceneConstants: SceneConstants! = SceneConstants()
 
-    func updateSceneConstants() {
-        _sceneConstants.viewMatrix = CameraManager.mainCamera.viewMatrix
-    }
+  func updateSceneConstants() {
+    _sceneConstants.viewMatrix = CameraManager.mainCamera.viewMatrix
+  }
 
-    override func render(renderCommandEncoder: MTLRenderCommandEncoder) {
+  override func render(renderCommandEncoder: MTLRenderCommandEncoder) {
 
-        updateSceneConstants()
+    updateSceneConstants()
 
-        // set the view matrix
-        renderCommandEncoder.setVertexBytes(&_sceneConstants, length: SceneConstants.stride, index: 2)
+    // set the view matrix
+    renderCommandEncoder.setVertexBytes(&_sceneConstants, length: SceneConstants.stride, index: 2)
 
-        super.render(renderCommandEncoder: renderCommandEncoder)
-    }
+    super.render(renderCommandEncoder: renderCommandEncoder)
+  }
 }
 ```
 
@@ -144,20 +144,20 @@ float4 viewSpaceCoordinates = viewMatrix * modelMatrix * objectSpaceCoordinates
 
 ```c
 vertex FragmentData basic_vertex_shader(
-  // metal can infer the data because we are describing it using the vertex descriptor
-  const VertexData IN [[ stage_in ]],
-  constant ModelConstants &modelConstants [[ buffer(1) ]],
-  constant SceneConstants &sceneConstants [[ buffer(2) ]]
+ // metal can infer the data because we are describing it using the vertex descriptor
+ const VertexData IN [[ stage_in ]],
+ constant ModelConstants &modelConstants [[ buffer(1) ]],
+ constant SceneConstants &sceneConstants [[ buffer(2) ]]
 ){
-    FragmentData OUT;
+  FragmentData OUT;
 
-    // return the vertex position in homogeneous screen space
-    // ProjectionMatrix * ViewMatrix * ModelMatrix * ObjectPosition = HSCPosition
-    OUT.position = sceneConstants.viewMatrix * modelConstants.modelMatrix * float4(IN.position, 1);
+  // return the vertex position in homogeneous screen space
+  // ProjectionMatrix * ViewMatrix * ModelMatrix * ObjectPosition = HSCPosition
+  OUT.position = sceneConstants.viewMatrix * modelConstants.modelMatrix * float4(IN.position, 1);
 
-    OUT.color = IN.color;
+  OUT.color = IN.color;
 
-    return OUT;
+  return OUT;
 }
 ```
 

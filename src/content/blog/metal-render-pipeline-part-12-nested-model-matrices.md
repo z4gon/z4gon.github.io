@@ -31,49 +31,49 @@ Each **transform** will check if it has a parent, and will multiply the **parent
 
 ```swift
 class Transform {
-    ...
+  ...
 
-    public var modelMatrix: float4x4 = matrix_identity_float4x4
+  public var modelMatrix: float4x4 = matrix_identity_float4x4
 
-    private var _parent: Transform?
-    public var parent: Transform? {
-        return _parent
+  private var _parent: Transform?
+  public var parent: Transform? {
+    return _parent
+  }
+
+  public func setParent(_ parent: Transform){
+    _parent = parent
+  }
+
+  private func updateModelMatrix() {
+    var result: float4x4 = matrix_identity_float4x4
+
+    result.translate(position: position)
+    result.scale(scale: scale)
+
+    result.rotateX(angle: rotation.x)
+    result.rotateY(angle: rotation.y)
+    result.rotateZ(angle: rotation.z)
+
+    if(_parent != nil){
+      modelMatrix = _parent!.modelMatrix * result
+    } else {
+      modelMatrix = result
+    }
+  }
+
+  // https://docs.unity3d.com/ScriptReference/MonoBehaviour.LateUpdate.html
+  // LateUpdate is called after all Update functions have been called
+  public func lateUpdate(){
+    if let updatableSelf = self as? LateUpdatable {
+      updatableSelf.doLateUpdate()
     }
 
-    public func setParent(_ parent: Transform){
-        _parent = parent
+    updateModelMatrix()
+
+    for child in _children {
+      child.lateUpdate()
     }
-
-    private func updateModelMatrix() {
-        var result: float4x4 = matrix_identity_float4x4
-
-        result.translate(position: position)
-        result.scale(scale: scale)
-
-        result.rotateX(angle: rotation.x)
-        result.rotateY(angle: rotation.y)
-        result.rotateZ(angle: rotation.z)
-
-        if(_parent != nil){
-            modelMatrix = _parent!.modelMatrix * result
-        } else {
-            modelMatrix = result
-        }
-    }
-
-    // https://docs.unity3d.com/ScriptReference/MonoBehaviour.LateUpdate.html
-    // LateUpdate is called after all Update functions have been called
-    public func lateUpdate(){
-        if let updatableSelf = self as? LateUpdatable {
-            updatableSelf.doLateUpdate()
-        }
-
-        updateModelMatrix()
-
-        for child in _children {
-            child.lateUpdate()
-        }
-    }
+  }
 }
 ```
 

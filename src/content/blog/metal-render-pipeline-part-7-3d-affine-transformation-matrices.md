@@ -34,20 +34,20 @@ The Affine **translation** **matrix** allows to transform the **position** of th
 
 ```swift
 mutating func translate(position: float3) {
-    var result = matrix_identity_float4x4
+  var result = matrix_identity_float4x4
 
-    let x = position.x
-    let y = position.y
-    let z = position.z
+  let x = position.x
+  let y = position.y
+  let z = position.z
 
-    result.columns = (
-        float4(1, 0, 0, 0),
-        float4(0, 1, 0, 0),
-        float4(0, 0, 1, 0),
-        float4(x, y, z, 1)
-    )
+  result.columns = (
+    float4(1, 0, 0, 0),
+    float4(0, 1, 0, 0),
+    float4(0, 0, 1, 0),
+    float4(x, y, z, 1)
+  )
 
-    self = matrix_multiply(self, result)
+  self = matrix_multiply(self, result)
 }
 ```
 
@@ -59,20 +59,20 @@ The Affine **scaling** **matrix** allows to transform the **scale** of the game 
 
 ```swift
 mutating func scale(scale: float3) {
-    var result = matrix_identity_float4x4
+  var result = matrix_identity_float4x4
 
-    let x = scale.x
-    let y = scale.y
-    let z = scale.z
+  let x = scale.x
+  let y = scale.y
+  let z = scale.z
 
-    result.columns = (
-        float4(x, 0, 0, 0),
-        float4(0, y, 0, 0),
-        float4(0, 0, z, 0),
-        float4(0, 0, 0, 1)
-    )
+  result.columns = (
+    float4(x, 0, 0, 0),
+    float4(0, y, 0, 0),
+    float4(0, 0, z, 0),
+    float4(0, 0, 0, 1)
+  )
 
-    self = matrix_multiply(self, result)
+  self = matrix_multiply(self, result)
 }
 ```
 
@@ -86,51 +86,51 @@ These matrices introduce the **gimbal lock** problem, which is solved by using *
 
 ```swift
 mutating func rotateX(angle: Float) {
-    var result = matrix_identity_float4x4
+  var result = matrix_identity_float4x4
 
-    let s = sin(angle)
-    let c = cos(angle)
+  let s = sin(angle)
+  let c = cos(angle)
 
-    result.columns = (
-        float4(1, 0, 0, 0),
-        float4(0, c, s, 0),
-        float4(0, -s, c, 0),
-        float4(0, 0, 0, 1)
-    )
+  result.columns = (
+    float4(1, 0, 0, 0),
+    float4(0, c, s, 0),
+    float4(0, -s, c, 0),
+    float4(0, 0, 0, 1)
+  )
 
-    self = matrix_multiply(self, result)
+  self = matrix_multiply(self, result)
 }
 
 mutating func rotateY(angle: Float) {
-    var result = matrix_identity_float4x4
+  var result = matrix_identity_float4x4
 
-    let s = sin(angle)
-    let c = cos(angle)
+  let s = sin(angle)
+  let c = cos(angle)
 
-    result.columns = (
-        float4(c, 0, -s, 0),
-        float4(0, 1, 0, 0),
-        float4(s, 0, c, 0),
-        float4(0, 0, 0, 1)
-    )
+  result.columns = (
+    float4(c, 0, -s, 0),
+    float4(0, 1, 0, 0),
+    float4(s, 0, c, 0),
+    float4(0, 0, 0, 1)
+  )
 
-    self = matrix_multiply(self, result)
+  self = matrix_multiply(self, result)
 }
 
 mutating func rotateZ(angle: Float) {
-    var result = matrix_identity_float4x4
+  var result = matrix_identity_float4x4
 
-    let s = sin(angle)
-    let c = cos(angle)
+  let s = sin(angle)
+  let c = cos(angle)
 
-    result.columns = (
-        float4(c, s, 0, 0),
-        float4(-s, c, 0, 0),
-        float4(0, 0, 1, 0),
-        float4(0, 0, 0, 1)
-    )
+  result.columns = (
+    float4(c, s, 0, 0),
+    float4(-s, c, 0, 0),
+    float4(0, 0, 1, 0),
+    float4(0, 0, 0, 1)
+  )
 
-    self = matrix_multiply(self, result)
+  self = matrix_multiply(self, result)
 }
 ```
 
@@ -151,34 +151,34 @@ We will also need to take into consideration parent transforms in the future.
 ```swift
 class MeshRenderer : Component, Renderable {
 
-    private var _modelConstants: ModelConstants! = ModelConstants()
+  private var _modelConstants: ModelConstants! = ModelConstants()
 
-    ...
+  ...
 
-    func updateModelConstants() {
-        var modelMatrix: float4x4 = matrix_identity_float4x4
+  func updateModelConstants() {
+    var modelMatrix: float4x4 = matrix_identity_float4x4
 
-        modelMatrix.translate(position: gameObject.position)
-        modelMatrix.scale(scale: gameObject.scale)
+    modelMatrix.translate(position: gameObject.position)
+    modelMatrix.scale(scale: gameObject.scale)
 
-        modelMatrix.rotateX(angle: gameObject.rotation.x)
-        modelMatrix.rotateY(angle: gameObject.rotation.y)
-        modelMatrix.rotateZ(angle: gameObject.rotation.z)
+    modelMatrix.rotateX(angle: gameObject.rotation.x)
+    modelMatrix.rotateY(angle: gameObject.rotation.y)
+    modelMatrix.rotateZ(angle: gameObject.rotation.z)
 
-        _modelConstants.modelMatrix = modelMatrix
-    }
+    _modelConstants.modelMatrix = modelMatrix
+  }
 
-    func doRender(renderCommandEncoder: MTLRenderCommandEncoder) {
+  func doRender(renderCommandEncoder: MTLRenderCommandEncoder) {
 
-        updateModelConstants()
+    updateModelConstants()
 
-        // set the transformation matrix
-        renderCommandEncoder.setVertexBytes(&_modelConstants, length: ModelConstants.stride, index: 1)
+    // set the transformation matrix
+    renderCommandEncoder.setVertexBytes(&_modelConstants, length: ModelConstants.stride, index: 1)
 
-        renderCommandEncoder.setRenderPipelineState(RenderPipelineStateCache.getPipelineState(.Basic))
-        renderCommandEncoder.setVertexBuffer(_vertexBuffer, offset: 0, index: 0)
-        renderCommandEncoder.drawPrimitives(type: MTLPrimitiveType.triangle, vertexStart: 0, vertexCount: _mesh.vertices.count)
-    }
+    renderCommandEncoder.setRenderPipelineState(RenderPipelineStateCache.getPipelineState(.Basic))
+    renderCommandEncoder.setVertexBuffer(_vertexBuffer, offset: 0, index: 0)
+    renderCommandEncoder.drawPrimitives(type: MTLPrimitiveType.triangle, vertexStart: 0, vertexCount: _mesh.vertices.count)
+  }
 }
 ```
 
@@ -188,22 +188,22 @@ By doing a **matrix multiplication** between the **model matrix** and the **vert
 
 ```c
 struct ModelConstants {
-    float4x4 modelMatrix;
+  float4x4 modelMatrix;
 };
 
 vertex FragmentData basic_vertex_shader(
-  // metal can infer the data because we are describing it using the vertex descriptor
-  const VertexData IN [[ stage_in ]],
-  constant ModelConstants &modelConstants [[ buffer(1) ]]
+ // metal can infer the data because we are describing it using the vertex descriptor
+ const VertexData IN [[ stage_in ]],
+ constant ModelConstants &modelConstants [[ buffer(1) ]]
 ){
-    FragmentData OUT;
+  FragmentData OUT;
 
-    // return the vertex position in homogeneous screen space
-    OUT.position = modelConstants.modelMatrix * float4(IN.position, 1);
+  // return the vertex position in homogeneous screen space
+  OUT.position = modelConstants.modelMatrix * float4(IN.position, 1);
 
-    OUT.color = IN.color;
+  OUT.color = IN.color;
 
-    return OUT;
+  return OUT;
 }
 ```
 

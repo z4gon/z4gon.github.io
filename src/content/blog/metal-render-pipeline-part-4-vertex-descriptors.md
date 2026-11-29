@@ -81,8 +81,8 @@ The struct for the Vertex Data now needs to describe the attributes using the in
 
 ```c
 struct VertexData {
-    float3 position [[ attribute(0) ]];
-    float4 color [[ attribute(1) ]];
+  float3 position [[ attribute(0) ]];
+  float4 color [[ attribute(1) ]];
 };
 ```
 
@@ -90,16 +90,16 @@ The Vertex Shader can now just take in the corresponding Vertex Data struct usin
 
 ```c
 vertex FragmentData basic_vertex_shader(
-  // metal can infer the data because we are describing it using the vertex descriptor
-  const VertexData IN [[ stage_in ]]
+ // metal can infer the data because we are describing it using the vertex descriptor
+ const VertexData IN [[ stage_in ]]
 ){
-    FragmentData OUT;
+  FragmentData OUT;
 
-    // return the vertex position in homogeneous screen space
-    OUT.position = float4(IN.position, 1);
-    OUT.color = IN.color;
+  // return the vertex position in homogeneous screen space
+  OUT.position = float4(IN.position, 1);
+  OUT.color = IN.color;
 
-    return OUT;
+  return OUT;
 }
 ```
 
