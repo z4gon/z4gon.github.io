@@ -158,6 +158,14 @@
     }
   }
 
+  // dont hash iframe.youtube-embed, so it matches the satteri classname
+  :global(iframe.youtube-embed) {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+  }
+
   hr {
     margin: 4em 0;
   }
