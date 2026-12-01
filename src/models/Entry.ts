@@ -1,6 +1,7 @@
 import { reference } from 'astro:content'
 import { z } from 'astro/zod'
 import Category from './enums/Category'
+import DigitalStore from './enums/DigitalStore'
 import EntryType from './enums/EntryType'
 import Tag from './enums/Tag'
 import Technology from './enums/Technology'
@@ -38,6 +39,16 @@ export const entrySchema = z
     metaImageUrl: z.string(),
 
     gitHubUrl: z.string().optional(),
+
+    // store links
+    storeUrls: z
+      .array(
+        z.object({
+          url: z.string(),
+          store: z.enum(DigitalStore),
+        }),
+      )
+      .optional(),
 
     carousel: z
       .object({
