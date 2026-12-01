@@ -1,4 +1,22 @@
-enum Tag {
+export enum Category {
+  Shaders = 'Shaders',
+  ComputeShaders = 'Compute Shaders',
+  VisualEffects = 'Visual Effects',
+  GameDev = 'Game Dev',
+}
+
+export enum DigitalStore {
+  AppleAppStore = 'apple-app-store',
+  GooglePlayStore = 'google-play-store',
+  ItchIO = 'itch.io',
+}
+
+export enum EntryType {
+  Project = 'project',
+  BlogPost = 'blog-post',
+}
+
+export enum Tag {
   ComputeShader = 'Compute Shader',
   Cg = 'Cg',
   HLSL = 'HLSL',
@@ -39,4 +57,9 @@ enum Tag {
   TypeScript = 'TypeScript',
 }
 
-export default Tag
+export enum Technology {
+  UnityEngine = 'UnityEngine',
+  UnrealEngine = 'UnrealEngine',
+  Metal = 'Metal',
+  GodotEngine = 'GodotEngine',
+}

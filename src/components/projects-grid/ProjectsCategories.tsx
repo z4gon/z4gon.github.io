@@ -1,5 +1,5 @@
 import { useState } from 'preact/hooks'
-import Category from '../../models/enums/Category'
+import { Category } from '../../models/enums'
 import type { ProjectPreview } from '../../models/Project'
 import SearchProjects from './SearchProjects'
 import ProjectsGrid from './ProjectsGrid'

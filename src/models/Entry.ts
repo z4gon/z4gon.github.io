@@ -1,10 +1,6 @@
 import { reference } from 'astro:content'
 import { z } from 'astro/zod'
-import Category from './enums/Category'
-import DigitalStore from './enums/DigitalStore'
-import EntryType from './enums/EntryType'
-import Tag from './enums/Tag'
-import Technology from './enums/Technology'
+import { Category, DigitalStore, EntryType, Tag, Technology } from './enums'
 
 export const entrySchema = z
   .object({
