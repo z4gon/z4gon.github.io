@@ -34,6 +34,9 @@ export const entrySchema = z
       videoUrl: z.string().optional(),
     }),
 
+    // social embeds (og:image, twitter:image)
+    metaImageUrl: z.string(),
+
     carousel: z
       .object({
         imagesUrls: z.array(z.string()).default([]),
