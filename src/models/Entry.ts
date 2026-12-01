@@ -41,36 +41,35 @@ export const entrySchema = z
       })
       .optional(),
   })
-  // blog posts require an author
-  .refine(
-    (entry) => entry.type !== EntryType.BlogPost || entry.author !== undefined,
-    { message: 'blog posts must define an author' },
-  )
-  // blog posts require a summary
-  .refine(
-    (entry) => entry.type !== EntryType.BlogPost || entry.summary !== undefined,
-    { message: 'blog posts must define a summary' },
-  )
-  // projects require a category
-  .refine(
-    (entry) => entry.type !== EntryType.Project || entry.category !== undefined,
-    { message: 'projects must define a category' },
-  )
-  // projects require a video thumbnail
-  .refine(
-    (entry) =>
-      entry.type !== EntryType.Project ||
-      entry.thumbnail.videoUrl !== undefined,
-    { message: 'projects must define a video thumbnail' },
-  )
-  // projects require a carousel
-  .refine(
-    (entry) =>
-      entry.type !== EntryType.Project ||
-      (entry.carousel !== undefined &&
-        (entry.carousel.imagesUrls.length > 0 ||
-          entry.carousel.videosUrls.length > 0)),
-    { message: 'projects must define a non-empty carousel' },
-  )
+  // per-type requirements, all reported in a single pass
+  .superRefine((entry, ctx) => {
+    const addIssue = (path: string, message: string) =>
+      ctx.addIssue({ code: 'custom', path: [path], message })
+
+    if (entry.type === EntryType.BlogPost) {
+      if (entry.author === undefined) {
+        addIssue('author', 'blog posts must define an author')
+      }
+      if (entry.summary === undefined) {
+        addIssue('summary', 'blog posts must define a summary')
+      }
+    }
+
+    if (entry.type === EntryType.Project) {
+      if (entry.category === undefined) {
+        addIssue('category', 'projects must define a category')
+      }
+      if (entry.thumbnail.videoUrl === undefined) {
+        addIssue('thumbnail.videoUrl', 'projects must define a video thumbnail')
+      }
+      if (
+        entry.carousel === undefined ||
+        (entry.carousel.imagesUrls.length === 0 &&
+          entry.carousel.videosUrls.length === 0)
+      ) {
+        addIssue('carousel', 'projects must define a non-empty carousel')
+      }
+    }
+  })
 
 export type EntryData = z.infer<typeof entrySchema>
