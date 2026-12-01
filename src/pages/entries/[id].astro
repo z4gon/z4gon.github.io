@@ -1,0 +1,41 @@
+---
+import PortfolioEntry from '../../components/entry/PortfolioEntry'
+import Container from '../../components/page/Container'
+import Spacer from '../../components/Spacer'
+import Base from '../../layouts/Base.astro'
+import Page from '../../layouts/Page.astro'
+import { getCollection, type CollectionEntry } from 'astro:content'
+
+// Generate a path for each collection entry and its aliases.
+export async function getStaticPaths() {
+  const entries = await getCollection('entries', ({ data }) => data.visible)
+
+  return entries.flatMap((entry) =>
+    [entry.id, ...(entry.data.aliases ?? [])].map((id) => ({
+      params: { id },
+      props: { entry },
+    })),
+  )
+}
+
+interface Props {
+  entry: CollectionEntry<'entries'>
+}
+
+const { entry } = Astro.props
+---
+
+<Base
+  title={entry.data.title}
+  description={entry.data.summary}
+  metaImageUrl={entry.data.metaImageUrl}
+  path={`/entries/${entry.id}`}
+>
+  <Page>
+    <Container wide={false}>
+      <Spacer amount="xl" />
+      <PortfolioEntry entry={entry.data} />
+      <Spacer amount="xl" />
+    </Container>
+  </Page>
+</Base>
