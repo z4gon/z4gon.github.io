@@ -37,6 +37,8 @@ export const entrySchema = z
     // social embeds (og:image, twitter:image)
     metaImageUrl: z.string(),
 
+    gitHubUrl: z.string().optional(),
+
     carousel: z
       .object({
         imagesUrls: z.array(z.string()).default([]),
