@@ -1,6 +1,7 @@
 .storeLinks {
   display: flex;
   flex-direction: row;
+  flex-wrap: wrap;
   align-items: center;
 
   .itchioBadge {
@@ -16,13 +17,13 @@
 
   @media screen and (max-width: 640px) {
     .itchioBadge {
-      width: 100px;
+      width: 130px;
     }
     .appleAppStoreBadge {
-      width: 100px;
+      width: 130px;
     }
     .googlePlayStoreBadge {
-      width: 130px;
+      width: 160px;
     }
   }
 }

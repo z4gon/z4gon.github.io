@@ -1,18 +1,22 @@
 import styles from './StoreLinks.module.scss'
 import Link from '../link/Link'
+import type { ComponentChildren } from 'preact'
 
 interface StoreLinksProps {
   appleAppStoreUrl?: string
   googlePlayStoreUrl?: string
   itchioUrl?: string
+  // Rendered at the end of the badges row (e.g. a repo link button).
+  extraLinks?: ComponentChildren
 }
 
 const StoreLinks = ({
   appleAppStoreUrl,
   googlePlayStoreUrl,
   itchioUrl,
+  extraLinks,
 }: StoreLinksProps) => {
-  if (!appleAppStoreUrl && !googlePlayStoreUrl && !itchioUrl) {
+  if (!appleAppStoreUrl && !googlePlayStoreUrl && !itchioUrl && !extraLinks) {
     return null
   }
   return (
@@ -44,6 +48,7 @@ const StoreLinks = ({
           />
         </Link>
       )}
+      {extraLinks}
     </div>
   )
 }
