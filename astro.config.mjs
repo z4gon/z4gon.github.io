@@ -2,6 +2,7 @@ import { defineConfig } from 'astro/config'
 import { satteri } from '@astrojs/markdown-satteri'
 import preact from '@astrojs/preact'
 import youtubeEmbedPlugin from './src/satteri-mdast-plugins/youtubeEmbed'
+import clearFloatsPlugin from './src/satteri-mdast-plugins/clearFloats'
 
 // https://astro.build/config
 export default defineConfig({
@@ -13,10 +14,10 @@ export default defineConfig({
     }),
   ],
   markdown: {
-    // ::youtube[VIDEO_ID] embeds
+    // ::youtube[VIDEO_ID] embeds, ::clear stops text wrapping floats
     processor: satteri({
       features: { directive: true },
-      mdastPlugins: [youtubeEmbedPlugin],
+      mdastPlugins: [youtubeEmbedPlugin, clearFloatsPlugin],
     }),
 
     // code syntax highlighting
