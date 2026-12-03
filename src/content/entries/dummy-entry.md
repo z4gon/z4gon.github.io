@@ -28,12 +28,9 @@ thumbnail:
 metaImageUrl: /res/images/dummy-entry.png
 gitHubUrl: https://github.com/z4gon/z4gon.github.io
 storeUrls:
-  - url: https://example.com/app
-    store: apple-app-store
-  - url: https://example.com/play
-    store: google-play-store
-  - url: https://example.com/itch
-    store: itch.io
+  apple-app-store: https://example.com/app
+  google-play-store: https://example.com/play
+  itch.io: https://example.com/itch
 carousel:
   imagesUrls:
     - https://images.unsplash.com/photo-1506744038136-46273834b3fb

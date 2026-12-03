@@ -36,15 +36,8 @@ export const entrySchema = z
 
     gitHubUrl: z.string().optional(),
 
-    // store links
-    storeUrls: z
-      .array(
-        z.object({
-          url: z.string(),
-          store: z.enum(DigitalStore),
-        }),
-      )
-      .optional(),
+    // store name -> store page URL
+    storeUrls: z.record(z.enum(DigitalStore), z.string()).optional(),
 
     carousel: z
       .object({

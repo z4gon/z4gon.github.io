@@ -1,5 +1,6 @@
 import type { ComponentChildren } from 'preact'
 import type { ProjectData } from '../../models/Project'
+import { DigitalStore } from '../../models/enums'
 import DateTag from '../DateTag'
 import ExternalLink from '../link/ExternalLink'
 import GitHubIcon from '../icons/GitHubIcon'
@@ -113,9 +114,11 @@ const Project = ({
         {(appleAppStoreUrl || googlePlayStoreUrl || itchioUrl) && (
           <ProjectDetailsSection>
             <StoreLinks
-              appleAppStoreUrl={appleAppStoreUrl}
-              googlePlayStoreUrl={googlePlayStoreUrl}
-              itchioUrl={itchioUrl}
+              storeUrls={{
+                [DigitalStore.AppleAppStore]: appleAppStoreUrl,
+                [DigitalStore.GooglePlayStore]: googlePlayStoreUrl,
+                [DigitalStore.ItchIO]: itchioUrl,
+              }}
             />
           </ProjectDetailsSection>
         )}

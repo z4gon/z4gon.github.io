@@ -1,53 +1,63 @@
+import type { ComponentChildren } from 'preact'
+import { DigitalStore } from '../../models/enums'
 import styles from './StoreLinks.module.scss'
 import Link from '../link/Link'
-import type { ComponentChildren } from 'preact'
+
+// Store name -> store page URL.
+export type StoreUrls = Partial<Record<DigitalStore, string>>
 
 interface StoreLinksProps {
-  appleAppStoreUrl?: string
-  googlePlayStoreUrl?: string
-  itchioUrl?: string
+  storeUrls?: StoreUrls
   // Rendered at the end of the badges row (e.g. a repo link button).
   extraLinks?: ComponentChildren
 }
 
-const StoreLinks = ({
-  appleAppStoreUrl,
-  googlePlayStoreUrl,
-  itchioUrl,
-  extraLinks,
-}: StoreLinksProps) => {
-  if (!appleAppStoreUrl && !googlePlayStoreUrl && !itchioUrl && !extraLinks) {
+// Badge image, SCSS class and alt text per store.
+const BADGES: Record<
+  DigitalStore,
+  { imageUrl: string; className: string; alt: string }
+> = {
+  [DigitalStore.AppleAppStore]: {
+    imageUrl: '/img/badge/app-store.svg',
+    className: 'appleAppStoreBadge',
+    alt: 'Download on the App Store',
+  },
+  [DigitalStore.GooglePlayStore]: {
+    imageUrl: '/img/badge/google-play.png',
+    className: 'googlePlayStoreBadge',
+    alt: 'Get it on Google Play',
+  },
+  [DigitalStore.ItchIO]: {
+    imageUrl: '/img/badge/itch-io.svg',
+    className: 'itchioBadge',
+    alt: 'View on itch.io',
+  },
+}
+
+const StoreLinks = ({ storeUrls = {}, extraLinks }: StoreLinksProps) => {
+  const hasStores = Object.values(storeUrls).some(Boolean)
+  if (!hasStores && !extraLinks) {
     return null
   }
+
   return (
     <div className={styles.storeLinks}>
-      {itchioUrl && (
-        <Link href={itchioUrl} newTab>
-          <img
-            src="/img/badge/itch-io.svg"
-            alt="View on itch.io"
-            className={styles.itchioBadge}
-          />
-        </Link>
-      )}
-      {appleAppStoreUrl && (
-        <Link href={appleAppStoreUrl} newTab>
-          <img
-            src="/img/badge/app-store.svg"
-            alt="Download on the App Store"
-            className={styles.appleAppStoreBadge}
-          />
-        </Link>
-      )}
-      {googlePlayStoreUrl && (
-        <Link href={googlePlayStoreUrl} newTab>
-          <img
-            src="/img/badge/google-play.png"
-            alt="Get it on Google Play"
-            className={styles.googlePlayStoreBadge}
-          />
-        </Link>
-      )}
+      {Object.values(DigitalStore).map((store) => {
+        const url = storeUrls[store]
+        if (!url) {
+          return null
+        }
+        const badge = BADGES[store]
+        return (
+          <Link href={url} newTab key={store}>
+            <img
+              src={badge.imageUrl}
+              alt={badge.alt}
+              className={styles[badge.className]}
+            />
+          </Link>
+        )
+      })}
       {extraLinks}
     </div>
   )
