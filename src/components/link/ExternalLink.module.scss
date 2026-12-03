@@ -35,6 +35,13 @@
     }
   }
 
+  &.iconStart {
+    .iconSvg {
+      margin-right: 6px;
+      margin-left: 0;
+    }
+  }
+
   &:hover {
     border: solid 1px var(--button-bg-highlight);
 
