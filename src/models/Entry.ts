@@ -16,7 +16,7 @@ export const entrySchema = z
     subtitle: z.string().optional(),
     summary: z.string().optional(),
 
-    author: reference('authors').optional(),
+    author: reference('authors'),
 
     // prevent dead links when an entry id is renamed
     aliases: z.array(z.string()).optional(),
@@ -59,9 +59,6 @@ export const entrySchema = z
       ctx.addIssue({ code: 'custom', path: [path], message })
 
     if (entry.type === EntryType.BlogPost) {
-      if (entry.author === undefined) {
-        addIssue('author', 'blog posts must define an author')
-      }
       if (entry.summary === undefined) {
         addIssue('summary', 'blog posts must define a summary')
       }
