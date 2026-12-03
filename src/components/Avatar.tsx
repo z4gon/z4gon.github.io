@@ -1,5 +1,5 @@
 import styles from './Avatar.module.scss'
-import classNames from '../../utils/classNames'
+import classNames from '../utils/classNames'
 
 interface AvatarProps {
   username: string

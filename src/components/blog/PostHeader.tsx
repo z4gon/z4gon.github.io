@@ -1,6 +1,6 @@
 import type { Author } from '../../models/Author'
 import DateTag from '../DateTag'
-import Avatar from './Avatar'
+import Avatar from '../Avatar'
 import HeroImage from './HeroImage'
 import PostTitle from './PostTitle'
 import styles from './PostHeader.module.scss'

@@ -1,7 +1,7 @@
 import type { ComponentChildren } from 'preact'
-import { DigitalStore } from '../../models/enums'
+import { DigitalStore } from '../models/enums'
 import styles from './StoreLinks.module.scss'
-import Link from '../link/Link'
+import Link from './link/Link'
 
 // Store name -> store page URL.
 export type StoreUrls = Partial<Record<DigitalStore, string>>

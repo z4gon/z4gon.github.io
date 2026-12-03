@@ -1,7 +1,7 @@
 import type { BlogPostPreview } from '../../models/BlogPost'
 import DateTag from '../DateTag'
 import Link from '../link/Link'
-import Avatar from './Avatar'
+import Avatar from '../Avatar'
 import styles from './PostPreview.module.scss'
 
 type PostPreviewProps = BlogPostPreview
