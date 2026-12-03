@@ -32,7 +32,7 @@ const hasMarkdownContent = Boolean(entry.body?.trim())
 
 <Base
   title={`${entry.data.title} | Project`}
-  description={entry.data.details[0] || entry.data.subtitle}
+  metaDescription={entry.data.details[0] || entry.data.subtitle}
   metaImageUrl={entry.data.metaImageUrl}
   path={`/project/${entry.id}`}
 >

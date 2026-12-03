@@ -6,14 +6,14 @@ import { gaMeasurementId } from '../config'
 // page-level overrides, falling back to site config (inside Metatags)
 interface Props {
   title?: string
-  description?: string
+  metaDescription?: string
   metaImageUrl?: string
   path?: string
 }
 
 const {
   title,
-  description,
+  metaDescription,
   metaImageUrl,
   path = Astro.url.pathname,
 } = Astro.props
@@ -32,7 +32,7 @@ const useAnalytics = import.meta.env.PROD
     <Metatags
       path={path}
       title={title}
-      description={description}
+      metaDescription={metaDescription}
       metaImageUrl={metaImageUrl}
     />
     {/* Webfonts: Open Sans (body) + JetBrains Mono (code blocks) */}

@@ -23,11 +23,15 @@ interface Props {
 }
 
 const { entry } = Astro.props
+// SEO meta description: summary plus the entry's tags.
+const metaDescription = [entry.data.summary, entry.data.tags.join(', ')]
+  .filter(Boolean)
+  .join(' · ')
 ---
 
 <Base
   title={entry.data.title}
-  description={entry.data.summary}
+  metaDescription={metaDescription}
   metaImageUrl={entry.data.metaImageUrl}
   path={`/entries/${entry.id}`}
 >

@@ -4,13 +4,13 @@ import { site } from '../../config'
 interface MetatagsProps {
   path: string
   title?: string
-  description?: string
+  metaDescription?: string
   metaImageUrl?: string
 }
 
 const Metatags = ({ path, ...siteOverrides }: MetatagsProps) => {
   const title = siteOverrides.title ?? site.title
-  const description = siteOverrides.description ?? site.description
+  const metaDescription = siteOverrides.metaDescription ?? site.description
   const metaImageUrl = siteOverrides.metaImageUrl ?? site.metaImageUrl
 
   const siteUrl = import.meta.env.SITE
@@ -24,13 +24,13 @@ const Metatags = ({ path, ...siteOverrides }: MetatagsProps) => {
       {/* Primary Meta Tags */}
       <title>{title}</title>
       <meta name="title" content={title} />
-      <meta name="description" content={description} />
+      <meta name="description" content={metaDescription} />
 
       {/* Open Graph */}
       <meta property="og:type" content="website" />
       <meta property="og:url" content={url} />
       <meta property="og:title" content={title} />
-      <meta property="og:description" content={description} />
+      <meta property="og:description" content={metaDescription} />
       <meta property="og:image" content={metaImageUrlFull} />
 
       {/* Twitter: format only, content falls back to og:* tags */}
