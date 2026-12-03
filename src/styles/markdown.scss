@@ -26,54 +26,60 @@
 
     img {
       display: block;
-      margin-inline: auto;
+      // no vertical margin: the global img rule already applies one, which
+      // would double the figure's own spacing
+      margin: 0 auto;
     }
 
     // sized figures: width-driven and centered by default
-    &.img-small {
+    // (classes come from raw markdown HTML, so they must stay unhashed)
+    &:global(.img-small) {
       width: 25%;
       margin: 1em auto;
     }
 
-    &.img-medium {
+    &:global(.img-medium) {
       width: 50%;
       margin: 1em auto;
     }
 
-    &.img-large {
+    &:global(.img-large) {
       width: 75%;
       margin: 1em auto;
     }
 
-    &.img-full {
+    &:global(.img-full) {
       width: 100%;
     }
 
-    &.img-small,
-    &.img-medium,
-    &.img-large,
-    &.img-full {
+    &:global(.img-small),
+    &:global(.img-medium),
+    &:global(.img-large),
+    &:global(.img-full) {
       img {
         width: 100%;
       }
     }
 
-    &.img-full img {
+    &:global(.img-full) img {
       max-height: none;
     }
 
     // floated figures: text wraps around them
-    &.align-left {
+    // (no top margin: it would stack on the preceding paragraph's bottom
+    // margin, since floats don't collapse margins)
+    &:global(.align-left) {
       float: left;
-      margin: 1em 1.5em 1em 0;
+      margin: 0 1.5em 1em 0;
     }
 
-    &.align-right {
+    &:global(.align-right) {
       float: right;
-      margin: 1em 0 1em 1.5em;
+      margin: 0 0 1em 1.5em;
     }
 
     figcaption {
+      margin-top: 0.75em;
       color: var(--text-color-secondary);
       font-size: 0.9em;
       text-align: center;
@@ -103,23 +109,23 @@
   }
 
   h2 {
-    font-size: 2em;
-  }
-
-  h3 {
-    font-size: 1.8em;
-  }
-
-  h4 {
     font-size: 1.6em;
   }
 
+  h3 {
+    font-size: 1.45em;
+  }
+
+  h4 {
+    font-size: 1.3em;
+  }
+
   h5 {
-    font-size: 1.4em;
+    font-size: 1.15em;
   }
 
   h6 {
-    font-size: 1.2em;
+    font-size: 1em;
   }
 
   a {
@@ -162,11 +168,41 @@
   :global(iframe.youtube-embed) {
     display: block;
     width: 100%;
+    margin: 2em 0;
     aspect-ratio: 16 / 9;
     border: 0;
   }
 
+  table {
+    width: 100%;
+    margin: 1em 0;
+    border-collapse: collapse;
+
+    th,
+    td {
+      padding: 0.5em 0.75em;
+      text-align: left;
+      border: 1px solid var(--text-color-dim);
+    }
+
+    th {
+      color: var(--text-color-secondary);
+      background: var(--bg-content);
+      font-weight: bold;
+    }
+
+    // Zebra stripes for readability.
+    tr:nth-child(even) td {
+      background: rgb(255 255 255 / 3%);
+    }
+  }
+
   hr {
     margin: 4em 0;
+  }
+
+  // dont hash div.clear-both, so it matches the satteri classname
+  :global(div.clear-both) {
+    clear: both;
   }
 }
