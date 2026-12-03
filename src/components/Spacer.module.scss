@@ -1,0 +1,15 @@
+.spacer {
+  padding-top: var(--spacer-amount);
+
+  @media screen and (max-width: 600px) {
+    padding-top: var(--spacer-phone, var(--spacer-amount));
+  }
+
+  @media screen and (min-width: 601px) and (max-width: 1000px) {
+    padding-top: var(--spacer-tablet, var(--spacer-amount));
+  }
+
+  @media screen and (min-width: 1001px) {
+    padding-top: var(--spacer-desktop, var(--spacer-amount));
+  }
+}
