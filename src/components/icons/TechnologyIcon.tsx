@@ -1,4 +1,4 @@
-import type { Technology } from '../models/enums'
+import type { Technology } from '../../models/enums'
 import styles from './TechnologyIcon.module.scss'
 
 interface TechnologyIconProps {
