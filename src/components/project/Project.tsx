@@ -5,7 +5,7 @@ import DateTag from '../DateTag'
 import ExternalLink from '../link/ExternalLink'
 import GitHubIcon from '../icons/GitHubIcon'
 import ProjectDetailsSection from '../project-details/ProjectDetailsSection'
-import StoreLinks from '../StoreLinks'
+import StoreBadges from '../StoreBadges'
 import TagsList from '../TagsList'
 import YouTubeEmbed from '../project-details/YouTubeEmbed'
 import styles from './Project.module.scss'
@@ -113,7 +113,7 @@ const Project = ({
         {/* Store badges for downloadable or purchasable projects. */}
         {(appleAppStoreUrl || googlePlayStoreUrl || itchioUrl) && (
           <ProjectDetailsSection>
-            <StoreLinks
+            <StoreBadges
               storeUrls={{
                 [DigitalStore.AppleAppStore]: appleAppStoreUrl,
                 [DigitalStore.GooglePlayStore]: googlePlayStoreUrl,

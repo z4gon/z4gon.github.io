@@ -1,12 +1,12 @@
 import type { ComponentChildren } from 'preact'
 import { DigitalStore } from '../models/enums'
-import styles from './StoreLinks.module.scss'
+import styles from './StoreBadges.module.scss'
 import Link from './link/Link'
 
 // Store name -> store page URL.
 export type StoreUrls = Partial<Record<DigitalStore, string>>
 
-interface StoreLinksProps {
+interface StoreBadgesProps {
   storeUrls?: StoreUrls
   // Rendered at the end of the badges row (e.g. a repo link button).
   extraLinks?: ComponentChildren
@@ -34,14 +34,14 @@ const BADGES: Record<
   },
 }
 
-const StoreLinks = ({ storeUrls = {}, extraLinks }: StoreLinksProps) => {
+const StoreBadges = ({ storeUrls = {}, extraLinks }: StoreBadgesProps) => {
   const hasStores = Object.values(storeUrls).some(Boolean)
   if (!hasStores && !extraLinks) {
     return null
   }
 
   return (
-    <div className={styles.storeLinks}>
+    <div className={styles.storeBadges}>
       {Object.values(DigitalStore).map((store) => {
         const url = storeUrls[store]
         if (!url) {
@@ -63,4 +63,4 @@ const StoreLinks = ({ storeUrls = {}, extraLinks }: StoreLinksProps) => {
   )
 }
 
-export default StoreLinks
+export default StoreBadges
