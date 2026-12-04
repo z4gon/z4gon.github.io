@@ -7,7 +7,7 @@ subtitle: >-
   ad minim veniam quis nostrud exercitation.
 summary: >
   Lorem ipsum dolor sit amet, consectetur adipiscing elit. Dummy entry used to
-  smoke-test the entries page, exercising every PortfolioEntry field: subtitle,
+  smoke-test the entries page, exercising every EntryView field: subtitle,
   author, technologies, tags, date, summary, carousel, store links, and GitHub
   link.
 author: z4gon

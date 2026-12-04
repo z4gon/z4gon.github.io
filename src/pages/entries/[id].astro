@@ -1,5 +1,5 @@
 ---
-import PortfolioEntry from '../../components/entry/PortfolioEntry'
+import EntryView from '../../components/entry/EntryView'
 import MultimediaCarousel from '../../components/media-carousel/MultimediaCarousel'
 import Container from '../../components/page/Container'
 import Spacer from '../../components/Spacer'
@@ -43,7 +43,7 @@ const metaDescription = [entry.data.summary, entry.data.tags.join(', ')]
   <Page>
     <Container wide={false}>
       <Spacer amount={{ phone: 'md', tablet: 'xl' }} />
-      <PortfolioEntry entry={entry.data} author={author}>
+      <EntryView entry={entry.data} author={author}>
         {/* Slots, not props: slot content renders in dev; `<Content />` via
             a prop expression comes out empty in dev (build is fine). */}
         <Content slot="markdownContent" />
@@ -57,7 +57,7 @@ const metaDescription = [entry.data.summary, entry.data.tags.join(', ')]
             client:load
           />
         )}
-      </PortfolioEntry>
+      </EntryView>
       <Spacer amount="xl" />
     </Container>
   </Page>

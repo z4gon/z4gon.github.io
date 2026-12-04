@@ -8,11 +8,11 @@ import StoreBadges from '../StoreBadges'
 import TagsList from '../TagsList'
 import TechnologyIcon from '../icons/TechnologyIcon'
 import Bullet from '../Bullet'
-import styles from './PortfolioEntry.module.scss'
+import styles from './EntryView.module.scss'
 
 const ISO_DATE_LENGTH = 10
 
-interface PortfolioEntryProps {
+interface EntryViewProps {
   entry: EntryData
   // Resolved from the entry's `author` reference in the .astro page.
   author: Author
@@ -23,12 +23,12 @@ interface PortfolioEntryProps {
   markdownContent?: ComponentChildren
 }
 
-const PortfolioEntry = ({
+const EntryView = ({
   entry,
   author,
   carousel,
   markdownContent,
-}: PortfolioEntryProps) => {
+}: EntryViewProps) => {
   const { title, subtitle, date, technologies, tags, gitHubUrl, storeUrls } =
     entry
 
@@ -91,4 +91,4 @@ const PortfolioEntry = ({
   )
 }
 
-export default PortfolioEntry
+export default EntryView
