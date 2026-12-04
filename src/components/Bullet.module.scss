@@ -1,0 +1,16 @@
+// Optical nudge so the glyph sits level with adjacent 0.95em text.
+$inline-text-offset: -2px;
+
+.bullet {
+  margin: 0 8px;
+  color: var(--text-color-dim);
+  font-size: 0.95em;
+  line-height: 1;
+  transform: translateY($inline-text-offset);
+}
+
+.hiddenOnSmallScreens {
+  @media screen and (max-width: 1000px) {
+    display: none;
+  }
+}
