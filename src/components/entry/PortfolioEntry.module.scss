@@ -1,0 +1,151 @@
+@use '../../styles/markdown' as markdown;
+
+// Nudges the date up to sit level with the avatar username (itself offset
+// in Avatar.module.scss; keep the values in sync).
+$date-optical-offset: -2px;
+// Nudges the avatar image up so its circle optically aligns with the text.
+$avatar-circle-optical-offset: -2px;
+// Nudges the tag pills down to align with the surrounding text.
+$tag-pills-optical-offset: 2px;
+// Nudges title technology icons up to align with the wrapped title's first line.
+$title-icons-optical-offset: -5px;
+
+.markdownContent {
+  @include markdown.markdownBody;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+
+  .header {
+    display: flex;
+    flex-direction: column;
+    // Stretched so the author row's divider spans the full width.
+    align-items: stretch;
+    padding-top: 15px;
+
+    @media screen and (max-width: 1000px) {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+
+    .information {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: flex-start;
+
+      .title {
+        display: flex;
+        align-items: center;
+        margin-bottom: 10px;
+        font-size: 1.8em;
+        font-weight: 700;
+      }
+
+      .subtitle {
+        margin-bottom: 10px;
+        font-size: 1.2em;
+        font-style: italic;
+        font-weight: 500;
+        line-height: 1.2em;
+      }
+    }
+
+    .authorDateTags {
+      display: flex;
+      align-items: center;
+      padding-top: 20px;
+      border-top: 1px solid var(--text-color-dim);
+
+      .date {
+        // Matches the avatar username's optical offset and text metrics.
+        font-size: 0.95em;
+        line-height: 1;
+        transform: translateY($date-optical-offset);
+        color: var(--text-color-secondary);
+      }
+
+      img {
+        transform: translateY($avatar-circle-optical-offset);
+      }
+
+      .tags {
+        transform: translateY($tag-pills-optical-offset);
+      }
+    }
+  }
+
+  // The carousel's own bottom margin (60px, shared component) is included;
+  // adjust the wrapper margins to control the final spacing around it.
+  .carousel {
+    margin-top: 60px;
+    margin-bottom: 0;
+  }
+
+  // Tablet-and-below: the header stacks vertically and the title likely wraps.
+  @media screen and (max-width: 1000px) {
+    .header .information .title {
+      // Icons align with the wrapped title's first line.
+      align-items: flex-start;
+
+      img {
+        margin-top: $title-icons-optical-offset;
+      }
+    }
+
+    // Tags get their own line below the author and date.
+    .authorDateTags {
+      flex-wrap: wrap;
+
+      .tags {
+        flex: 1 1 100%;
+        margin-top: 10px;
+      }
+    }
+  }
+
+  // Pull the store badges + GitHub button closer to the carousel above.
+  .storeBadgesSection {
+    padding-top: 0;
+    padding-bottom: 20px;
+
+    @media screen and (max-width: 1000px) {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+
+  // Centers the store badges row (the GitHub button lives inside it).
+  .storeBadgesRow {
+    display: flex;
+    justify-content: center;
+
+    // Match the store badges' size (150px wide, ~45px tall).
+    .githubBadge {
+      width: 150px;
+      height: 45px;
+      margin: 0;
+      padding: 0 14px;
+    }
+
+    @media screen and (max-width: 640px) {
+      // Badges shrink at this width (see StoreBadges.module.scss); let the
+      // button hug its content instead of matching the badge width.
+      .githubBadge {
+        width: auto;
+        height: 40px;
+        padding: 0 10px;
+      }
+    }
+  }
+
+  @media screen and (max-width: 600px) {
+    .header {
+      // Match the title's top spacing to its 20px left/right inset.
+      padding-top: 20px;
+    }
+  }
+}

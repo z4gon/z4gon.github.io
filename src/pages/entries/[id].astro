@@ -1,12 +1,14 @@
 ---
 import PortfolioEntry from '../../components/entry/PortfolioEntry'
+import MultimediaCarousel from '../../components/media-carousel/MultimediaCarousel'
 import Container from '../../components/page/Container'
 import Spacer from '../../components/Spacer'
 import Base from '../../layouts/Base.astro'
 import Page from '../../layouts/Page.astro'
-import { getCollection, type CollectionEntry } from 'astro:content'
+import { getCollection, render, type CollectionEntry } from 'astro:content'
+import { getAuthor } from '../../models/Author'
 
-// Generate a path for each collection entry and its aliases.
+// One path per entry id and alias.
 export async function getStaticPaths() {
   const entries = await getCollection('entries', ({ data }) => data.visible)
 
@@ -23,7 +25,10 @@ interface Props {
 }
 
 const { entry } = Astro.props
-// SEO meta description: summary plus the entry's tags.
+const { Content } = await render(entry)
+const author = await getAuthor(entry.data.author)
+
+// SEO description: summary · tags.
 const metaDescription = [entry.data.summary, entry.data.tags.join(', ')]
   .filter(Boolean)
   .join(' · ')
@@ -37,8 +42,22 @@ const metaDescription = [entry.data.summary, entry.data.tags.join(', ')]
 >
   <Page>
     <Container wide={false}>
-      <Spacer amount="xl" />
-      <PortfolioEntry entry={entry.data} />
+      <Spacer amount={{ phone: 'md', tablet: 'xl' }} />
+      <PortfolioEntry entry={entry.data} author={author}>
+        {/* Slots, not props: slot content renders in dev; `<Content />` via
+            a prop expression comes out empty in dev (build is fine). */}
+        <Content slot="markdownContent" />
+        {/* Also a slot: `client:load` only hydrates components written
+            directly in the .astro template. */}
+        {entry.data.carousel && (
+          <MultimediaCarousel
+            slot="carousel"
+            imagesUrls={entry.data.carousel.imagesUrls}
+            videosUrls={entry.data.carousel.videosUrls}
+            client:load
+          />
+        )}
+      </PortfolioEntry>
       <Spacer amount="xl" />
     </Container>
   </Page>
