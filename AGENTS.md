@@ -24,3 +24,8 @@
 
 - Code fences in `src/content`: 2-space indent per level. Never 4.
 - Images in Markdown: `<figure>` + `<figcaption>`, with source/credit link when known.
+- Blog posts never have `thumbnail.videoUrl`.
+- Projects and blog posts embed images and videos as `<figure>` + `<figcaption>`.
+- Videos: `controls muted playsInline`; almost never `loop`.
+- YouTube embeds: `::youtube[VIDEO_ID]` directive.
+- After floating images/videos, break wraps with `::clear`.

@@ -12,19 +12,22 @@
   ul,
   ol,
   blockquote,
-  img {
+  img,
+  video {
     margin: 1em 0 1em;
     line-height: 1.4em;
   }
 
-  img {
+  img,
+  video {
     max-height: 480px;
   }
 
   figure {
     margin: 1em 0;
 
-    img {
+    img,
+    video {
       display: block;
       // no vertical margin: the global img rule already applies one, which
       // would double the figure's own spacing
@@ -33,35 +36,45 @@
 
     // sized figures: width-driven and centered by default
     // (classes come from raw markdown HTML, so they must stay unhashed)
-    &:global(.img-small) {
+    &:global(.img-small),
+    &:global(.video-small) {
       width: 25%;
       margin: 1em auto;
     }
 
-    &:global(.img-medium) {
+    &:global(.img-medium),
+    &:global(.video-medium) {
       width: 50%;
       margin: 1em auto;
     }
 
-    &:global(.img-large) {
+    &:global(.img-large),
+    &:global(.video-large) {
       width: 75%;
       margin: 1em auto;
     }
 
-    &:global(.img-full) {
+    &:global(.img-full),
+    &:global(.video-full) {
       width: 100%;
     }
 
     &:global(.img-small),
     &:global(.img-medium),
     &:global(.img-large),
-    &:global(.img-full) {
-      img {
+    &:global(.img-full),
+    &:global(.video-small),
+    &:global(.video-medium),
+    &:global(.video-large),
+    &:global(.video-full) {
+      img,
+      video {
         width: 100%;
       }
     }
 
-    &:global(.img-full) img {
+    &:global(.img-full) img,
+    &:global(.video-full) video {
       max-height: none;
     }
 

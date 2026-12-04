@@ -202,9 +202,172 @@ proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
 
 ---
 
+All size and alignment combinations, using an embedded video:
+
+<figure class="video-small align-left">
+  <video controls muted playsInline>
+    <source
+      src="https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9a/Time_Lapse_of_New_York_City.ogv/Time_Lapse_of_New_York_City.ogv.240p.vp9.webm"
+      type="video/webm"
+    />
+  </video>
+  <figcaption>Small, floated left</figcaption>
+</figure>
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
+tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
+quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
+consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse
+cillum dolore eu fugiat nulla pariatur.
+
+::clear
+
+<figure class="video-small">
+  <video controls muted playsInline>
+    <source
+      src="https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9a/Time_Lapse_of_New_York_City.ogv/Time_Lapse_of_New_York_City.ogv.240p.vp9.webm"
+      type="video/webm"
+    />
+  </video>
+  <figcaption>Small, centered</figcaption>
+</figure>
+
+<figure class="video-small align-right">
+  <video controls muted playsInline>
+    <source
+      src="https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9a/Time_Lapse_of_New_York_City.ogv/Time_Lapse_of_New_York_City.ogv.240p.vp9.webm"
+      type="video/webm"
+    />
+  </video>
+  <figcaption>Small, floated right</figcaption>
+</figure>
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
+tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
+quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
+consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse
+cillum dolore eu fugiat nulla pariatur.
+
+::clear
+
+<figure class="video-medium align-left">
+  <video controls muted playsInline>
+    <source
+      src="https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9a/Time_Lapse_of_New_York_City.ogv/Time_Lapse_of_New_York_City.ogv.240p.vp9.webm"
+      type="video/webm"
+    />
+  </video>
+  <figcaption>Medium, floated left</figcaption>
+</figure>
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
+tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
+quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
+consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse
+cillum dolore eu fugiat nulla pariatur.
+
+::clear
+
+<figure class="video-medium">
+  <video controls muted playsInline>
+    <source
+      src="https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9a/Time_Lapse_of_New_York_City.ogv/Time_Lapse_of_New_York_City.ogv.240p.vp9.webm"
+      type="video/webm"
+    />
+  </video>
+  <figcaption>Medium, centered</figcaption>
+</figure>
+
+<figure class="video-medium align-right">
+  <video controls muted playsInline>
+    <source
+      src="https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9a/Time_Lapse_of_New_York_City.ogv/Time_Lapse_of_New_York_City.ogv.240p.vp9.webm"
+      type="video/webm"
+    />
+  </video>
+  <figcaption>Medium, floated right</figcaption>
+</figure>
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
+tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
+quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
+consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse
+cillum dolore eu fugiat nulla pariatur.
+
+::clear
+
+<figure class="video-large align-left">
+  <video controls muted playsInline>
+    <source
+      src="https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9a/Time_Lapse_of_New_York_City.ogv/Time_Lapse_of_New_York_City.ogv.240p.vp9.webm"
+      type="video/webm"
+    />
+  </video>
+  <figcaption>Large, floated left</figcaption>
+</figure>
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
+tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
+quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
+consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse
+cillum dolore eu fugiat nulla pariatur.
+
+::clear
+
+<figure class="video-large">
+  <video controls muted playsInline>
+    <source
+      src="https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9a/Time_Lapse_of_New_York_City.ogv/Time_Lapse_of_New_York_City.ogv.240p.vp9.webm"
+      type="video/webm"
+    />
+  </video>
+  <figcaption>Large, centered</figcaption>
+</figure>
+
+<figure class="video-large align-right">
+  <video controls muted playsInline>
+    <source
+      src="https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9a/Time_Lapse_of_New_York_City.ogv/Time_Lapse_of_New_York_City.ogv.240p.vp9.webm"
+      type="video/webm"
+    />
+  </video>
+  <figcaption>Large, floated right</figcaption>
+</figure>
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
+tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
+quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
+consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse
+cillum dolore eu fugiat nulla pariatur.
+
+::clear
+
+<figure class="video-full">
+  <video controls muted playsInline>
+    <source
+      src="https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9a/Time_Lapse_of_New_York_City.ogv/Time_Lapse_of_New_York_City.ogv.240p.vp9.webm"
+      type="video/webm"
+    />
+  </video>
+  <figcaption>Full width</figcaption>
+</figure>
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
+quis nostrud exercitation ullamco laboris.
+
 ::youtube[bChytx8PHvU]
 
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor
+in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
+pariatur, excepteur sint occaecat cupidatat non proident.
+
 ::youtube[p5N5oikFWE8]
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
+tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
+quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo
+consequat.
 
 ---
 
