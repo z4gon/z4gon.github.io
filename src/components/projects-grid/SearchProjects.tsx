@@ -14,7 +14,7 @@ const getSearchableValues = (project: EntryPreview): string[] =>
     ...(project.technologies ? project.technologies : []),
     ...project.tags,
     project.summary,
-  ].filter((x) => !!x) as string[]
+  ].filter((x): x is string => !!x)
 
 const buildMatchingTexts = (values: string[], query: string) =>
   values.slice(0, MAX_MATCHING_TEXT_ITEMS).map((value) => {
