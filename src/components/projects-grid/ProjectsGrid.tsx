@@ -58,9 +58,7 @@ const ProjectsGrid = ({
           <ProjectCard
             key={project.id}
             {...project}
-            matchingTexts={
-              !!matchingTextsMap ? matchingTextsMap[project.id] : []
-            }
+            matchingTexts={matchingTextsMap?.[project.id] ?? []}
           />
         ))}
       </div>

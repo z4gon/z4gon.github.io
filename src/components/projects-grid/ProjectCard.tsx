@@ -22,7 +22,7 @@ const ProjectCard = ({
           </video>
         </div>
 
-        {matchingTexts && matchingTexts.length > 0 && (
+        {matchingTexts.length > 0 && (
           <ul
             className={styles.matchingTexts}
             aria-label="Why this project matched your search"
