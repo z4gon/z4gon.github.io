@@ -124,8 +124,8 @@ export const getEntryPreviews = async (
       toEntryPreview(await withResolvedAuthor(entry)),
     ),
   ).then((previews) =>
-    previews
-      .sort((a, b) => b.date.localeCompare(a.date))
-      .sort((a, b) => a.priority - b.priority),
+    previews.sort(
+      (a, b) => a.priority - b.priority || b.date.localeCompare(a.date),
+    ),
   )
 }
