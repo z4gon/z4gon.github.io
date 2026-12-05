@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro'
 import Page from '../layouts/Page.astro'
 import Container from '../components/page/Container'
 import Spacer from '../components/Spacer'
-import ProjectsCategories from '../components/projects-grid/ProjectsCategories'
+import ProjectsExplorer from '../components/projects-grid/ProjectsExplorer'
 import { getProjectPreviews } from '../models/Project'
 
 const projects = await getProjectPreviews()
@@ -13,7 +13,7 @@ const projects = await getProjectPreviews()
   <Page>
     <Container>
       <Spacer amount="lg" />
-      <ProjectsCategories projects={projects} client:load />
+      <ProjectsExplorer projects={projects} client:load />
       <Spacer amount="xl" />
     </Container>
   </Page>

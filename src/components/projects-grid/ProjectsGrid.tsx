@@ -36,7 +36,7 @@ const ProjectsGrid = ({
     setPage((currentPage) => currentPage + pageJump)
   }
 
-  if (projects.length == 0) {
+  if (projects.length === 0) {
     return null
   }
 

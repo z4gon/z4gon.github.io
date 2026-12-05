@@ -12,11 +12,11 @@ const CATEGORIES = [
   Category.ComputeShaders,
 ]
 
-interface ProjectsCategoriesProps {
+interface ProjectsExplorerProps {
   projects: ProjectPreview[]
 }
 
-const ProjectsCategories = ({ projects }: ProjectsCategoriesProps) => {
+const ProjectsExplorer = ({ projects }: ProjectsExplorerProps) => {
   const [searchResults, setSearchResults] = useState(projects)
 
   return (
@@ -36,4 +36,4 @@ const ProjectsCategories = ({ projects }: ProjectsCategoriesProps) => {
   )
 }
 
-export default ProjectsCategories
+export default ProjectsExplorer
