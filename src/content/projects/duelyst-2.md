@@ -25,7 +25,7 @@ technologies:
 category: Game Dev
 type: project
 author: z4gon
-summary: Duelyst 2: Gameplay programming in Godot using Scenes and GDScript + JavaScript/TypeScript.
+summary: 'Duelyst 2: Gameplay programming in Godot using Scenes and GDScript + JavaScript/TypeScript.'
 ---
 
 ## Details

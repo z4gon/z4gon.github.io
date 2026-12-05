@@ -2,12 +2,12 @@
 import PostsGrid from '../../components/blog/PostsGrid'
 import Container from '../../components/page/Container'
 import Spacer from '../../components/Spacer'
-import { getBlogPostPreviews } from '../../models/BlogPost'
+import { getEntryPreviews } from '../../models/Entry'
 import Base from '../../layouts/Base.astro'
 import Page from '../../layouts/Page.astro'
 import styles from './index.module.scss'
 
-const posts = await getBlogPostPreviews()
+const entries = await getEntryPreviews('blog')
 ---
 
 <Base title="Blog" metaDescription="Articles and notes by z4gon.">
@@ -15,7 +15,7 @@ const posts = await getBlogPostPreviews()
     <Container className={styles.blogIndex}>
       <Spacer amount="lg" />
       <h1 class={styles.title}>Blog</h1>
-      <PostsGrid posts={posts} client:load />
+      <PostsGrid posts={entries} client:load />
       <Spacer amount="xl" />
     </Container>
   </Page>

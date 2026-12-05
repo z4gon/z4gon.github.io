@@ -1,19 +1,19 @@
 ---
+import { getEntryPreviews } from '../models/Entry'
 import Base from '../layouts/Base.astro'
 import Page from '../layouts/Page.astro'
 import Container from '../components/page/Container'
 import Spacer from '../components/Spacer'
 import ProjectsExplorer from '../components/projects-grid/ProjectsExplorer'
-import { getProjectPreviews } from '../models/Project'
 
-const projects = await getProjectPreviews()
+const entries = await getEntryPreviews('projects')
 ---
 
 <Base>
   <Page>
     <Container>
       <Spacer amount="lg" />
-      <ProjectsExplorer projects={projects} client:load />
+      <ProjectsExplorer projects={entries} client:load />
       <Spacer amount="xl" />
     </Container>
   </Page>

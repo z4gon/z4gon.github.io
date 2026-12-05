@@ -1,11 +1,11 @@
 import { useState } from 'preact/hooks'
-import type { BlogPostPreview } from '../../models/BlogPost'
+import type { EntryPreview } from '../../models/Entry'
 import Button from '../Button'
 import PostPreview from './PostPreview'
 import styles from './PostsGrid.module.scss'
 
 interface PostsGridProps {
-  posts: BlogPostPreview[]
+  posts: EntryPreview[]
 }
 
 const PAGE_SIZE = 20

@@ -1,6 +1,6 @@
 import { useState } from 'preact/hooks'
 import { Category } from '../../models/enums'
-import type { ProjectPreview } from '../../models/Project'
+import type { EntryPreview } from '../../models/Entry'
 import SearchProjects from './SearchProjects'
 import ProjectsGrid from './ProjectsGrid'
 
@@ -13,11 +13,14 @@ const CATEGORIES = [
 ]
 
 interface ProjectsExplorerProps {
-  projects: ProjectPreview[]
+  projects: EntryPreview[]
 }
 
 const ProjectsExplorer = ({ projects }: ProjectsExplorerProps) => {
-  const [searchResults, setSearchResults] = useState(projects)
+  const [searchResults, setSearchResults] = useState({
+    projects,
+    matchingTextsMap: {},
+  })
 
   return (
     <>
@@ -26,9 +29,10 @@ const ProjectsExplorer = ({ projects }: ProjectsExplorerProps) => {
         <ProjectsGrid
           key={category}
           title={category}
-          projects={searchResults.filter(
+          projects={searchResults.projects.filter(
             (project) => project.category === category,
           )}
+          matchingTextsMap={searchResults.matchingTextsMap}
           pageSize={PAGE_SIZE}
         />
       ))}

@@ -1,5 +1,0 @@
-@use '../../styles/markdown' as markdown;
-
-.markdownContent {
-  @include markdown.markdownBody;
-}

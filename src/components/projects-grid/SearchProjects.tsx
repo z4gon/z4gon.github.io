@@ -1,58 +1,80 @@
 import { useState } from 'preact/hooks'
-import type { ProjectPreview } from '../../models/Project'
+import type { EntryPreview } from '../../models/Entry'
 import SearchIcon from '../icons/SearchIcon'
 import styles from './SearchProjects.module.scss'
 
-const MAX_MATCHED_TEXT_ITEMS = 2
-const MATCHED_TEXT_MAX_LENGTH = 30
+const MAX_MATCHING_TEXT_ITEMS = 2
+const MATCHING_TEXT_MAX_LENGTH = 30
 
-const getSearchableValues = (project: ProjectPreview) => [
-  project.title,
-  project.subtitle,
-  project.category,
-  ...(project.technology ? [project.technology] : []),
-  ...project.details,
-  ...project.tags,
-]
+const getSearchableValues = (project: EntryPreview): string[] =>
+  [
+    project.title,
+    project.subtitle,
+    project.category,
+    ...(project.technologies ? project.technologies : []),
+    ...project.tags,
+    project.summary,
+  ].filter((x) => !!x) as string[]
 
-const buildMatchedTexts = (values: string[], query: string) =>
-  values.slice(0, MAX_MATCHED_TEXT_ITEMS).map((value) => {
-    if (value.length <= MATCHED_TEXT_MAX_LENGTH) {
+const buildMatchingTexts = (values: string[], query: string) =>
+  values.slice(0, MAX_MATCHING_TEXT_ITEMS).map((value) => {
+    if (value.length <= MATCHING_TEXT_MAX_LENGTH) {
       return value
     }
 
     const start = value.toLowerCase().indexOf(query)
-    const end = Math.min(value.length, start + MATCHED_TEXT_MAX_LENGTH)
+    const end = Math.min(value.length, start + MATCHING_TEXT_MAX_LENGTH)
     const hint = value.slice(start, end).trim()
 
     return `${start > 0 ? '…' : ''}${hint}${end < value.length ? '…' : ''}`
   })
 
+export type MatchingTextsMap<EntryId extends string = string> = Record<
+  EntryId,
+  string[]
+>
+
+export interface SearchResults {
+  projects: EntryPreview[]
+  matchingTextsMap: MatchingTextsMap
+}
+
 interface SearchProjectsProps {
-  projects: ProjectPreview[]
-  onSearchResults: (searchResults: ProjectPreview[]) => void
+  projects: EntryPreview[]
+  onSearchResults: (results: SearchResults) => void
 }
 
 const SearchProjects = ({ projects, onSearchResults }: SearchProjectsProps) => {
   const [searchInput, setSearchInput] = useState('')
-  const [searchResults, setSearchResults] = useState(projects)
+  const [searchResults, setSearchResults] = useState({
+    projects,
+    matchingTextsMap: {},
+  })
   const hasSearchQuery = searchInput.trim().length > 0
 
   const calculateSearchResults = (input: string) => {
     const query = input.trim().toLowerCase()
-    const searchResults: ProjectPreview[] = query
-      ? projects.flatMap((project) => {
-          const matchedValues = getSearchableValues(project).filter((value) =>
+    const matchingTextsMap: MatchingTextsMap = {}
+    const filteredProjects: EntryPreview[] = query
+      ? (projects.flatMap((project) => {
+          const matchingValues = getSearchableValues(project).filter((value) =>
             value.toLowerCase().includes(query),
           )
-          const matchedTexts = buildMatchedTexts(matchedValues, query)
+          const matchingTexts = buildMatchingTexts(matchingValues, query)
 
-          return matchedValues.length > 0 ? [{ ...project, matchedTexts }] : []
-        })
+          if (matchingValues.length > 0) {
+            matchingTextsMap[project.id] = matchingTexts
+            return [project]
+          }
+
+          return []
+        }) satisfies EntryPreview[])
       : projects
 
-    setSearchResults(searchResults)
-    onSearchResults(searchResults)
+    const newSearchResults = { projects: filteredProjects, matchingTextsMap }
+
+    setSearchResults(newSearchResults)
+    onSearchResults(newSearchResults)
   }
 
   const onSearchInputChange = (searchInput: string) => {
@@ -72,8 +94,8 @@ const SearchProjects = ({ projects, onSearchResults }: SearchProjectsProps) => {
       </div>
       <span className={styles.message}>
         {hasSearchQuery
-          ? `${searchResults.length} matching projects`
-          : `${searchResults.length} total projects`}
+          ? `${searchResults.projects.length} matching projects`
+          : `${searchResults.projects.length} total projects`}
       </span>
     </div>
   )

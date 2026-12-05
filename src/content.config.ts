@@ -1,9 +1,7 @@
 import { defineCollection } from 'astro:content'
 import { file, glob } from 'astro/loaders'
 import { authorSchema } from './models/Author'
-import { blogPostSchema } from './models/BlogPost'
 import { entrySchema } from './models/Entry'
-import { projectSchema } from './models/Project'
 
 // id = file path normalized (github-slugger):
 //   "My Great Post.md"   -> "my-great-post"  (spaces -> dashes, lowercased)
@@ -12,12 +10,12 @@ import { projectSchema } from './models/Project'
 // Use `generateId` or frontmatter `id` to override.
 const blog = defineCollection({
   loader: glob({ base: './src/content/blog', pattern: '**/*.{md,mdx}' }),
-  schema: blogPostSchema,
+  schema: entrySchema,
 })
 
 const projects = defineCollection({
   loader: glob({ base: './src/content/projects', pattern: '**/*.{md,mdx}' }),
-  schema: projectSchema,
+  schema: entrySchema,
 })
 
 // entry ids are usernames, the value of blog posts' `author` field

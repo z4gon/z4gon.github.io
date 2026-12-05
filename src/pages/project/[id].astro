@@ -1,55 +1,71 @@
 ---
 import { getCollection, render, type CollectionEntry } from 'astro:content'
-import Project from '../../components/project/Project'
+import EntryView from '../../components/entry/EntryView'
 import MultimediaCarousel from '../../components/media-carousel/MultimediaCarousel'
 import Container from '../../components/page/Container'
 import Spacer from '../../components/Spacer'
 import Base from '../../layouts/Base.astro'
 import Page from '../../layouts/Page.astro'
+import { withResolvedAuthor, type EntryData } from '../../models/Entry'
+import { getAuthor } from '../../models/Author'
 
 // Generate a path for each collection entry and its aliases.
 export async function getStaticPaths() {
-  const entries = await getCollection('projects')
+  const entries = await getCollection('projects', ({ data }) => data.visible)
 
-  return entries.flatMap((entry) => {
-    const canonicalId = entry.id
+  return await Promise.all(
+    entries.map(async (entry) => {
+      const canonicalId = entry.id
 
-    return [canonicalId, ...(entry.data.aliases ?? [])].map((id) => ({
-      params: { id },
-      props: { entry },
-    }))
-  })
+      const entryWithAuthor = await withResolvedAuthor(entry)
+
+      return [canonicalId, ...(entry.data.aliases ?? [])].map((id) => ({
+        params: { id },
+        props: { entry, entryWithAuthor },
+      }))
+    }),
+  ).then((x) => x.flatMap((y) => y)) // TODO: find a better way to do this
 }
 
 interface Props {
   entry: CollectionEntry<'projects'>
+  entryWithAuthor: EntryData
 }
 
-const { entry } = Astro.props
+const { entry, entryWithAuthor } = Astro.props
 const { Content } = await render(entry)
-const hasMarkdownContent = Boolean(entry.body?.trim())
+const author = await getAuthor(entry.data.author)
+
+// SEO description: summary · tags.
+const metaDescription = [entry.data.summary, entry.data.tags.join(', ')]
+  .filter(Boolean)
+  .join(' · ')
 ---
 
 <Base
-  title={`${entry.data.title} | Project`}
-  metaDescription={entry.data.details[0] || entry.data.subtitle}
+  title={entry.data.title}
+  metaDescription={metaDescription}
   metaImageUrl={entry.data.metaImageUrl}
   path={`/project/${entry.id}`}
 >
   <Page>
     <Container wide={false}>
-      <Project project={entry.data} hasMarkdownContent={hasMarkdownContent}>
-        {/* Must stay in the .astro template: `client:load` doesn't work
-            inside a server-rendered Preact component. The named slot is
-            forwarded to `Project` as its `carousel` prop. */}
-        <MultimediaCarousel
-          slot="carousel"
-          imagesUrls={entry.data.imagesUrls}
-          videosUrls={entry.data.videosUrls}
-          client:load
-        />
-        <Content />
-      </Project>
+      <Spacer amount={{ phone: 'md', tablet: 'xl' }} />
+      <EntryView entry={entryWithAuthor} author={author}>
+        {/* Slots, not props: slot content renders in dev; `<Content />` via
+            a prop expression comes out empty in dev (build is fine). */}
+        <Content slot="markdownContent" />
+        {/* Also a slot: `client:load` only hydrates components written
+            directly in the .astro template. */}
+        {entry.data.carousel && (
+          <MultimediaCarousel
+            slot="carousel"
+            imagesUrls={entry.data.carousel.imagesUrls}
+            videosUrls={entry.data.carousel.videosUrls}
+            client:load
+          />
+        )}
+      </EntryView>
       <Spacer amount="xl" />
     </Container>
   </Page>

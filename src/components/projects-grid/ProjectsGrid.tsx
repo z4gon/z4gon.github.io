@@ -1,24 +1,25 @@
 import { useEffect, useState } from 'preact/hooks'
-import type { ProjectPreview } from '../../models/Project'
+import type { EntryPreview } from '../../models/Entry'
 import Button from '../Button'
 import ProjectCard from './ProjectCard'
+import { type MatchingTextsMap } from './SearchProjects'
 import styles from './ProjectsGrid.module.scss'
 
 interface ProjectsGridProps {
   title?: string
-  projects: ProjectPreview[]
+  projects: EntryPreview[]
+  matchingTextsMap?: MatchingTextsMap
   pageSize?: number
   pageJump?: number
 }
 
-const PAGE_SIZE = 12
-const PAGE_JUMP = 2
+const PAGE_SIZE = 16
 
 const ProjectsGrid = ({
   title,
   projects,
+  matchingTextsMap,
   pageSize = PAGE_SIZE,
-  pageJump = PAGE_JUMP,
 }: ProjectsGridProps) => {
   const [page, setPage] = useState(0)
 
@@ -33,7 +34,7 @@ const ProjectsGrid = ({
       return
     }
 
-    setPage((currentPage) => currentPage + pageJump)
+    setPage((currentPage) => currentPage + 1)
   }
 
   if (projects.length === 0) {
@@ -55,7 +56,13 @@ const ProjectsGrid = ({
 
       <div className={styles.grid}>
         {thumbnailsShowing.map((project) => (
-          <ProjectCard key={project.id} {...project} />
+          <ProjectCard
+            key={project.id}
+            {...project}
+            matchingTexts={
+              !!matchingTextsMap ? matchingTextsMap[project.id] : []
+            }
+          />
         ))}
       </div>
 

@@ -1,25 +1,17 @@
-import type { BlogPostPreview } from '../../models/BlogPost'
+import type { EntryPreview } from '../../models/Entry'
 import DateTag from '../DateTag'
 import Link from '../link/Link'
 import Avatar from '../Avatar'
 import styles from './PostPreview.module.scss'
 
-type PostPreviewProps = BlogPostPreview
-
-const PostPreview = ({
-  title,
-  heroImageUrl,
-  date,
-  author,
-  id,
-}: PostPreviewProps) => {
+const PostPreview = ({ title, thumbnail, date, author, id }: EntryPreview) => {
   return (
     <section className={styles.postPreview}>
       <div className={styles.imageWrapper}>
         <Link href={`/blog/${id}`} aria-label={title}>
           <div
             className={styles.image}
-            style={{ backgroundImage: `url(${heroImageUrl})` }}
+            style={{ backgroundImage: `url(${thumbnail.imageUrl})` }}
           />
         </Link>
       </div>

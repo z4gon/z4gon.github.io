@@ -1,6 +1,12 @@
-import { reference } from 'astro:content'
+import {
+  reference,
+  getCollection,
+  type DataEntryMap,
+  type CollectionEntry,
+} from 'astro:content'
 import { z } from 'astro/zod'
 import { Category, DigitalStore, EntryType, Tag, Technology } from './enums'
+import { type Author, getAuthor } from './Author'
 
 export const entrySchema = z
   .object({
@@ -37,7 +43,7 @@ export const entrySchema = z
     gitHubUrl: z.string().optional(),
 
     // store name -> store page URL
-    storeUrls: z.record(z.enum(DigitalStore), z.string()).optional(),
+    storeUrls: z.partialRecord(z.enum(DigitalStore), z.string()).optional(),
 
     carousel: z
       .object({
@@ -67,4 +73,63 @@ export const entrySchema = z
     }
   })
 
-export type EntryData = z.infer<typeof entrySchema>
+// swap the author reference with an actual resolved author property
+export type EntryData = Omit<z.infer<typeof entrySchema>, 'author'> & {
+  id: string
+  body?: string
+  author: Author
+}
+
+export type EntryPreview = Pick<
+  EntryData,
+  | 'id'
+  | 'date'
+  | 'title'
+  | 'subtitle'
+  | 'tags'
+  | 'category'
+  | 'technologies'
+  | 'summary'
+  | 'thumbnail'
+  | 'author'
+  | 'priority'
+>
+
+// TODO: type this correctly
+export const withResolvedAuthor = async ({ id, body, data }: any) =>
+  ({
+    ...data,
+    id,
+    body,
+    author: await getAuthor(data.author),
+  }) satisfies EntryData
+
+export const toEntryPreview = (entry: EntryData) => ({
+  id: entry.id,
+  date: entry.date,
+  title: entry.title,
+  subtitle: entry.subtitle,
+  tags: entry.tags,
+  category: entry.category,
+  technologies: entry.technologies,
+  author: entry.author,
+  summary: entry.summary,
+  thumbnail: entry.thumbnail,
+  priority: entry.priority,
+})
+
+export const getEntryPreviews = async (
+  collection: 'blog' | 'projects',
+): Promise<EntryPreview[]> => {
+  const entries = await getCollection(collection, ({ data }) => data.visible)
+
+  return Promise.all(
+    entries.map(async (entry) =>
+      toEntryPreview(await withResolvedAuthor(entry)),
+    ),
+  ).then((previews) =>
+    previews
+      .sort((a, b) => b.date.localeCompare(a.date))
+      .sort((a, b) => a.priority - b.priority),
+  )
+}
