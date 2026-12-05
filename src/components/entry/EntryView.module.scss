@@ -54,7 +54,13 @@ $title-icons-optical-offset: -5px;
       }
     }
 
-    .authorDateTags {
+    .tags {
+      margin-top: 10px;
+      margin-bottom: 10px;
+      transform: translateY($tag-pills-optical-offset);
+    }
+
+    .authorDate {
       display: flex;
       align-items: center;
       padding-top: 20px;
@@ -70,10 +76,6 @@ $title-icons-optical-offset: -5px;
 
       img {
         transform: translateY($avatar-circle-optical-offset);
-      }
-
-      .tags {
-        transform: translateY($tag-pills-optical-offset);
       }
     }
   }
@@ -93,16 +95,6 @@ $title-icons-optical-offset: -5px;
 
       img {
         margin-top: $title-icons-optical-offset;
-      }
-    }
-
-    // Tags get their own line below the author and date.
-    .authorDateTags {
-      flex-wrap: wrap;
-
-      .tags {
-        flex: 1 1 100%;
-        margin-top: 10px;
       }
     }
   }

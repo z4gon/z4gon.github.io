@@ -8,9 +8,3 @@ $inline-text-offset: -2px;
   line-height: 1;
   transform: translateY($inline-text-offset);
 }
-
-.hiddenOnSmallScreens {
-  @media screen and (max-width: 1000px) {
-    display: none;
-  }
-}

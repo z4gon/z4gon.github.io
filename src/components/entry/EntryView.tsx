@@ -45,16 +45,15 @@ const EntryView = ({
           </h1>
           {subtitle && <span className={styles.subtitle}>{subtitle}</span>}
         </div>
-        <div className={styles.authorDateTags}>
+        <div className={styles.tags}>
+          <TagsList tags={tags} />
+        </div>
+        <div className={styles.authorDate}>
           <Avatar username={author.id} pictureUrl={author.pictureUrl} small />
           <Bullet />
           <time dateTime={date} className={styles.date}>
             {date.slice(0, ISO_DATE_LENGTH)}
           </time>
-          <Bullet hideOnSmallScreens />
-          <div className={styles.tags}>
-            <TagsList tags={tags} />
-          </div>
         </div>
       </section>
 
