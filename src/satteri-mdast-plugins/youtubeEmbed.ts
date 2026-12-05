@@ -1,7 +1,6 @@
 import { defineMdastPlugin } from 'satteri'
 
 // ::youtube[VIDEO_ID]
-// Renders the same iframe as src/components/project-details/YouTubeEmbed
 export default defineMdastPlugin({
   name: 'youtube-embed',
   leafDirective: (node, ctx) => {
