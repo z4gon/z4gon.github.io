@@ -34,7 +34,7 @@ const ProjectCard = ({
         )}
 
         <div className={styles.information}>
-          {technologies && (
+          {technologies.length > 0 && (
             // TODO: display more than one technology
             <img
               className={styles.technology}
