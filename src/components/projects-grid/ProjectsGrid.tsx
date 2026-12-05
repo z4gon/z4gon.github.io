@@ -10,7 +10,6 @@ interface ProjectsGridProps {
   projects: EntryPreview[]
   matchingTextsMap?: MatchingTextsMap
   pageSize?: number
-  pageJump?: number
 }
 
 const PAGE_SIZE = 16
