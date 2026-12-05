@@ -1,12 +1,20 @@
 ---
-title: 'Nested Model Matrices (Metal Part 12)'
-excerpt: 'Using the parent transform to calculate the child model matrix, taking into account the transformation applied to the parent.'
-heroImageUrl: '/res/blog/metal-render-pipeline-part-12-nested-model-matrices/cover.jpg'
-heroImageCreditUrl: ''
-heroVideoUrl: '/res/blog/metal-render-pipeline-part-12-nested-model-matrices/1.mp4'
+title: Nested Model Matrices (Metal Part 12)
+summary: Using the parent transform to calculate the child model matrix, taking into account the transformation applied to the parent.
+thumbnail:
+  imageUrl: /res/blog/metal-render-pipeline-part-12-nested-model-matrices/cover.jpg
 date: '2022-12-30T00:00:00.000Z'
-author: 'z4gon'
+author: z4gon
+type: blog-post
+metaImageUrl: /res/blog/metal-render-pipeline-part-12-nested-model-matrices/cover.jpg
 ---
+
+<figure>
+  <video controls muted playsInline>
+    <source src="/res/blog/metal-render-pipeline-part-12-nested-model-matrices/1.mp4" type="video/mp4" />
+  </video>
+  <figcaption>Demo video</figcaption>
+</figure>
 
 ## Source Code
 

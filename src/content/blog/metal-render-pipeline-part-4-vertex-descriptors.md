@@ -1,11 +1,21 @@
 ---
-title: 'Vertex Descriptors (Metal Part 4)'
-excerpt: 'Describing the memory layout for the vertices in the vertex buffer, so the vertex shader can pick them up individually.'
-heroImageUrl: '/res/blog/metal-render-pipeline-part-4-vertex-descriptors/cover.jpg'
-heroImageCreditUrl: 'https://unsplash.com/photos/COFXWa6LJdw'
+title: Vertex Descriptors (Metal Part 4)
+summary: Describing the memory layout for the vertices in the vertex buffer, so the vertex shader can pick them up individually.
+thumbnail:
+  imageUrl: /res/blog/metal-render-pipeline-part-4-vertex-descriptors/cover.jpg
 date: '2022-12-20T00:00:00.000Z'
-author: 'z4gon'
+author: z4gon
+type: blog-post
+metaImageUrl: /res/blog/metal-render-pipeline-part-4-vertex-descriptors/cover.jpg
 ---
+
+<figure>
+  <img src="/res/blog/metal-render-pipeline-part-4-vertex-descriptors/cover.jpg" alt="Cover image" />
+  <figcaption>
+    Cover image credit:
+    <a href="https://unsplash.com/photos/COFXWa6LJdw">unsplash.com</a>
+  </figcaption>
+</figure>
 
 ## Source Code
 

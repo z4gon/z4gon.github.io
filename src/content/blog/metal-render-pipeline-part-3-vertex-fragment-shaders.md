@@ -1,11 +1,18 @@
 ---
-title: 'Vertex and Fragment Shaders (Metal Part 3)'
-excerpt: 'Modeling the vertices data as structs in the CPU side, then passing this data through a buffer to the GPU. Modeling the data structures for vertex and fragment functions in the GPU side. Accessing the interpolated values after rasterization to render corresponding colors for pixels on screen.'
-heroImageUrl: '/res/blog/metal-render-pipeline-part-3-vertex-fragment-shaders/cover.jpg'
-heroImageCreditUrl: ''
+title: Vertex and Fragment Shaders (Metal Part 3)
+summary: Modeling the vertices data as structs in the CPU side, then passing this data through a buffer to the GPU. Modeling the data structures for vertex and fragment functions in the GPU side. Accessing the interpolated values after rasterization to render corresponding colors for pixels on screen.
+thumbnail:
+  imageUrl: /res/blog/metal-render-pipeline-part-3-vertex-fragment-shaders/cover.jpg
 date: '2022-12-01T00:00:00.000Z'
-author: 'z4gon'
+author: z4gon
+type: blog-post
+metaImageUrl: /res/blog/metal-render-pipeline-part-3-vertex-fragment-shaders/cover.jpg
 ---
+
+<figure>
+  <img src="/res/blog/metal-render-pipeline-part-3-vertex-fragment-shaders/cover.jpg" alt="Cover image" />
+  <figcaption>Cover image</figcaption>
+</figure>
 
 ## Source Code
 

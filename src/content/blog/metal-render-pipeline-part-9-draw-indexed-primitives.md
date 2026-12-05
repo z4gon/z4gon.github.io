@@ -1,11 +1,21 @@
 ---
-title: 'Draw Indexed Primitives (Metal Part 9)'
-excerpt: 'Defining the indices array for the meshes, to remove duplicate vertices from the vertices array. Sending the indices array as an index buffer to the GPU, to describe how to render the primitive triangles.'
-heroImageUrl: '/res/blog/metal-render-pipeline-part-9-draw-indexed-primitives/cover.jpg'
-heroImageCreditUrl: 'https://vulkan-tutorial.com/Vertex_buffers/Index_buffer'
+title: Draw Indexed Primitives (Metal Part 9)
+summary: Defining the indices array for the meshes, to remove duplicate vertices from the vertices array. Sending the indices array as an index buffer to the GPU, to describe how to render the primitive triangles.
+thumbnail:
+  imageUrl: /res/blog/metal-render-pipeline-part-9-draw-indexed-primitives/cover.jpg
 date: '2022-12-28T01:00:00.000Z'
-author: 'z4gon'
+author: z4gon
+type: blog-post
+metaImageUrl: /res/blog/metal-render-pipeline-part-9-draw-indexed-primitives/cover.jpg
 ---
+
+<figure>
+  <img src="/res/blog/metal-render-pipeline-part-9-draw-indexed-primitives/cover.jpg" alt="Cover image" />
+  <figcaption>
+    Cover image credit:
+    <a href="https://vulkan-tutorial.com/Vertex_buffers/Index_buffer">vulkan-tutorial.com</a>
+  </figcaption>
+</figure>
 
 ## Source Code
 

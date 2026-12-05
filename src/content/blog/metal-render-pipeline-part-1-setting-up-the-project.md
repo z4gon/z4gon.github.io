@@ -1,11 +1,21 @@
 ---
-title: 'Setting up the Project (Metal Part 1)'
-excerpt: 'Following the amazing tutorial series by Rick Twohy, creating a basic macos app project in xcode using Swift and Storyboards. Utilizing the Metal Kit library to access the Metal APIs to render 3D graphics, initializing the basic components to setup the render pipeline and start outputing 3D graphics on the screen.'
-heroImageUrl: '/res/blog/metal-render-pipeline-part-1-setting-up-the-project/cover.jpg'
-heroImageCreditUrl: 'https://unsplash.com/photos/ICTjWYzpoc0'
+title: Setting up the Project (Metal Part 1)
+summary: Following the amazing tutorial series by Rick Twohy, creating a basic macos app project in xcode using Swift and Storyboards. Utilizing the Metal Kit library to access the Metal APIs to render 3D graphics, initializing the basic components to setup the render pipeline and start outputing 3D graphics on the screen.
+thumbnail:
+  imageUrl: /res/blog/metal-render-pipeline-part-1-setting-up-the-project/cover.jpg
 date: '2022-11-29T00:00:00.000Z'
-author: 'z4gon'
+author: z4gon
+type: blog-post
+metaImageUrl: /res/blog/metal-render-pipeline-part-1-setting-up-the-project/cover.jpg
 ---
+
+<figure>
+  <img src="/res/blog/metal-render-pipeline-part-1-setting-up-the-project/cover.jpg" alt="Cover image" />
+  <figcaption>
+    Cover image credit:
+    <a href="https://unsplash.com/photos/ICTjWYzpoc0">unsplash.com</a>
+  </figcaption>
+</figure>
 
 ## Source Code
 

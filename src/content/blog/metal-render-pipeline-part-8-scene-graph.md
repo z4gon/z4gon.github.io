@@ -1,11 +1,18 @@
 ---
-title: 'Scene Graph (Metal Part 8)'
-excerpt: 'Implementing a Scene Object and a Scene Manager, to be able to render many objects and decouple the state out of the Game View Renderer.'
-heroImageUrl: '/res/blog/metal-render-pipeline-part-8-scene-graph/cover.jpg'
-heroImageCreditUrl: ''
+title: Scene Graph (Metal Part 8)
+summary: Implementing a Scene Object and a Scene Manager, to be able to render many objects and decouple the state out of the Game View Renderer.
+thumbnail:
+  imageUrl: /res/blog/metal-render-pipeline-part-8-scene-graph/cover.jpg
 date: '2022-12-28T00:00:00.000Z'
-author: 'z4gon'
+author: z4gon
+type: blog-post
+metaImageUrl: /res/blog/metal-render-pipeline-part-8-scene-graph/cover.jpg
 ---
+
+<figure>
+  <img src="/res/blog/metal-render-pipeline-part-8-scene-graph/cover.jpg" alt="Cover image" />
+  <figcaption>Cover image</figcaption>
+</figure>
 
 ## Source Code
 

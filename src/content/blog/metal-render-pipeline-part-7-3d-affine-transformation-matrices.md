@@ -1,11 +1,18 @@
 ---
-title: '3D Affine Transformation Matrices (Metal Part 7)'
-excerpt: 'Implementing transformation matrices to convert vertex positions from object space to world space, using the model matrix for transformations. Passing the matrix to the CPU using a buffer, and then doing the matrix multiplication for each vertex in the vertex shader function'
-heroImageUrl: '/res/blog/metal-render-pipeline-part-7-3d-affine-transformation-matrices/cover.jpg'
-heroImageCreditUrl: ''
+title: 3D Affine Transformation Matrices (Metal Part 7)
+summary: Implementing transformation matrices to convert vertex positions from object space to world space, using the model matrix for transformations. Passing the matrix to the CPU using a buffer, and then doing the matrix multiplication for each vertex in the vertex shader function
+thumbnail:
+  imageUrl: /res/blog/metal-render-pipeline-part-7-3d-affine-transformation-matrices/cover.jpg
 date: '2022-12-27T00:00:00.000Z'
-author: 'z4gon'
+author: z4gon
+type: blog-post
+metaImageUrl: /res/blog/metal-render-pipeline-part-7-3d-affine-transformation-matrices/cover.jpg
 ---
+
+<figure>
+  <img src="/res/blog/metal-render-pipeline-part-7-3d-affine-transformation-matrices/cover.jpg" alt="Cover image" />
+  <figcaption>Cover image</figcaption>
+</figure>
 
 ## Source Code
 

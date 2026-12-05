@@ -1,12 +1,18 @@
 ---
-title: 'Materials, Multiple Render Pipeline Descriptors and States (Metal Part 13)'
-excerpt: 'Defining materials with different vertex, fragment functions and attributes. Maintaining multiple render pipeline descriptors and states to match the different materials being used. Passing values to the GPU from the materials. Setting the corresponding render pipeline state to the render command encoder, based on the current material attached to the mesh renderer.'
-heroImageUrl: '/res/blog/metal-render-pipeline-part-13-materials-multiple-render-pipeline-descriptors-states/cover.jpg'
-heroImageCreditUrl: ''
-heroVideoUrl: ''
+title: Materials, Multiple Render Pipeline Descriptors and States (Metal Part 13)
+summary: Defining materials with different vertex, fragment functions and attributes. Maintaining multiple render pipeline descriptors and states to match the different materials being used. Passing values to the GPU from the materials. Setting the corresponding render pipeline state to the render command encoder, based on the current material attached to the mesh renderer.
+thumbnail:
+  imageUrl: /res/blog/metal-render-pipeline-part-13-materials-multiple-render-pipeline-descriptors-states/cover.jpg
 date: '2023-01-01T00:00:00.000Z'
-author: 'z4gon'
+author: z4gon
+type: blog-post
+metaImageUrl: /res/blog/metal-render-pipeline-part-13-materials-multiple-render-pipeline-descriptors-states/cover.jpg
 ---
+
+<figure>
+  <img src="/res/blog/metal-render-pipeline-part-13-materials-multiple-render-pipeline-descriptors-states/cover.jpg" alt="Cover image" />
+  <figcaption>Cover image</figcaption>
+</figure>
 
 ## Source Code
 
