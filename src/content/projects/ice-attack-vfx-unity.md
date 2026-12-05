@@ -31,7 +31,7 @@ technologies:
 category: Visual Effects
 type: project
 author: z4gon
-summary: Burst of 3 Delayed Waves utilizing Sub Graphs in VFX Graph.
+summary: A VFX of an ice attack, which leaves ice spikes on the ground.
 ---
 
 ## Details
