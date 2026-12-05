@@ -64,13 +64,6 @@ export const entrySchema = z
       if (entry.thumbnail.videoUrl === undefined) {
         addIssue('thumbnail.videoUrl', 'projects must define a video thumbnail')
       }
-      if (
-        entry.carousel === undefined ||
-        (entry.carousel.imagesUrls.length === 0 &&
-          entry.carousel.videosUrls.length === 0)
-      ) {
-        addIssue('carousel', 'projects must define a non-empty carousel')
-      }
     }
   })
 
