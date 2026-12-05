@@ -1,9 +1,4 @@
-import {
-  reference,
-  getCollection,
-  type DataEntryMap,
-  type CollectionEntry,
-} from 'astro:content'
+import { reference, getCollection, type CollectionEntry } from 'astro:content'
 import { z } from 'astro/zod'
 import { Category, DigitalStore, EntryType, Tag, Technology } from './enums'
 import { type Author, getAuthor } from './Author'
@@ -95,13 +90,14 @@ export type EntryPreview = Pick<
   | 'priority'
 >
 
-// TODO: type this correctly
-export const withResolvedAuthor = async ({ id, body, data }: any) =>
+export const withResolvedAuthor = async (
+  entry: CollectionEntry<'blog' | 'projects' | 'entries'>,
+) =>
   ({
-    ...data,
-    id,
-    body,
-    author: await getAuthor(data.author),
+    ...entry.data,
+    id: entry.id,
+    body: entry.body,
+    author: await getAuthor(entry.data.author),
   }) satisfies EntryData
 
 export const toEntryPreview = (entry: EntryData) => ({
