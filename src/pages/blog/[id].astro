@@ -4,37 +4,25 @@ import Container from '../../components/page/Container'
 import Spacer from '../../components/Spacer'
 import Base from '../../layouts/Base.astro'
 import Page from '../../layouts/Page.astro'
-import { getAuthor } from '../../models/Author'
-import { withResolvedAuthor, type EntryData } from '../../models/Entry'
+import { buildStaticPaths, type EntryData } from '../../models/Entry'
+import { type Author } from '../../models/Author'
 import EntryView from '../../components/entry/EntryView'
 import MultimediaCarousel from '../../components/media-carousel/MultimediaCarousel'
 
 // Generate a path for each collection entry
 export async function getStaticPaths() {
   const entries = await getCollection('blog', ({ data }) => data.visible)
-
-  return await Promise.all(
-    entries.map(async (entry) => {
-      const canonicalId = entry.id
-
-      const entryWithAuthor = await withResolvedAuthor(entry)
-
-      return [canonicalId, ...(entry.data.aliases ?? [])].map((id) => ({
-        params: { id },
-        props: { entry, entryWithAuthor },
-      }))
-    }),
-  ).then((x) => x.flatMap((y) => y)) // TODO: find a better way to do this
+  return await buildStaticPaths(entries)
 }
 
 interface Props {
   entry: CollectionEntry<'blog'>
-  entryWithAuthor: EntryData
+  author: Author
 }
 
-const { entry, entryWithAuthor } = Astro.props
+const { entry, author } = Astro.props
 const { Content } = await render(entry)
-const author = await getAuthor(entry.data.author)
+const entryData: EntryData = { id: entry.id, ...entry.data, author }
 
 // SEO description: summary · tags.
 const metaDescription = [entry.data.summary, entry.data.tags.join(', ')]
@@ -51,7 +39,7 @@ const metaDescription = [entry.data.summary, entry.data.tags.join(', ')]
   <Page>
     <Container wide={false}>
       <Spacer amount={{ phone: 'md', tablet: 'xl' }} />
-      <EntryView entry={entryWithAuthor} author={author}>
+      <EntryView entry={entryData} author={author}>
         {/* Slots, not props: slot content renders in dev; `<Content />` via
             a prop expression comes out empty in dev (build is fine). */}
         <Content slot="markdownContent" />

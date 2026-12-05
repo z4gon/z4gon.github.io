@@ -90,7 +90,7 @@ export type EntryPreview = Pick<
   | 'priority'
 >
 
-export const withResolvedAuthor = async (
+const withResolvedAuthor = async (
   entry: CollectionEntry<'blog' | 'projects' | 'entries'>,
 ) =>
   ({
@@ -113,6 +113,24 @@ export const toEntryPreview = (entry: EntryData) => ({
   thumbnail: entry.thumbnail,
   priority: entry.priority,
 })
+
+export const buildStaticPaths = async (
+  entries: CollectionEntry<'blog' | 'projects' | 'entries'>[],
+) =>
+  (
+    await Promise.all(
+      entries.map(async (entry) => {
+        const canonicalId = entry.id
+
+        const author = await getAuthor(entry.data.author)
+
+        return [canonicalId, ...(entry.data.aliases ?? [])].map((id) => ({
+          params: { id },
+          props: { entry, author },
+        }))
+      }),
+    )
+  ).flat()
 
 export const getEntryPreviews = async (
   collection: 'blog' | 'projects',
