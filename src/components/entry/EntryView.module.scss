@@ -2,7 +2,7 @@
 
 // Nudges the date up to sit level with the avatar username (itself offset
 // in Avatar.module.scss; keep the values in sync).
-$date-optical-offset: -2px;
+$date-optical-offset: -1px;
 // Nudges the avatar image up so its circle optically aligns with the text.
 $avatar-circle-optical-offset: -2px;
 // Nudges the tag pills down to align with the surrounding text.
@@ -46,7 +46,7 @@ $title-icons-optical-offset: -5px;
       }
 
       .subtitle {
-        margin-bottom: 10px;
+        margin-bottom: 8px;
         font-size: 1.2em;
         font-style: italic;
         font-weight: 500;
@@ -55,8 +55,8 @@ $title-icons-optical-offset: -5px;
     }
 
     .tags {
-      margin-top: 10px;
-      margin-bottom: 10px;
+      margin-top: 0;
+      margin-bottom: 19px;
       transform: translateY($tag-pills-optical-offset);
     }
 
@@ -80,11 +80,11 @@ $title-icons-optical-offset: -5px;
     }
   }
 
-  // The carousel's own bottom margin (60px, shared component) is included;
-  // adjust the wrapper margins to control the final spacing around it.
   .carousel {
-    margin-top: 60px;
-    margin-bottom: 0;
+    margin-top: 30px;
+    // Matches the markdown body's 1em padding (markdown.scss).
+    padding-left: 1em;
+    padding-right: 1em;
   }
 
   // Tablet-and-below: the header stacks vertically and the title likely wraps.
