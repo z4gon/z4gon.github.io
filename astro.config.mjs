@@ -1,8 +1,8 @@
 import { defineConfig } from 'astro/config'
 import { satteri } from '@astrojs/markdown-satteri'
 import preact from '@astrojs/preact'
-import youtubeEmbedPlugin from './src/satteri-mdast-plugins/youtubeEmbed'
-import clearFloatsPlugin from './src/satteri-mdast-plugins/clearFloats'
+import youtubeEmbedPlugin from './src/mdast/youtubeEmbed'
+import clearFloatsPlugin from './src/mdast/clearFloats'
 
 // https://astro.build/config
 export default defineConfig({
