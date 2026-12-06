@@ -33,6 +33,14 @@ author: z4gon
 summary: Indie game prototype, solo developer. Published on iOS/Android and itch.io, created everything from screatch except the music.
 ---
 
+<a 
+  href="https://nochegames.com" 
+  class="external-link" 
+  target="_blank" 
+  rel="noopener noreferrer">
+Noche Games Website
+</a>
+
 ## Details
 
 - I was the solo indie developer on the project. Managed everything from conception, art & programming until deployment in AppStore and PlayStore.
@@ -53,9 +61,5 @@ summary: Indie game prototype, solo developer. Published on iOS/Android and itch
 - Production deploy of apps in the PlayStore Console and the AppStore Connect.
 - AssetBundles and LoadAsync for memory usage optimization.
 - ScriptableObjects.
-
-## Links
-
-- [Noche Games Website](https://nochegames.com)
 
 ::youtube[3EQ1cwSD_BY]

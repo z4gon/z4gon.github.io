@@ -29,3 +29,4 @@
 - Videos: `controls muted playsInline`; almost never `loop`.
 - YouTube embeds: `::youtube[VIDEO_ID]` directive.
 - After floating images/videos, break wraps with `::clear`.
+- External links should use `<a href="..." class="external-link" target="_blank" rel="noopener noreferrer">`

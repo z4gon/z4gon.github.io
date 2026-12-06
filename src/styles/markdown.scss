@@ -218,4 +218,49 @@
   :global(div.clear-both) {
     clear: both;
   }
+
+  // mirrors .externalLink in src/components/link/ExternalLink.module.scss,
+  // so raw markdown buttons match the Preact ExternalLink component
+  :global(a.external-link) {
+    text-decoration: none;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    width: auto;
+
+    color: var(--button-text-color);
+
+    border: solid 1px var(--button-border);
+    border-radius: 5px;
+    padding: 4px 8px;
+
+    transition:
+      color 0.2s ease-in-out,
+      background-color 0.2s ease-in-out,
+      border 0.2s ease-in-out;
+
+    margin-bottom: 10px;
+
+    & + :global(a.external-link) {
+      margin-left: 6px;
+    }
+
+    &::after {
+      content: '🔗';
+      position: relative;
+      top: 0.03em;
+      margin-left: 3px;
+      font-size: 0.9em;
+      line-height: 0;
+    }
+
+    &:hover {
+      border: solid 1px var(--button-bg-highlight);
+
+      color: var(--button-text-color-highlight);
+      background-color: var(--button-bg-highlight);
+    }
+  }
 }

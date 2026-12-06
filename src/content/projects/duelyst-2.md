@@ -28,6 +28,28 @@ author: z4gon
 summary: 'Duelyst 2: Gameplay programming in Godot using Scenes and GDScript + JavaScript/TypeScript.'
 ---
 
+<a 
+  href="https://duelyst2.com/" 
+  class="external-link" 
+  target="_blank" 
+  rel="noopener noreferrer">
+Play Duelyst 2
+</a>
+<a 
+  href="https://store.steampowered.com/app/2004320/Duelyst_II/" 
+  class="external-link" 
+  target="_blank" 
+  rel="noopener noreferrer">
+Download from Steam
+</a>
+<a 
+  href="https://www.dreamslothgames.com/" 
+  class="external-link" 
+  target="_blank" 
+  rel="noopener noreferrer">
+Dream Sloth Games
+</a>
+
 ## Details
 
 - Gameplay programming in Godot using Scenes and GDScript + JavaScript/TypeScript.
@@ -36,9 +58,3 @@ summary: 'Duelyst 2: Gameplay programming in Godot using Scenes and GDScript + J
 - Prototyped ECMAScript integration with Godot and Unity3D using Jint and QuickJS.
 - Successfully migrated a large codebase from ES5 to modern TypeScript/ES6.
 - Integrated Firebase authentication using custom tokens.
-
-## Links
-
-- [Duelyst 2 Website](https://duelyst2.com/)
-- [Download from Steam](https://store.steampowered.com/app/2004320/Duelyst_II/)
-- [Dream Sloth Games](https://www.dreamslothgames.com/)
