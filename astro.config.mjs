@@ -14,10 +14,12 @@ export default defineConfig({
     }),
   ],
   markdown: {
-    // ::youtube[VIDEO_ID] embeds, ::clear stops text wrapping floats
     processor: satteri({
       features: { directive: true },
-      mdastPlugins: [youtubeEmbedPlugin, clearFloatsPlugin],
+      mdastPlugins: [
+        youtubeEmbedPlugin, // ::youtube[VIDEO_ID] embed
+        clearFloatsPlugin, // ::clear stops text wrapping floats
+      ],
     }),
 
     // code syntax highlighting

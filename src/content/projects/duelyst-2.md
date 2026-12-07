@@ -26,29 +26,11 @@ category: Game Dev
 type: project
 author: z4gon
 summary: 'Duelyst 2: Gameplay programming in Godot using Scenes and GDScript + JavaScript/TypeScript.'
+externalLinks:
+  'Play Duelyst 2': https://duelyst2.com/
+  'Steam Page': https://store.steampowered.com/app/2004320/Duelyst_II/
+  'Dream Sloth Games': https://www.dreamslothgames.com/
 ---
-
-<a 
-  href="https://duelyst2.com/" 
-  class="external-link" 
-  target="_blank" 
-  rel="noopener noreferrer">
-Play Duelyst 2
-</a>
-<a 
-  href="https://store.steampowered.com/app/2004320/Duelyst_II/" 
-  class="external-link" 
-  target="_blank" 
-  rel="noopener noreferrer">
-Download from Steam
-</a>
-<a 
-  href="https://www.dreamslothgames.com/" 
-  class="external-link" 
-  target="_blank" 
-  rel="noopener noreferrer">
-Dream Sloth Games
-</a>
 
 ## Details
 

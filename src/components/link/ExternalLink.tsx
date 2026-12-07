@@ -4,12 +4,14 @@ import DefaultIcon from '../icons/ExternalLinkIcon'
 import classNames from '../../utils/classNames'
 import Link from './Link'
 
-type IconPosition = 'start' | 'end'
+export type IconPosition = 'start' | 'end'
+
+export type IconComponent = FunctionalComponent<{ className?: string }>
 
 interface ExternalLinkProps {
   href: string
   className?: string
-  Icon?: FunctionalComponent<{ className?: string }>
+  Icon?: IconComponent
   // Where the icon renders relative to the label.
   iconPosition?: IconPosition
   children: ComponentChildren

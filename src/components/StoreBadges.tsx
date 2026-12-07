@@ -1,4 +1,4 @@
-import type { ComponentChildren } from 'preact'
+import { toChildArray, type ComponentChildren } from 'preact'
 import { DigitalStore } from '../models/enums'
 import styles from './StoreBadges.module.scss'
 import Link from './link/Link'
@@ -36,7 +36,8 @@ const BADGES: Record<
 
 const StoreBadges = ({ storeUrls = {}, extraLinks }: StoreBadgesProps) => {
   const hasStores = Object.values(storeUrls).some(Boolean)
-  if (!hasStores && !extraLinks) {
+  // toChildArray flattens fragment/array children, so empty extraLinks are ignored
+  if (!hasStores && toChildArray(extraLinks).length === 0) {
     return null
   }
 

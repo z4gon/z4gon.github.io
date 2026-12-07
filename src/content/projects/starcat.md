@@ -31,15 +31,9 @@ category: Game Dev
 type: project
 author: z4gon
 summary: Indie game prototype, solo developer. Published on iOS/Android and itch.io, created everything from screatch except the music.
+externalLinks:
+  'Noche Games': https://nochegames.com
 ---
-
-<a 
-  href="https://nochegames.com" 
-  class="external-link" 
-  target="_blank" 
-  rel="noopener noreferrer">
-Noche Games Website
-</a>
 
 ## Details
 

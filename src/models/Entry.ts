@@ -35,10 +35,11 @@ export const entrySchema = z
     // social embeds (og:image, twitter:image)
     metaImageUrl: z.string(),
 
-    gitHubUrl: z.string().optional(),
+    gitHubUrl: z.url().optional(),
+    externalLinks: z.record(z.string(), z.url()).optional(),
 
     // store name -> store page URL
-    storeUrls: z.partialRecord(z.enum(DigitalStore), z.string()).optional(),
+    storeUrls: z.partialRecord(z.enum(DigitalStore), z.url()).optional(),
 
     carousel: z
       .object({
