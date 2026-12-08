@@ -16,11 +16,12 @@
     width: 190px;
   }
 
-  // Buttons hug their content; long labels don't wrap.
   .externalLinkBadge {
     width: auto;
     height: 45px;
     padding: 0 14px;
+    // Resets ExternalLink's 10px bottom margin so badges align with store badges.
+    margin-bottom: 0;
   }
 
   @media screen and (max-width: 640px) {
@@ -38,6 +39,7 @@
     .externalLinkBadge {
       height: 40px;
       padding: 0 10px;
+      margin-bottom: 0;
     }
   }
 }

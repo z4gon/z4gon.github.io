@@ -31,6 +31,9 @@ storeUrls:
   apple-app-store: https://example.com/app
   google-play-store: https://example.com/play
   itch.io: https://example.com/itch
+externalLinks:
+  'Foo Bar': https://google.com/
+  'Alice Bob': https://google.com/
 carousel:
   imagesUrls:
     - https://images.unsplash.com/photo-1506744038136-46273834b3fb
