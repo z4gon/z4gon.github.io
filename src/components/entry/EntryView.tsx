@@ -7,9 +7,8 @@ import TagsList from '../TagsList'
 import TechnologyIcon from '../icons/TechnologyIcon'
 import { DigitalStore } from '../../models/enums'
 import Bullet from '../Bullet'
+import formatDate from '../../utils/formatDate'
 import styles from './EntryView.module.scss'
-
-const ISO_DATE_LENGTH = 10
 
 interface EntryViewProps {
   entry: EntryData
@@ -73,7 +72,7 @@ const EntryView = ({
           <Avatar username={author.id} pictureUrl={author.pictureUrl} small />
           <Bullet />
           <time dateTime={date} className={styles.date}>
-            {date.slice(0, ISO_DATE_LENGTH)}
+            {formatDate(date)}
           </time>
         </div>
       </section>
