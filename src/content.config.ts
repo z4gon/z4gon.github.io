@@ -24,9 +24,4 @@ const authors = defineCollection({
   schema: authorSchema,
 })
 
-const entries = defineCollection({
-  loader: glob({ base: './src/content/entries', pattern: '**/*.{md,mdx}' }),
-  schema: entrySchema,
-})
-
-export const collections = { blog, projects, authors, entries }
+export const collections = { blog, projects, authors }

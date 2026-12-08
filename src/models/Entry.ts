@@ -92,7 +92,7 @@ export type EntryPreview = Pick<
 >
 
 const withResolvedAuthor = async (
-  entry: CollectionEntry<'blog' | 'projects' | 'entries'>,
+  entry: CollectionEntry<'blog' | 'projects'>,
 ) =>
   ({
     ...entry.data,
@@ -116,7 +116,7 @@ export const toEntryPreview = (entry: EntryData) => ({
 })
 
 export const buildStaticPaths = async (
-  entries: CollectionEntry<'blog' | 'projects' | 'entries'>[],
+  entries: CollectionEntry<'blog' | 'projects'>[],
 ) =>
   (
     await Promise.all(
