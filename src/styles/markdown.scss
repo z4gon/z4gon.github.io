@@ -24,7 +24,7 @@
   }
 
   figure {
-    margin: 1em 0;
+    margin: 1.5em 0;
 
     img,
     video {
@@ -38,17 +38,17 @@
     // (classes come from the ::image/::video directives, so they must stay unhashed)
     &:global(.media-small) {
       width: 25%;
-      margin: 1em auto;
+      margin: 1.5em auto;
     }
 
     &:global(.media-medium) {
       width: 50%;
-      margin: 1em auto;
+      margin: 1.5em auto;
     }
 
     &:global(.media-large) {
       width: 75%;
-      margin: 1em auto;
+      margin: 1.5em auto;
     }
 
     &:global(.media-full) {
@@ -203,7 +203,7 @@
   }
 
   hr {
-    margin: 4em 0;
+    margin: 2em 0;
   }
 
   // dont hash div.clear-both, so it matches the satteri classname
