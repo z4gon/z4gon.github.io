@@ -19,10 +19,7 @@ author: z4gon
 summary: Implement a dynamic window (x-Ray) effect using stencil buffer.
 ---
 
-<figure>
-  <video src="/res/projects/cg-stencil-buffer-unity/1.mp4" controls muted playsInline></video>
-  <figcaption>X-Ray effect using the Stencil Buffer</figcaption>
-</figure>
+::video[/res/projects/cg-stencil-buffer-unity/1.mp4]{caption="X-Ray effect using the Stencil Buffer"}
 
 ## Details
 

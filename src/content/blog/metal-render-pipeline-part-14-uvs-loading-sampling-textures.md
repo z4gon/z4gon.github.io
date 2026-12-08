@@ -9,12 +9,7 @@ type: blog-post
 metaImageUrl: /res/blog/metal-render-pipeline-part-14-uvs-loading-sampling-textures/cover.jpg
 ---
 
-<figure>
-  <video controls muted playsInline>
-    <source src="/res/blog/metal-render-pipeline-part-14-uvs-loading-sampling-textures/1.mp4" type="video/mp4" />
-  </video>
-  <figcaption>Demo video</figcaption>
-</figure>
+::video[/res/blog/metal-render-pipeline-part-14-uvs-loading-sampling-textures/1.mp4]
 
 ## Source Code
 
@@ -165,10 +160,7 @@ fragment half4 uvs_fragment_shader(
 
 ### UVs Gradient
 
-<figure>
-  <img src="/res/blog/metal-render-pipeline-part-14-uvs-loading-sampling-textures/1.jpg" alt="Picture" />
-  <figcaption>Picture</figcaption>
-</figure>
+::image[/res/blog/metal-render-pipeline-part-14-uvs-loading-sampling-textures/1.jpg]
 
 ---
 
@@ -290,7 +282,4 @@ fragment half4 texture_sample_fragment_shader(
 
 The Quad now renders the texture using the UV texture coordinates.
 
-<figure>
-  <img src="/res/blog/metal-render-pipeline-part-14-uvs-loading-sampling-textures/cover.jpg" alt="Picture" />
-  <figcaption>Picture</figcaption>
-</figure>
+::image[/res/blog/metal-render-pipeline-part-14-uvs-loading-sampling-textures/cover.jpg]

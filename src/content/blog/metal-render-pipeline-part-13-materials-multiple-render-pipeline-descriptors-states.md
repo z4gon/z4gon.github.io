@@ -9,10 +9,7 @@ type: blog-post
 metaImageUrl: /res/blog/metal-render-pipeline-part-13-materials-multiple-render-pipeline-descriptors-states/cover.jpg
 ---
 
-<figure>
-  <img src="/res/blog/metal-render-pipeline-part-13-materials-multiple-render-pipeline-descriptors-states/cover.jpg" alt="Cover image" />
-  <figcaption>Cover image</figcaption>
-</figure>
+::image[/res/blog/metal-render-pipeline-part-13-materials-multiple-render-pipeline-descriptors-states/cover.jpg]
 
 ## Source Code
 
@@ -179,7 +176,4 @@ override func setGpuValues() {
 
 Now the quad is using a different fragment function than the cube, because the render command encoder is using different render pipeline states.
 
-<figure>
-  <img src="/res/blog/metal-render-pipeline-part-13-materials-multiple-render-pipeline-descriptors-states/cover.jpg" alt="Picture" />
-  <figcaption>Picture</figcaption>
-</figure>
+::image[/res/blog/metal-render-pipeline-part-13-materials-multiple-render-pipeline-descriptors-states/cover.jpg]

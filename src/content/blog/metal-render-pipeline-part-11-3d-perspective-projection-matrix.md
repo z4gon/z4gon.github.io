@@ -9,12 +9,7 @@ type: blog-post
 metaImageUrl: /res/blog/metal-render-pipeline-part-11-3d-perspective-projection-matrix/cover.jpg
 ---
 
-<figure>
-  <video controls muted playsInline>
-    <source src="/res/blog/metal-render-pipeline-part-11-3d-perspective-projection-matrix/1.mp4" type="video/mp4" />
-  </video>
-  <figcaption>Demo video</figcaption>
-</figure>
+::video[/res/blog/metal-render-pipeline-part-11-3d-perspective-projection-matrix/1.mp4]
 
 ## Source Code
 
@@ -55,10 +50,7 @@ metaImageUrl: /res/blog/metal-render-pipeline-part-11-3d-perspective-projection-
 
 Projecting 3D objects onto a flat surface means connecting each vertex to the position of the camera, and pin pointing where that line crosses the near clip plane.
 
-<figure>
-  <img src="/res/blog/metal-render-pipeline-part-11-3d-perspective-projection-matrix/1.jpg" alt="Picture" />
-  <figcaption>Fig. — <a href="https://glumpy.readthedocs.io/en/latest/tutorial/cube-ugly.html">source</a></figcaption>
-</figure>
+::image[/res/blog/metal-render-pipeline-part-11-3d-perspective-projection-matrix/1.jpg]{creditUrl="https://glumpy.readthedocs.io/en/latest/tutorial/cube-ugly.html"}
 
 ### Clipping
 
@@ -66,10 +58,7 @@ The near and far clip planes determine what gets rendered in terms of depth.
 
 The field of view means how much stuff gets into the projection in terms of bounds vertically and horizontally.
 
-<figure>
-  <img src="/res/blog/metal-render-pipeline-part-11-3d-perspective-projection-matrix/2.jpg" alt="Picture" />
-  <figcaption>Fig. — <a href="https://webglfundamentals.org/webgl/lessons/webgl-3d-perspective.html">source</a></figcaption>
-</figure>
+::image[/res/blog/metal-render-pipeline-part-11-3d-perspective-projection-matrix/2.jpg]{creditUrl="https://webglfundamentals.org/webgl/lessons/webgl-3d-perspective.html"}
 
 ### Matrix
 
@@ -79,10 +68,7 @@ Metal will then translate these to Normalized Device Coordinates ranging from (-
 
 Finally this will be translated to screen space as x, y coordinates in pixels.
 
-<figure>
-  <img src="/res/blog/metal-render-pipeline-part-11-3d-perspective-projection-matrix/3.jpg" alt="Picture" />
-  <figcaption>Fig. — <a href="https://gamedev.stackexchange.com/questions/120338/what-does-a-perspective-projection-matrix-look-like-in-opengl">source</a></figcaption>
-</figure>
+::image[/res/blog/metal-render-pipeline-part-11-3d-perspective-projection-matrix/3.jpg]{creditUrl="https://gamedev.stackexchange.com/questions/120338/what-does-a-perspective-projection-matrix-look-like-in-opengl"}
 
 This is what it looks like in code:
 
@@ -360,7 +346,4 @@ vertex FragmentData basic_vertex_shader(
 
 Now the cube appears projected correctly in the screen space plane.
 
-<figure>
-  <img src="/res/blog/metal-render-pipeline-part-11-3d-perspective-projection-matrix/cover.jpg" alt="Picture" />
-  <figcaption>Picture</figcaption>
-</figure>
+::image[/res/blog/metal-render-pipeline-part-11-3d-perspective-projection-matrix/cover.jpg]

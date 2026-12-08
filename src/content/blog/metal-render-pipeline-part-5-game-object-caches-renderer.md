@@ -9,13 +9,7 @@ type: blog-post
 metaImageUrl: /res/blog/metal-render-pipeline-part-5-game-object-caches-renderer/cover.jpg
 ---
 
-<figure>
-  <img src="/res/blog/metal-render-pipeline-part-5-game-object-caches-renderer/cover.jpg" alt="Cover image" />
-  <figcaption>
-    Cover image credit:
-    <a href="https://unsplash.com/photos/CxE1H2_9B9s">unsplash.com</a>
-  </figcaption>
-</figure>
+::image[/res/blog/metal-render-pipeline-part-5-game-object-caches-renderer/cover.jpg]{creditUrl="https://unsplash.com/photos/CxE1H2_9B9s"}
 
 ## Source Code
 

@@ -9,12 +9,7 @@ type: blog-post
 metaImageUrl: /res/blog/metal-render-pipeline-part-10-camera-view-matrix/cover.jpg
 ---
 
-<figure>
-  <video controls muted playsInline>
-    <source src="/res/blog/metal-render-pipeline-part-10-camera-view-matrix/1.mp4" type="video/mp4" />
-  </video>
-  <figcaption>Demo video</figcaption>
-</figure>
+::video[/res/blog/metal-render-pipeline-part-10-camera-view-matrix/1.mp4]
 
 ## Source Code
 
@@ -175,7 +170,4 @@ vertex FragmentData basic_vertex_shader(
 
 Pressing the keyboard arrows now moves the camera along the x and y coordinates.
 
-<figure>
-  <img src="/res/blog/metal-render-pipeline-part-10-camera-view-matrix/cover.jpg" alt="Picture" />
-  <figcaption>Picture</figcaption>
-</figure>
+::image[/res/blog/metal-render-pipeline-part-10-camera-view-matrix/cover.jpg]

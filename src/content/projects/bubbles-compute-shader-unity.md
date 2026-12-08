@@ -32,10 +32,7 @@ author: z4gon
 summary: 2D pixelated bubbles simulated with a Compute Shader.
 ---
 
-<figure>
-  <video src="/res/projects/bubbles-compute-shader-unity/10.mp4" controls muted playsInline></video>
-  <figcaption>Bubbles simulated with the Compute Shader</figcaption>
-</figure>
+::video[/res/projects/bubbles-compute-shader-unity/10.mp4]{caption="Bubbles simulated with the Compute Shader"}
 
 ## Details
 

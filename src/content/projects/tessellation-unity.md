@@ -19,10 +19,7 @@ author: z4gon
 summary: 'In Built-in RP using Surface Shader and the Hull/Domain/Geometry shader stages, using the #pragma directive for tessellation.'
 ---
 
-<figure>
-  <video src="/res/projects/tessellation-unity/1.mp4" controls muted playsInline></video>
-  <figcaption>Tessellation in Unity</figcaption>
-</figure>
+::video[/res/projects/tessellation-unity/1.mp4]{caption="Tessellation in Unity"}
 
 ## Details
 

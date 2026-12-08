@@ -20,10 +20,7 @@ author: z4gon
 summary: Mesh deformation achieved with a compute shader.
 ---
 
-<figure>
-  <video src="/res/projects/mesh-deformation-compute-shader-unity/1.mp4" controls muted playsInline></video>
-  <figcaption>Mesh deformed with the Compute Shader</figcaption>
-</figure>
+::video[/res/projects/mesh-deformation-compute-shader-unity/1.mp4]{caption="Mesh deformed with the Compute Shader"}
 
 ## Details
 

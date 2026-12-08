@@ -9,10 +9,7 @@ type: blog-post
 metaImageUrl: /res/blog/metal-render-pipeline-part-8-scene-graph/cover.jpg
 ---
 
-<figure>
-  <img src="/res/blog/metal-render-pipeline-part-8-scene-graph/cover.jpg" alt="Cover image" />
-  <figcaption>Cover image</figcaption>
-</figure>
+::image[/res/blog/metal-render-pipeline-part-8-scene-graph/cover.jpg]
 
 ## Source Code
 
@@ -177,7 +174,4 @@ class Engine {
 
 Now the scene contains lots of game objects and all **update** and **render** accordingly.
 
-<figure>
-  <img src="/res/blog/metal-render-pipeline-part-8-scene-graph/cover.jpg" alt="Picture" />
-  <figcaption>Picture</figcaption>
-</figure>
+::image[/res/blog/metal-render-pipeline-part-8-scene-graph/cover.jpg]

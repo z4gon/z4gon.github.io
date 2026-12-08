@@ -9,10 +9,7 @@ type: blog-post
 metaImageUrl: /res/blog/metal-render-pipeline-part-6-transform-component-mesh-renderer/cover.jpg
 ---
 
-<figure>
-  <img src="/res/blog/metal-render-pipeline-part-6-transform-component-mesh-renderer/cover.jpg" alt="Cover image" />
-  <figcaption>Cover image</figcaption>
-</figure>
+::image[/res/blog/metal-render-pipeline-part-6-transform-component-mesh-renderer/cover.jpg]
 
 ## Source Code
 
@@ -34,10 +31,7 @@ metaImageUrl: /res/blog/metal-render-pipeline-part-6-transform-component-mesh-re
 
 ## Transform
 
-<figure>
-  <img src="/res/blog/metal-render-pipeline-part-6-transform-component-mesh-renderer/cover.jpg" alt="Picture" />
-  <figcaption>Picture</figcaption>
-</figure>
+::image[/res/blog/metal-render-pipeline-part-6-transform-component-mesh-renderer/cover.jpg]
 
 The **Transform** class will have information about **position**, **rotation** and **scale**.
 

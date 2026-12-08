@@ -9,10 +9,7 @@ type: blog-post
 metaImageUrl: /res/blog/metal-render-pipeline-part-7-3d-affine-transformation-matrices/cover.jpg
 ---
 
-<figure>
-  <img src="/res/blog/metal-render-pipeline-part-7-3d-affine-transformation-matrices/cover.jpg" alt="Cover image" />
-  <figcaption>Cover image</figcaption>
-</figure>
+::image[/res/blog/metal-render-pipeline-part-7-3d-affine-transformation-matrices/cover.jpg]
 
 ## Source Code
 
@@ -220,7 +217,4 @@ vertex FragmentData basic_vertex_shader(
 
 Now the mesh translates, scales and rotates.
 
-<figure>
-  <img src="/res/blog/metal-render-pipeline-part-7-3d-affine-transformation-matrices/cover.jpg" alt="Picture" />
-  <figcaption>Picture</figcaption>
-</figure>
+::image[/res/blog/metal-render-pipeline-part-7-3d-affine-transformation-matrices/cover.jpg]

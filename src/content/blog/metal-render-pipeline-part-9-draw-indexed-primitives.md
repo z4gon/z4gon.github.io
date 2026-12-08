@@ -9,13 +9,7 @@ type: blog-post
 metaImageUrl: /res/blog/metal-render-pipeline-part-9-draw-indexed-primitives/cover.jpg
 ---
 
-<figure>
-  <img src="/res/blog/metal-render-pipeline-part-9-draw-indexed-primitives/cover.jpg" alt="Cover image" />
-  <figcaption>
-    Cover image credit:
-    <a href="https://vulkan-tutorial.com/Vertex_buffers/Index_buffer">vulkan-tutorial.com</a>
-  </figcaption>
-</figure>
+::image[/res/blog/metal-render-pipeline-part-9-draw-indexed-primitives/cover.jpg]{creditUrl="https://vulkan-tutorial.com/Vertex_buffers/Index_buffer"}
 
 ## Source Code
 
@@ -42,10 +36,7 @@ The **Mesh** now also sets an array of indices to go along the array of vertices
 
 This allows to eliminate duplicates and optimize memory utilization.
 
-<figure>
-  <img src="/res/blog/metal-render-pipeline-part-9-draw-indexed-primitives/cover.jpg" alt="Picture" />
-  <figcaption>Fig. — <a href="https://vulkan-tutorial.com/Vertex_buffers/Index_buffer">source</a></figcaption>
-</figure>
+::image[/res/blog/metal-render-pipeline-part-9-draw-indexed-primitives/cover.jpg]{creditUrl="https://vulkan-tutorial.com/Vertex_buffers/Index_buffer"}
 
 ```swift
 class Mesh {

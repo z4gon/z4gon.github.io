@@ -9,12 +9,7 @@ type: blog-post
 metaImageUrl: /res/blog/metal-render-pipeline-part-15-loading-and-rendering-obj-models/cover.jpg
 ---
 
-<figure>
-  <video controls muted playsInline>
-    <source src="/res/blog/metal-render-pipeline-part-15-loading-and-rendering-obj-models/1.mp4" type="video/mp4" />
-  </video>
-  <figcaption>Demo video</figcaption>
-</figure>
+::video[/res/blog/metal-render-pipeline-part-15-loading-and-rendering-obj-models/1.mp4]
 
 ## Source Code
 
@@ -383,7 +378,4 @@ let samusGameObject = ModelGameObject(
 
 The screen now shows the **3D model of Samus**, with its **base texture** correctly sampled.
 
-<figure>
-  <img src="/res/blog/metal-render-pipeline-part-15-loading-and-rendering-obj-models/cover.jpg" alt="Picture" />
-  <figcaption>Picture</figcaption>
-</figure>
+::image[/res/blog/metal-render-pipeline-part-15-loading-and-rendering-obj-models/cover.jpg]

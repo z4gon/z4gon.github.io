@@ -9,13 +9,7 @@ type: blog-post
 metaImageUrl: /res/blog/metal-render-pipeline-part-4-vertex-descriptors/cover.jpg
 ---
 
-<figure>
-  <img src="/res/blog/metal-render-pipeline-part-4-vertex-descriptors/cover.jpg" alt="Cover image" />
-  <figcaption>
-    Cover image credit:
-    <a href="https://unsplash.com/photos/COFXWa6LJdw">unsplash.com</a>
-  </figcaption>
-</figure>
+::image[/res/blog/metal-render-pipeline-part-4-vertex-descriptors/cover.jpg]{creditUrl="https://unsplash.com/photos/COFXWa6LJdw"}
 
 ## Source Code
 
@@ -78,10 +72,7 @@ The Stride will always be greater than or equal to the size.
 
 It can be greater sometimes to favor memory alignment.
 
-<figure>
-  <img src="/res/blog/metal-render-pipeline-part-4-vertex-descriptors/1.png" alt="Picture" />
-  <figcaption>Fig. — <a href="https://swiftunboxed.com/internals/size-stride-alignment/">source</a></figcaption>
-</figure>
+::image[/res/blog/metal-render-pipeline-part-4-vertex-descriptors/1.png]{creditUrl="https://swiftunboxed.com/internals/size-stride-alignment/"}
 
 ---
 
@@ -119,7 +110,4 @@ vertex FragmentData basic_vertex_shader(
 
 The end result hasn't changed.
 
-<figure>
-  <img src="/res/blog/metal-render-pipeline-part-4-vertex-descriptors/2.jpg" alt="Picture" />
-  <figcaption>Picture</figcaption>
-</figure>
+::image[/res/blog/metal-render-pipeline-part-4-vertex-descriptors/2.jpg]

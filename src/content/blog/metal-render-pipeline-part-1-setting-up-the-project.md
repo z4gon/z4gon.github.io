@@ -9,13 +9,7 @@ type: blog-post
 metaImageUrl: /res/blog/metal-render-pipeline-part-1-setting-up-the-project/cover.jpg
 ---
 
-<figure>
-  <img src="/res/blog/metal-render-pipeline-part-1-setting-up-the-project/cover.jpg" alt="Cover image" />
-  <figcaption>
-    Cover image credit:
-    <a href="https://unsplash.com/photos/ICTjWYzpoc0">unsplash.com</a>
-  </figcaption>
-</figure>
+::image[/res/blog/metal-render-pipeline-part-1-setting-up-the-project/cover.jpg]{creditUrl="https://unsplash.com/photos/ICTjWYzpoc0"}
 
 ## Source Code
 
@@ -46,14 +40,8 @@ metaImageUrl: /res/blog/metal-render-pipeline-part-1-setting-up-the-project/cove
 
 We just need to create a very basic **macOS** app using **Swift** and **Storyboards** for the UI.
 
-<figure>
-  <img src="/res/blog/metal-render-pipeline-part-1-setting-up-the-project/1.jpg" alt="Picture" />
-  <figcaption>Picture</figcaption>
-</figure>
-<figure>
-  <img src="/res/blog/metal-render-pipeline-part-1-setting-up-the-project/2.jpg" alt="Picture" />
-  <figcaption>Picture</figcaption>
-</figure>
+::image[/res/blog/metal-render-pipeline-part-1-setting-up-the-project/1.jpg]
+::image[/res/blog/metal-render-pipeline-part-1-setting-up-the-project/2.jpg]
 
 ---
 
@@ -65,18 +53,9 @@ Create a new **Cocoa Class** file, extending from **MTKView**, which in turn ext
 
 This will be connected to your main **Storyboard** for the **Game View**, where we will output the rendering of the pipeline.
 
-<figure>
-  <img src="/res/blog/metal-render-pipeline-part-1-setting-up-the-project/3.jpg" alt="Picture" />
-  <figcaption>Picture</figcaption>
-</figure>
-<figure>
-  <img src="/res/blog/metal-render-pipeline-part-1-setting-up-the-project/4.jpg" alt="Picture" />
-  <figcaption>Picture</figcaption>
-</figure>
-<figure>
-  <img src="/res/blog/metal-render-pipeline-part-1-setting-up-the-project/5.jpg" alt="Picture" />
-  <figcaption>Picture</figcaption>
-</figure>
+::image[/res/blog/metal-render-pipeline-part-1-setting-up-the-project/3.jpg]
+::image[/res/blog/metal-render-pipeline-part-1-setting-up-the-project/4.jpg]
+::image[/res/blog/metal-render-pipeline-part-1-setting-up-the-project/5.jpg]
 
 ---
 
@@ -86,26 +65,14 @@ This will be connected to your main **Storyboard** for the **Game View**, where 
 
 The **Metal** Graphics **API** uses a **Command Structure** to handle all the petitions from the **CPU** to render graphics in the **GPU**.
 
-<figure>
-  <img src="/res/blog/metal-render-pipeline-part-1-setting-up-the-project/6.png" alt="Picture" />
-  <figcaption>Picture</figcaption>
-</figure>
-<figure>
-  <img src="/res/blog/metal-render-pipeline-part-1-setting-up-the-project/9.jpg" alt="Picture" />
-  <figcaption>Fig. — <a href="https://lcellentani.github.io/post/metal_introduction/">source</a></figcaption>
-</figure>
+::image[/res/blog/metal-render-pipeline-part-1-setting-up-the-project/6.png]
+::image[/res/blog/metal-render-pipeline-part-1-setting-up-the-project/9.jpg]{creditUrl="https://lcellentani.github.io/post/metal_introduction/"}
 
 The **Command Buffers** contain the instructions the the **CPU** needs to execute.
-<figure>
-  <img src="/res/blog/metal-render-pipeline-part-1-setting-up-the-project/7.png" alt="Picture" />
-  <figcaption>Picture</figcaption>
-</figure>
+::image[/res/blog/metal-render-pipeline-part-1-setting-up-the-project/7.png]
 
 The **Command Queue** holds all the **Command Buffers** and ensures they execute timely and in order. It also handles executions and results coming to/from **Compute Shaders**.
-<figure>
-  <img src="/res/blog/metal-render-pipeline-part-1-setting-up-the-project/8.png" alt="Picture" />
-  <figcaption>Picture</figcaption>
-</figure>
+::image[/res/blog/metal-render-pipeline-part-1-setting-up-the-project/8.png]
 
 ### Resources
 
@@ -157,14 +124,8 @@ The **Command Queue** holds all the **Command Buffers** and ensures they execute
 
 For defining the **Shaders**, we need to create a **Metal** file.
 
-<figure>
-  <img src="/res/blog/metal-render-pipeline-part-1-setting-up-the-project/10.jpg" alt="Picture" />
-  <figcaption>Picture</figcaption>
-</figure>
-<figure>
-  <img src="/res/blog/metal-render-pipeline-part-1-setting-up-the-project/11.jpg" alt="Picture" />
-  <figcaption>Picture</figcaption>
-</figure>
+::image[/res/blog/metal-render-pipeline-part-1-setting-up-the-project/10.jpg]
+::image[/res/blog/metal-render-pipeline-part-1-setting-up-the-project/11.jpg]
 
 ```c
 #include <metal_stdlib>
@@ -266,7 +227,4 @@ class GameView: MTKView {
 
 ### Result
 
-<figure>
-  <img src="/res/blog/metal-render-pipeline-part-1-setting-up-the-project/12.jpg" alt="Picture" />
-  <figcaption>Picture</figcaption>
-</figure>
+::image[/res/blog/metal-render-pipeline-part-1-setting-up-the-project/12.jpg]

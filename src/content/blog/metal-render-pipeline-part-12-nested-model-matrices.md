@@ -9,12 +9,7 @@ type: blog-post
 metaImageUrl: /res/blog/metal-render-pipeline-part-12-nested-model-matrices/cover.jpg
 ---
 
-<figure>
-  <video controls muted playsInline>
-    <source src="/res/blog/metal-render-pipeline-part-12-nested-model-matrices/1.mp4" type="video/mp4" />
-  </video>
-  <figcaption>Demo video</figcaption>
-</figure>
+::video[/res/blog/metal-render-pipeline-part-12-nested-model-matrices/1.mp4]
 
 ## Source Code
 
@@ -91,7 +86,4 @@ class Transform {
 
 Now the cube moves along the parent quad.
 
-<figure>
-  <img src="/res/blog/metal-render-pipeline-part-12-nested-model-matrices/cover.jpg" alt="Picture" />
-  <figcaption>Picture</figcaption>
-</figure>
+::image[/res/blog/metal-render-pipeline-part-12-nested-model-matrices/cover.jpg]

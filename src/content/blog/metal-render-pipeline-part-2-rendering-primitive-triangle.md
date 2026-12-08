@@ -9,10 +9,7 @@ type: blog-post
 metaImageUrl: /res/blog/metal-render-pipeline-part-2-rendering-primitive-triangle/cover.jpg
 ---
 
-<figure>
-  <img src="/res/blog/metal-render-pipeline-part-2-rendering-primitive-triangle/cover.jpg" alt="Cover image" />
-  <figcaption>Cover image</figcaption>
-</figure>
+::image[/res/blog/metal-render-pipeline-part-2-rendering-primitive-triangle/cover.jpg]
 
 ## Source Code
 
@@ -109,7 +106,4 @@ renderCommandEncoder?.drawPrimitives(type: MTLPrimitiveType.triangle, vertexStar
 
 ## Result
 
-<figure>
-  <img src="/res/blog/metal-render-pipeline-part-2-rendering-primitive-triangle/cover.jpg" alt="Picture" />
-  <figcaption>Picture</figcaption>
-</figure>
+::image[/res/blog/metal-render-pipeline-part-2-rendering-primitive-triangle/cover.jpg]
