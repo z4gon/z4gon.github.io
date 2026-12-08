@@ -1,11 +1,12 @@
 import { defineMdastPlugin } from 'satteri'
-import type { Paragraph } from 'mdast'
+import type { Link, Paragraph, Text } from 'mdast'
 
 // mdast plugins run before hast (HTML elements) exists; the visitor API only
 // accepts mdast nodes, and mdast has no img/video node. data.hName/hProperties
 // is the message to the mdast->hast conversion: emit this element instead of
 // the default one.
-type RetagNode = Paragraph & { data: Record<string, unknown> }
+type RetagParagraph = Paragraph & { data: Record<string, unknown> }
+type RetagLink = Link & { data: Record<string, unknown> }
 
 const FIGURE_SIZES = ['small', 'medium', 'large', 'full'] as const
 const FIGURE_ALIGNS = ['left', 'right'] as const
@@ -24,14 +25,15 @@ const ALIGN_CLASS: Record<FigureAlign, string> = {
   right: 'align-right',
 }
 
-// ::image[/res/cat.jpg]{size="medium" align="right" caption="A cat"} ->
+// ::image[/res/cat.jpg]{size="medium" align="right" caption="A cat"
+// creditUrl="https://unsplash.com/photos/x"} ->
 // <figure class="media-medium align-right">
 //   <img src="/res/cat.jpg" alt="A cat" />
-//   <figcaption>A cat</figcaption>
+//   <figcaption>A cat <a href="https://unsplash.com/photos/x" target="_blank" rel="noopener noreferrer">credit</a></figcaption>
 // </figure>
 // ::video[/res/clip.mp4]{size="small" caption="A clip"} is the same with
-// <video src controls muted playsinline>. figcaption only when caption is set;
-// alt falls back to caption.
+// <video src controls muted playsinline>. figcaption when caption or creditUrl
+// is set; the credit link text is always "credit". alt falls back to caption.
 export default defineMdastPlugin({
   name: 'media-figure',
   leafDirective: (node, ctx) => {
@@ -44,6 +46,7 @@ export default defineMdastPlugin({
     const size = attrs.size as FigureSize | undefined
     const align = attrs.align as FigureAlign | undefined
     const caption = attrs.caption?.trim()
+    const creditUrl = attrs.creditUrl?.trim()
 
     if (!src) {
       ctx.report({
@@ -67,7 +70,7 @@ export default defineMdastPlugin({
     }
 
     const isImage = node.name === 'image'
-    const media: RetagNode = {
+    const media: RetagParagraph = {
       type: 'paragraph',
       data: {
         hName: isImage ? 'img' : 'video',
@@ -78,14 +81,35 @@ export default defineMdastPlugin({
       children: [],
     }
 
-    const children: RetagNode[] = [media]
+    // media is only child for now
+    const children: RetagParagraph[] = [media]
+
+    // build figcaption children
+    const figcaptionChildren: (Text | RetagLink)[] = []
+
     if (caption) {
-      const captionNode: RetagNode = {
+      figcaptionChildren.push({
+        type: 'text',
+        value: creditUrl ? `${caption} ` : caption,
+      })
+    }
+
+    if (creditUrl) {
+      figcaptionChildren.push({
+        type: 'link',
+        url: creditUrl,
+        data: { hProperties: { target: '_blank', rel: 'noopener noreferrer' } },
+        children: [{ type: 'text', value: 'credit' }],
+      })
+    }
+
+    // add figcaption sibling to media if needed
+    if (figcaptionChildren.length > 0) {
+      children.push({
         type: 'paragraph',
         data: { hName: 'figcaption' },
-        children: [{ type: 'text', value: caption }],
-      }
-      children.push(captionNode)
+        children: figcaptionChildren,
+      })
     }
 
     ctx.setProperty(node, 'data', {
