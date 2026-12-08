@@ -1,4 +1,4 @@
-.storeBadges {
+.linkBadges {
   display: flex;
   flex-direction: row;
   flex-wrap: wrap;
@@ -16,6 +16,13 @@
     width: 190px;
   }
 
+  // Buttons hug their content; long labels don't wrap.
+  .externalLinkBadge {
+    width: auto;
+    height: 45px;
+    padding: 0 14px;
+  }
+
   @media screen and (max-width: 640px) {
     .itchioBadge {
       width: 130px;
@@ -25,6 +32,12 @@
     }
     .googlePlayStoreBadge {
       width: 160px;
+    }
+
+    // Badges shrink here; let the button hug its content.
+    .externalLinkBadge {
+      height: 40px;
+      padding: 0 10px;
     }
   }
 }

@@ -100,8 +100,8 @@ $title-icons-optical-offset: -5px;
     }
   }
 
-  // Pull the store badges + GitHub button closer to the carousel above.
-  .storeBadgesSection {
+  // Pull the link badges closer to the carousel above.
+  .linkBadgesSection {
     padding-top: 0;
     padding-bottom: 20px;
 
@@ -111,23 +111,10 @@ $title-icons-optical-offset: -5px;
     }
   }
 
-  // Centers the store badges row (the GitHub button lives inside it).
-  .storeBadgesRow {
+  // Centers the link badges row.
+  .linkBadgesRow {
     display: flex;
     justify-content: center;
-
-    .externalLinkBadge {
-      width: auto;
-      height: 45px;
-      padding: 0 14px;
-    }
-
-    @media screen and (max-width: 640px) {
-      .externalLinkBadge {
-        height: 40px;
-        padding: 0 10px;
-      }
-    }
   }
 
   @media screen and (max-width: 600px) {

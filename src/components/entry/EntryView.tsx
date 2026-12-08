@@ -2,15 +2,10 @@ import type { ComponentChildren } from 'preact'
 import type { EntryData } from '../../models/Entry'
 import type { Author } from '../../models/Author'
 import Avatar from '../Avatar'
-import ExternalLink, {
-  type IconComponent,
-  type IconPosition,
-} from '../link/ExternalLink'
-import GitHubIcon from '../icons/GitHubIcon'
-import ExternalLinkIcon from '../icons/ExternalLinkIcon'
-import StoreBadges from '../StoreBadges'
+import LinkBadges, { type StoreLinkData, type LinkData } from '../LinkBadges'
 import TagsList from '../TagsList'
 import TechnologyIcon from '../icons/TechnologyIcon'
+import { DigitalStore } from '../../models/enums'
 import Bullet from '../Bullet'
 import styles from './EntryView.module.scss'
 
@@ -27,39 +22,17 @@ interface EntryViewProps {
   markdownContent?: ComponentChildren
 }
 
-type LinkData = {
-  url: string
-  label: string
-  icon: IconComponent
-  iconPosition: IconPosition
-}
+const buildStoreLinks = (
+  storeUrls: Partial<Record<DigitalStore, string>>,
+): StoreLinkData[] =>
+  Object.values(DigitalStore)
+    .map((store) => ({ store, url: storeUrls[store] }))
+    .filter((link): link is StoreLinkData => link.url !== undefined)
 
-const buildExternalLinks = ({
-  gitHubUrl,
-  externalLinks,
-}: EntryData): LinkData[] => {
-  const result: LinkData[] = []
-
-  if (gitHubUrl) {
-    result.push({
-      label: 'View on GitHub',
-      url: gitHubUrl,
-      icon: GitHubIcon,
-      iconPosition: 'start',
-    })
-  }
-
-  for (const [label, url] of Object.entries(externalLinks ?? {})) {
-    result.push({
-      label,
-      url,
-      icon: ExternalLinkIcon,
-      iconPosition: 'end',
-    })
-  }
-
-  return result
-}
+const buildExternalLinks = (
+  externalLinks: Record<string, string>,
+): LinkData[] =>
+  Object.entries(externalLinks).map(([label, url]) => ({ label, url }))
 
 const EntryView = ({
   entry,
@@ -67,9 +40,18 @@ const EntryView = ({
   carousel,
   markdownContent,
 }: EntryViewProps) => {
-  const { title, subtitle, date, technologies, tags, storeUrls } = entry
-  const externalLinks = buildExternalLinks(entry)
-  const hasStores = Object.values(storeUrls ?? {}).some(Boolean)
+  const {
+    title,
+    subtitle,
+    date,
+    technologies,
+    tags,
+    storeUrls = {},
+    gitHubUrl,
+    externalLinks = {},
+  } = entry
+  const hasStores = Object.values(storeUrls).some(Boolean)
+  const hasLinks = Boolean(gitHubUrl) || Object.keys(externalLinks).length > 0
 
   return (
     <article className={styles.details}>
@@ -99,23 +81,14 @@ const EntryView = ({
       {/* Browse the entry's gallery images and videos. */}
       {carousel && <div className={styles.carousel}>{carousel}</div>}
 
-      {/* Store badges and external links (can include link to repo). */}
-      {(hasStores || externalLinks.length > 0) && (
-        <section className={styles.storeBadgesSection}>
-          <div className={styles.storeBadgesRow}>
-            <StoreBadges
-              storeUrls={storeUrls}
-              extraLinks={externalLinks.map((link) => (
-                <ExternalLink
-                  key={link.url}
-                  href={link.url}
-                  className={styles.externalLinkBadge}
-                  Icon={link.icon}
-                  iconPosition={link.iconPosition}
-                >
-                  {link.label}
-                </ExternalLink>
-              ))}
+      {/* Store badges, repo link, and external links. */}
+      {(hasStores || hasLinks) && (
+        <section className={styles.linkBadgesSection}>
+          <div className={styles.linkBadgesRow}>
+            <LinkBadges
+              gitHubUrl={gitHubUrl}
+              storeLinks={buildStoreLinks(storeUrls)}
+              externalLinks={buildExternalLinks(externalLinks)}
             />
           </div>
         </section>
