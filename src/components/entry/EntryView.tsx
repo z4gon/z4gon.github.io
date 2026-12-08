@@ -49,6 +49,7 @@ const EntryView = ({
     gitHubUrl,
     externalLinks = {},
   } = entry
+  const hasCarousel = Boolean(entry.carousel)
   const hasStores = Object.values(storeUrls).some(Boolean)
   const hasLinks = Boolean(gitHubUrl) || Object.keys(externalLinks).length > 0
 
@@ -77,8 +78,9 @@ const EntryView = ({
         </div>
       </section>
 
-      {/* Browse the entry's gallery images and videos. */}
-      {carousel && <div className={styles.carousel}>{carousel}</div>}
+      {/* Rendered based on the entry data, not the slot: Astro passes named
+          slots as truthy elements even when their content didn't render. */}
+      {hasCarousel && <div className={styles.carousel}>{carousel}</div>}
 
       {/* Store badges, repo link, and external links. */}
       {(hasStores || hasLinks) && (
