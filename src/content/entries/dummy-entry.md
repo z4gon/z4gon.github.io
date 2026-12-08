@@ -267,5 +267,72 @@ consequat.
 
 ---
 
+Caption, credit, alt combinations:
+
+No caption, no alt — bare figure:
+
+::image[https://images.unsplash.com/photo-1506744038136-46273834b3fb]{size="small" align="right"}
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+incididunt ut labore et dolore magna aliqua.
+
+::clear
+
+Alt only — no figcaption, alt set explicitly:
+
+::image[https://images.unsplash.com/photo-1506744038136-46273834b3fb]{size="small" align="right" alt="Explicit alt only"}
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+incididunt ut labore et dolore magna aliqua.
+
+::clear
+
+Caption only — alt falls back to the caption:
+
+::image[https://images.unsplash.com/photo-1506744038136-46273834b3fb]{size="small" align="right" caption="Caption only"}
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+incididunt ut labore et dolore magna aliqua.
+
+::clear
+
+Credit only — figcaption holds just the "credit" link:
+
+::image[https://images.unsplash.com/photo-1506744038136-46273834b3fb]{size="small" align="right" creditUrl="https://example.com"}
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+incididunt ut labore et dolore magna aliqua.
+
+::clear
+
+Caption + credit — caption text, then the link:
+
+::image[https://images.unsplash.com/photo-1506744038136-46273834b3fb]{size="small" align="right" caption="Caption with credit" creditUrl="https://example.com"}
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+incididunt ut labore et dolore magna aliqua.
+
+::clear
+
+Caption + credit + alt — all three, alt wins over caption:
+
+::image[https://images.unsplash.com/photo-1506744038136-46273834b3fb]{size="small" align="right" caption="Caption with credit and alt" creditUrl="https://example.com" alt="Explicit alt wins"}
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+incididunt ut labore et dolore magna aliqua.
+
+::clear
+
+Video with caption + credit — same as images:
+
+::video[https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9a/Time_Lapse_of_New_York_City.ogv/Time_Lapse_of_New_York_City.ogv.240p.vp9.webm]{size="small" align="right" caption="Video caption with credit" creditUrl="https://example.com"}
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor
+incididunt ut labore et dolore magna aliqua.
+
+::clear
+
+---
+
 Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia
 deserunt mollit anim id est laborum.
