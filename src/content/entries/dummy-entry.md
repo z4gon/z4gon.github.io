@@ -78,11 +78,11 @@ Duis aute irure dolor in reprehenderit in voluptate velit esse cillum.
 | Unreal     | C++      | Game Dev |
 | Godot      | GDScript | Game Dev |
 
-| Size   | Class        | Alignment classes    |
-| ------ | ------------ | -------------------- |
-| Small  | `img-small`  | `align-left`/`right` |
-| Medium | `img-medium` | `align-left`/`right` |
-| Large  | `img-large`  | `align-left`/`right` |
+| Size   | Class          | Alignment classes    |
+| ------ | -------------- | -------------------- |
+| Small  | `media-small`  | `align-left`/`right` |
+| Medium | `media-medium` | `align-left`/`right` |
+| Large  | `media-large`  | `align-left`/`right` |
 
 ```ts
 const loremIpsum = (words: string[]): string => {
@@ -102,10 +102,7 @@ private void OnPan(InputValue value) => panAmount = value.Get<Vector2>();
 
 All size and alignment combinations, using the carousel images:
 
-<figure class="img-small align-left">
-  <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb" alt="Small, floated left" />
-  <figcaption>Small, floated left</figcaption>
-</figure>
+::image[https://images.unsplash.com/photo-1506744038136-46273834b3fb]{size="small" align="left" caption="Small, floated left"}
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
 tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
@@ -116,15 +113,9 @@ proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
 
 ::clear
 
-<figure class="img-small">
-  <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb" alt="Small, centered" />
-  <figcaption>Small, centered</figcaption>
-</figure>
+::image[https://images.unsplash.com/photo-1506744038136-46273834b3fb]{size="small" caption="Small, centered"}
 
-<figure class="img-small align-right">
-  <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb" alt="Small, floated right" />
-  <figcaption>Small, floated right</figcaption>
-</figure>
+::image[https://images.unsplash.com/photo-1506744038136-46273834b3fb]{size="small" align="right" caption="Small, floated right"}
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
 tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
@@ -135,10 +126,7 @@ proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
 
 ::clear
 
-<figure class="img-medium align-left">
-  <img src="https://images.unsplash.com/photo-1542273917363-3b1817f69a2d" alt="Medium, floated left" />
-  <figcaption>Medium, floated left</figcaption>
-</figure>
+::image[https://images.unsplash.com/photo-1542273917363-3b1817f69a2d]{size="medium" align="left" caption="Medium, floated left"}
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
 tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
@@ -149,15 +137,9 @@ proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
 
 ::clear
 
-<figure class="img-medium">
-  <img src="https://images.unsplash.com/photo-1542273917363-3b1817f69a2d" alt="Medium, centered" />
-  <figcaption>Medium, centered</figcaption>
-</figure>
+::image[https://images.unsplash.com/photo-1542273917363-3b1817f69a2d]{size="medium" caption="Medium, centered"}
 
-<figure class="img-medium align-right">
-  <img src="https://images.unsplash.com/photo-1542273917363-3b1817f69a2d" alt="Medium, floated right" />
-  <figcaption>Medium, floated right</figcaption>
-</figure>
+::image[https://images.unsplash.com/photo-1542273917363-3b1817f69a2d]{size="medium" align="right" caption="Medium, floated right"}
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
 tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
@@ -168,10 +150,7 @@ proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
 
 ::clear
 
-<figure class="img-large align-left">
-  <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b" alt="Large, floated left" />
-  <figcaption>Large, floated left</figcaption>
-</figure>
+::image[https://images.unsplash.com/photo-1501854140801-50d01698950b]{size="large" align="left" caption="Large, floated left"}
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
 tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
@@ -182,15 +161,9 @@ proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
 
 ::clear
 
-<figure class="img-large">
-  <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b" alt="Large, centered" />
-  <figcaption>Large, centered</figcaption>
-</figure>
+::image[https://images.unsplash.com/photo-1501854140801-50d01698950b]{size="large" caption="Large, centered"}
 
-<figure class="img-large align-right">
-  <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b" alt="Large, floated right" />
-  <figcaption>Large, floated right</figcaption>
-</figure>
+::image[https://images.unsplash.com/photo-1501854140801-50d01698950b]{size="large" align="right" caption="Large, floated right"}
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
 tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
@@ -207,15 +180,7 @@ proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
 
 All size and alignment combinations, using an embedded video:
 
-<figure class="video-small align-left">
-  <video controls muted playsInline>
-    <source
-      src="https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9a/Time_Lapse_of_New_York_City.ogv/Time_Lapse_of_New_York_City.ogv.240p.vp9.webm"
-      type="video/webm"
-    />
-  </video>
-  <figcaption>Small, floated left</figcaption>
-</figure>
+::video[https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9a/Time_Lapse_of_New_York_City.ogv/Time_Lapse_of_New_York_City.ogv.240p.vp9.webm]{size="small" align="left" caption="Small, floated left"}
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
 tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
@@ -225,25 +190,9 @@ cillum dolore eu fugiat nulla pariatur.
 
 ::clear
 
-<figure class="video-small">
-  <video controls muted playsInline>
-    <source
-      src="https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9a/Time_Lapse_of_New_York_City.ogv/Time_Lapse_of_New_York_City.ogv.240p.vp9.webm"
-      type="video/webm"
-    />
-  </video>
-  <figcaption>Small, centered</figcaption>
-</figure>
+::video[https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9a/Time_Lapse_of_New_York_City.ogv/Time_Lapse_of_New_York_City.ogv.240p.vp9.webm]{size="small" caption="Small, centered"}
 
-<figure class="video-small align-right">
-  <video controls muted playsInline>
-    <source
-      src="https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9a/Time_Lapse_of_New_York_City.ogv/Time_Lapse_of_New_York_City.ogv.240p.vp9.webm"
-      type="video/webm"
-    />
-  </video>
-  <figcaption>Small, floated right</figcaption>
-</figure>
+::video[https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9a/Time_Lapse_of_New_York_City.ogv/Time_Lapse_of_New_York_City.ogv.240p.vp9.webm]{size="small" align="right" caption="Small, floated right"}
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
 tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
@@ -253,15 +202,7 @@ cillum dolore eu fugiat nulla pariatur.
 
 ::clear
 
-<figure class="video-medium align-left">
-  <video controls muted playsInline>
-    <source
-      src="https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9a/Time_Lapse_of_New_York_City.ogv/Time_Lapse_of_New_York_City.ogv.240p.vp9.webm"
-      type="video/webm"
-    />
-  </video>
-  <figcaption>Medium, floated left</figcaption>
-</figure>
+::video[https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9a/Time_Lapse_of_New_York_City.ogv/Time_Lapse_of_New_York_City.ogv.240p.vp9.webm]{size="medium" align="left" caption="Medium, floated left"}
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
 tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
@@ -271,25 +212,9 @@ cillum dolore eu fugiat nulla pariatur.
 
 ::clear
 
-<figure class="video-medium">
-  <video controls muted playsInline>
-    <source
-      src="https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9a/Time_Lapse_of_New_York_City.ogv/Time_Lapse_of_New_York_City.ogv.240p.vp9.webm"
-      type="video/webm"
-    />
-  </video>
-  <figcaption>Medium, centered</figcaption>
-</figure>
+::video[https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9a/Time_Lapse_of_New_York_City.ogv/Time_Lapse_of_New_York_City.ogv.240p.vp9.webm]{size="medium" caption="Medium, centered"}
 
-<figure class="video-medium align-right">
-  <video controls muted playsInline>
-    <source
-      src="https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9a/Time_Lapse_of_New_York_City.ogv/Time_Lapse_of_New_York_City.ogv.240p.vp9.webm"
-      type="video/webm"
-    />
-  </video>
-  <figcaption>Medium, floated right</figcaption>
-</figure>
+::video[https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9a/Time_Lapse_of_New_York_City.ogv/Time_Lapse_of_New_York_City.ogv.240p.vp9.webm]{size="medium" align="right" caption="Medium, floated right"}
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
 tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
@@ -299,15 +224,7 @@ cillum dolore eu fugiat nulla pariatur.
 
 ::clear
 
-<figure class="video-large align-left">
-  <video controls muted playsInline>
-    <source
-      src="https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9a/Time_Lapse_of_New_York_City.ogv/Time_Lapse_of_New_York_City.ogv.240p.vp9.webm"
-      type="video/webm"
-    />
-  </video>
-  <figcaption>Large, floated left</figcaption>
-</figure>
+::video[https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9a/Time_Lapse_of_New_York_City.ogv/Time_Lapse_of_New_York_City.ogv.240p.vp9.webm]{size="large" align="left" caption="Large, floated left"}
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
 tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
@@ -317,25 +234,9 @@ cillum dolore eu fugiat nulla pariatur.
 
 ::clear
 
-<figure class="video-large">
-  <video controls muted playsInline>
-    <source
-      src="https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9a/Time_Lapse_of_New_York_City.ogv/Time_Lapse_of_New_York_City.ogv.240p.vp9.webm"
-      type="video/webm"
-    />
-  </video>
-  <figcaption>Large, centered</figcaption>
-</figure>
+::video[https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9a/Time_Lapse_of_New_York_City.ogv/Time_Lapse_of_New_York_City.ogv.240p.vp9.webm]{size="large" caption="Large, centered"}
 
-<figure class="video-large align-right">
-  <video controls muted playsInline>
-    <source
-      src="https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9a/Time_Lapse_of_New_York_City.ogv/Time_Lapse_of_New_York_City.ogv.240p.vp9.webm"
-      type="video/webm"
-    />
-  </video>
-  <figcaption>Large, floated right</figcaption>
-</figure>
+::video[https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9a/Time_Lapse_of_New_York_City.ogv/Time_Lapse_of_New_York_City.ogv.240p.vp9.webm]{size="large" align="right" caption="Large, floated right"}
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
 tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,
@@ -345,15 +246,7 @@ cillum dolore eu fugiat nulla pariatur.
 
 ::clear
 
-<figure class="video-full">
-  <video controls muted playsInline>
-    <source
-      src="https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9a/Time_Lapse_of_New_York_City.ogv/Time_Lapse_of_New_York_City.ogv.240p.vp9.webm"
-      type="video/webm"
-    />
-  </video>
-  <figcaption>Full width</figcaption>
-</figure>
+::video[https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9a/Time_Lapse_of_New_York_City.ogv/Time_Lapse_of_New_York_City.ogv.240p.vp9.webm]{size="full" caption="Full width"}
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod
 tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam,

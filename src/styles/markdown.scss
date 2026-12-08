@@ -35,46 +35,38 @@
     }
 
     // sized figures: width-driven and centered by default
-    // (classes come from raw markdown HTML, so they must stay unhashed)
-    &:global(.img-small),
-    &:global(.video-small) {
+    // (classes come from the ::image/::video directives, so they must stay unhashed)
+    &:global(.media-small) {
       width: 25%;
       margin: 1em auto;
     }
 
-    &:global(.img-medium),
-    &:global(.video-medium) {
+    &:global(.media-medium) {
       width: 50%;
       margin: 1em auto;
     }
 
-    &:global(.img-large),
-    &:global(.video-large) {
+    &:global(.media-large) {
       width: 75%;
       margin: 1em auto;
     }
 
-    &:global(.img-full),
-    &:global(.video-full) {
+    &:global(.media-full) {
       width: 100%;
     }
 
-    &:global(.img-small),
-    &:global(.img-medium),
-    &:global(.img-large),
-    &:global(.img-full),
-    &:global(.video-small),
-    &:global(.video-medium),
-    &:global(.video-large),
-    &:global(.video-full) {
+    &:global(.media-small),
+    &:global(.media-medium),
+    &:global(.media-large),
+    &:global(.media-full) {
       img,
       video {
         width: 100%;
       }
     }
 
-    &:global(.img-full) img,
-    &:global(.video-full) video {
+    &:global(.media-full) img,
+    &:global(.media-full) video {
       max-height: none;
     }
 

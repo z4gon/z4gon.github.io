@@ -12,8 +12,7 @@ export default defineMdastPlugin({
     if (!videoId) {
       ctx.report({
         node,
-        message:
-          '::youtube directive requires a video id, e.g. ::youtube[VIDEO_ID]',
+        message: `::${node.name} requires a video id, e.g. ::${node.name}[VIDEO_ID]`,
         severity: 'error',
       })
       return
