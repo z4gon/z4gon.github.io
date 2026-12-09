@@ -1,8 +1,10 @@
-import { useState } from 'preact/hooks'
+import { useEffect, useState } from 'preact/hooks'
 import { Category } from '../../models/enums'
 import type { EntryPreview } from '../../models/Entry'
-import SearchProjects from './SearchProjects'
 import ProjectsGrid from './ProjectsGrid'
+import { SEARCH_ENTRIES_EVENT } from '../../events'
+import type { SearchResults } from '../search/SearchEntries'
+import styles from './ProjectsExplorer.module.scss'
 
 const PAGE_SIZE = 8
 const CATEGORIES = [
@@ -18,18 +20,34 @@ interface ProjectsExplorerProps {
 
 const ProjectsExplorer = ({ projects }: ProjectsExplorerProps) => {
   const [searchResults, setSearchResults] = useState({
-    projects,
+    entries: projects,
     matchingTextsMap: {},
+    hasQuery: false,
   })
+
+  // receive results from the navbar search island
+  useEffect(() => {
+    const onSearchResults = (e: Event) => {
+      setSearchResults((e as CustomEvent<SearchResults>).detail)
+    }
+
+    window.addEventListener(SEARCH_ENTRIES_EVENT, onSearchResults)
+    return () =>
+      window.removeEventListener(SEARCH_ENTRIES_EVENT, onSearchResults)
+  }, [])
 
   return (
     <>
-      <SearchProjects projects={projects} onSearchResults={setSearchResults} />
+      <span className={styles.message}>
+        {searchResults.hasQuery
+          ? `${searchResults.entries.length} matching entries`
+          : `${searchResults.entries.length} total entries`}
+      </span>
       {CATEGORIES.map((category) => (
         <ProjectsGrid
           key={category}
           title={category}
-          projects={searchResults.projects.filter(
+          projects={searchResults.entries.filter(
             (project) => project.category === category,
           )}
           matchingTextsMap={searchResults.matchingTextsMap}

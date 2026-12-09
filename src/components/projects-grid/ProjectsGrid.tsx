@@ -2,7 +2,7 @@ import { useEffect, useState } from 'preact/hooks'
 import type { EntryPreview } from '../../models/Entry'
 import Button from '../Button'
 import ProjectCard from './ProjectCard'
-import { type MatchingTextsMap } from './SearchProjects'
+import { type MatchingTextsMap } from '../search/SearchEntries'
 import styles from './ProjectsGrid.module.scss'
 
 interface ProjectsGridProps {

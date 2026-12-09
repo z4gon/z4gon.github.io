@@ -2,10 +2,21 @@
 import NavBar from '../components/page/NavBar'
 import Footer from '../components/page/Footer'
 import styles from './Page.module.scss'
+
+const hasNavbarCenter = Astro.slots.has('navbar-center')
 ---
 
 <div class={styles.page}>
-  <NavBar client:load />
-  <slot />
+  <div class={styles.navbarWrapper}>
+    <NavBar client:load />
+    {hasNavbarCenter && (
+      <div class={styles.navbarCenter}>
+        <slot name="navbar-center" />
+      </div>
+    )}
+  </div>
+  <div class={styles.content}>
+    <slot />
+  </div>
   <Footer />
 </div>

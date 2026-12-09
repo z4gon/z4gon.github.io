@@ -5,12 +5,14 @@ import Page from '../layouts/Page.astro'
 import Container from '../components/page/Container'
 import Spacer from '../components/Spacer'
 import ProjectsExplorer from '../components/projects-grid/ProjectsExplorer'
+import SearchEntries from '../components/search/SearchEntries'
 
 const entries = await getEntryPreviews('projects')
 ---
 
 <Base>
   <Page>
+    <SearchEntries entries={entries} client:load slot="navbar-center" />
     <Container>
       <Spacer amount="lg" />
       <ProjectsExplorer projects={entries} client:load />
