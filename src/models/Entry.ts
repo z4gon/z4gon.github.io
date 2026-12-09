@@ -69,6 +69,14 @@ export const entrySchema = z
     }
   })
 
+export type RawEntry = CollectionEntry<'blog' | 'projects'>
+
+export type EntryLinkData = {
+  id: string
+  type: EntryType
+  title: string
+}
+
 // swap the author reference with an actual resolved author property
 export type EntryData = Omit<z.infer<typeof entrySchema>, 'author'> & {
   id: string
@@ -91,9 +99,7 @@ export type EntryPreview = Pick<
   | 'priority'
 >
 
-const withResolvedAuthor = async (
-  entry: CollectionEntry<'blog' | 'projects'>,
-) =>
+const withResolvedAuthor = async (entry: RawEntry) =>
   ({
     ...entry.data,
     id: entry.id,
@@ -115,23 +121,11 @@ export const toEntryPreview = (entry: EntryData) => ({
   priority: entry.priority,
 })
 
-export const buildStaticPaths = async (
-  entries: CollectionEntry<'blog' | 'projects'>[],
-) =>
-  (
-    await Promise.all(
-      entries.map(async (entry) => {
-        const canonicalId = entry.id
-
-        const author = await getAuthor(entry.data.author)
-
-        return [canonicalId, ...(entry.data.aliases ?? [])].map((id) => ({
-          params: { id },
-          props: { entry, author },
-        }))
-      }),
-    )
-  ).flat()
+// priority asc, then date desc — shared by listings and prev/next navigation
+const compareEntries = (
+  a: { priority: number; date: string },
+  b: { priority: number; date: string },
+) => a.priority - b.priority || b.date.localeCompare(a.date)
 
 export const getEntryPreviews = async (
   collection: 'blog' | 'projects',
@@ -142,9 +136,38 @@ export const getEntryPreviews = async (
     entries.map(async (entry) =>
       toEntryPreview(await withResolvedAuthor(entry)),
     ),
-  ).then((previews) =>
-    previews.sort(
-      (a, b) => a.priority - b.priority || b.date.localeCompare(a.date),
-    ),
+  ).then((previews) => previews.sort(compareEntries))
+}
+
+export const toEntryData = (entry: RawEntry, author: Author): EntryData => ({
+  id: entry.id,
+  ...entry.data,
+  author,
+})
+
+export const toStaticPathData = async (entries: RawEntry[]) => {
+  const sorted = entries.toSorted((a, b) => compareEntries(a.data, b.data))
+  const authors = await Promise.all(
+    sorted.map((entry) => getAuthor(entry.data.author)),
   )
+
+  const neighbor = (idx: number): EntryLinkData => {
+    const { id, data } = sorted[idx]
+    return { id, type: data.type, title: data.title }
+  }
+
+  // "next" = newer (earlier in the sorted list), "prev" = older
+  return sorted.flatMap((entry, i) => {
+    const ids = [entry.id, ...(entry.data.aliases ?? [])]
+
+    return ids.map((id) => ({
+      params: { id },
+      props: {
+        entry,
+        author: authors[i],
+        prev: i < sorted.length - 1 ? neighbor(i + 1) : undefined,
+        next: i > 0 ? neighbor(i - 1) : undefined,
+      },
+    }))
+  })
 }

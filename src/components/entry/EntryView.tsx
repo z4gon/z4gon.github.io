@@ -1,6 +1,5 @@
 import type { ComponentChildren } from 'preact'
-import type { EntryData } from '../../models/Entry'
-import type { Author } from '../../models/Author'
+import type { EntryData, EntryLinkData } from '../../models/Entry'
 import Avatar from '../Avatar'
 import LinkBadges, { type StoreLinkData, type LinkData } from '../LinkBadges'
 import TagsList from '../TagsList'
@@ -12,13 +11,13 @@ import styles from './EntryView.module.scss'
 
 interface EntryViewProps {
   entry: EntryData
-  // Resolved from the entry's `author` reference in the .astro page.
-  author: Author
   // Must stay a named slot (`slot="carousel"`), not a prop: `client:load`
   // only hydrates components written directly in the .astro template.
   carousel?: ComponentChildren
   // The entry's rendered markdown body, passed as `<Content slot="markdownContent" />`.
   markdownContent?: ComponentChildren
+  prev?: EntryLinkData
+  next?: EntryLinkData
 }
 
 const buildStoreLinks = (
@@ -33,12 +32,7 @@ const buildExternalLinks = (
 ): LinkData[] =>
   Object.entries(externalLinks).map(([label, url]) => ({ label, url }))
 
-const EntryView = ({
-  entry,
-  author,
-  carousel,
-  markdownContent,
-}: EntryViewProps) => {
+const EntryView = ({ entry, carousel, markdownContent }: EntryViewProps) => {
   const {
     title,
     subtitle,
@@ -70,7 +64,11 @@ const EntryView = ({
           <TagsList tags={tags} />
         </div>
         <div className={styles.authorDate}>
-          <Avatar username={author.id} pictureUrl={author.pictureUrl} small />
+          <Avatar
+            username={entry.author.id}
+            pictureUrl={entry.author.pictureUrl}
+            small
+          />
           <Bullet />
           <time dateTime={date} className={styles.date}>
             {formatDate(date)}

@@ -1,28 +1,34 @@
 ---
-import { getCollection, render, type CollectionEntry } from 'astro:content'
+import { getCollection, render } from 'astro:content'
 import EntryView from '../../components/entry/EntryView'
 import MultimediaCarousel from '../../components/media-carousel/MultimediaCarousel'
 import Container from '../../components/page/Container'
 import Spacer from '../../components/Spacer'
 import Base from '../../layouts/Base.astro'
 import Page from '../../layouts/Page.astro'
-import { buildStaticPaths, type EntryData } from '../../models/Entry'
+import {
+  toStaticPathData,
+  toEntryData,
+  type RawEntry,
+  type EntryLinkData,
+} from '../../models/Entry'
 import { type Author } from '../../models/Author'
 
 // Generate a path for each collection entry and its aliases.
 export async function getStaticPaths() {
   const entries = await getCollection('projects', ({ data }) => data.visible)
-  return await buildStaticPaths(entries)
+  return await toStaticPathData(entries)
 }
 
 interface Props {
-  entry: CollectionEntry<'projects'>
+  entry: RawEntry
   author: Author
+  prev?: EntryLinkData
+  next?: EntryLinkData
 }
 
-const { entry, author } = Astro.props
+const { entry, author, prev, next } = Astro.props
 const { Content } = await render(entry)
-const entryData: EntryData = { id: entry.id, ...entry.data, author }
 
 // SEO description: summary · tags.
 const metaDescription = [entry.data.summary, entry.data.tags.join(', ')]
@@ -39,7 +45,7 @@ const metaDescription = [entry.data.summary, entry.data.tags.join(', ')]
   <Page>
     <Container wide={false}>
       <Spacer amount={{ phone: 'md', tablet: 'xl' }} />
-      <EntryView entry={entryData} author={author}>
+      <EntryView entry={toEntryData(entry, author)} prev={prev} next={next}>
         {/* Slots, not props: slot content renders in dev; `<Content />` via
             a prop expression comes out empty in dev (build is fine). */}
         <Content slot="markdownContent" />
