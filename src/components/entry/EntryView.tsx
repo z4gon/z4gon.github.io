@@ -1,6 +1,7 @@
 import type { ComponentChildren } from 'preact'
-import type { EntryData, EntryLinkData } from '../../models/Entry'
+import { type EntryData, type EntryLinkData } from '../../models/Entry'
 import Avatar from '../Avatar'
+import EntryNav from './EntryNav'
 import LinkBadges, { type StoreLinkData, type LinkData } from '../LinkBadges'
 import TagsList from '../TagsList'
 import TechnologyIcon from '../icons/TechnologyIcon'
@@ -32,7 +33,13 @@ const buildExternalLinks = (
 ): LinkData[] =>
   Object.entries(externalLinks).map(([label, url]) => ({ label, url }))
 
-const EntryView = ({ entry, carousel, markdownContent }: EntryViewProps) => {
+const EntryView = ({
+  entry,
+  prev,
+  next,
+  carousel,
+  markdownContent,
+}: EntryViewProps) => {
   const {
     title,
     subtitle,
@@ -51,6 +58,7 @@ const EntryView = ({ entry, carousel, markdownContent }: EntryViewProps) => {
     <article className={styles.details}>
       {/* Entry title, subtitle, author, technology, tags, and date. */}
       <section className={styles.header}>
+        <EntryNav prev={prev} next={next} />
         <div className={styles.information}>
           <h1 className={styles.title}>
             {title}
@@ -96,6 +104,8 @@ const EntryView = ({ entry, carousel, markdownContent }: EntryViewProps) => {
       {markdownContent && (
         <div className={styles.markdownContent}>{markdownContent}</div>
       )}
+
+      <EntryNav prev={prev} next={next} showTitles />
     </article>
   )
 }

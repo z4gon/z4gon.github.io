@@ -77,6 +77,9 @@ export type EntryLinkData = {
   title: string
 }
 
+export const entryUrl = (type: EntryType, id: string) =>
+  `/${type === EntryType.Project ? 'project' : 'blog'}/${id}`
+
 // swap the author reference with an actual resolved author property
 export type EntryData = Omit<z.infer<typeof entrySchema>, 'author'> & {
   id: string

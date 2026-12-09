@@ -1,0 +1,39 @@
+.nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+
+  .link {
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    color: var(--text-color-secondary);
+    font-size: 0.9rem;
+
+    &:visited {
+      color: var(--text-color-secondary);
+    }
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  .nextLink {
+    margin-left: auto;
+  }
+
+  &.titles {
+    margin-bottom: 0;
+    padding-left: 1em;
+    padding-right: 1em;
+
+    .link {
+      color: var(--text-color);
+
+      &:visited {
+        color: var(--text-color);
+      }
+    }
+  }
+}
