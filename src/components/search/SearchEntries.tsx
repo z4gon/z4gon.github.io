@@ -38,7 +38,6 @@ export type MatchingTextsMap<EntryId extends string = string> = Record<
 export interface SearchResults {
   entries: EntryPreview[]
   matchingTextsMap: MatchingTextsMap
-  hasQuery: boolean
 }
 
 interface SearchEntriesProps {
@@ -68,7 +67,6 @@ const SearchEntries = ({ entries }: SearchEntriesProps) => {
     const newSearchResults = {
       entries: filteredEntries,
       matchingTextsMap,
-      hasQuery: query.length > 0,
     }
 
     // publish to the entry listing islands

@@ -4,7 +4,6 @@ import type { EntryPreview } from '../../models/Entry'
 import ProjectsGrid from './ProjectsGrid'
 import { SEARCH_ENTRIES_EVENT } from '../../events'
 import type { SearchResults } from '../search/SearchEntries'
-import styles from './ProjectsExplorer.module.scss'
 
 const PAGE_SIZE = 8
 const CATEGORIES = [
@@ -22,7 +21,6 @@ const ProjectsExplorer = ({ projects }: ProjectsExplorerProps) => {
   const [searchResults, setSearchResults] = useState({
     entries: projects,
     matchingTextsMap: {},
-    hasQuery: false,
   })
 
   // receive results from the navbar search island
@@ -38,11 +36,6 @@ const ProjectsExplorer = ({ projects }: ProjectsExplorerProps) => {
 
   return (
     <>
-      <span className={styles.message}>
-        {searchResults.hasQuery
-          ? `${searchResults.entries.length} matching entries`
-          : `${searchResults.entries.length} total entries`}
-      </span>
       {CATEGORIES.map((category) => (
         <ProjectsGrid
           key={category}
