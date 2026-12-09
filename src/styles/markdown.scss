@@ -86,7 +86,7 @@
     figcaption {
       margin-top: 0.75em;
       color: var(--text-color-secondary);
-      font-size: 0.9em;
+      font-size: 0.9rem;
       text-align: center;
 
       a {
@@ -114,23 +114,23 @@
   }
 
   h2 {
-    font-size: 1.6em;
+    font-size: 1.6rem;
   }
 
   h3 {
-    font-size: 1.45em;
+    font-size: 1.45rem;
   }
 
   h4 {
-    font-size: 1.3em;
+    font-size: 1.3rem;
   }
 
   h5 {
-    font-size: 1.15em;
+    font-size: 1.15rem;
   }
 
   h6 {
-    font-size: 1em;
+    font-size: 1rem;
   }
 
   a {
@@ -146,8 +146,8 @@
     // Monospace font for code blocks
     font-family: 'JetBrains Mono', monospace;
     font-variant-ligatures: none;
-    // 0.875em = 14px at the default 16px base, but scales with user prefs
-    font-size: 0.875em;
+    // 0.875rem = 14px at the default 16px base, but scales with user prefs
+    font-size: 0.875rem;
     line-height: 1.6;
 
     // dont hash .line, so it matches astro/shiki
@@ -165,7 +165,7 @@
       font-family: inherit;
 
       // Bypass the browser's 13px monospace default.
-      font-size: 1em;
+      font-size: 1rem;
     }
   }
 

@@ -41,13 +41,13 @@ $title-icons-optical-offset: -5px;
         display: flex;
         align-items: center;
         margin-bottom: 10px;
-        font-size: 1.8em;
+        font-size: 1.8rem;
         font-weight: 700;
       }
 
       .subtitle {
         margin-bottom: 8px;
-        font-size: 1.2em;
+        font-size: 1.2rem;
         font-style: italic;
         font-weight: 500;
         line-height: 1.2em;
@@ -68,7 +68,7 @@ $title-icons-optical-offset: -5px;
 
       .date {
         // Matches the avatar username's optical offset and text metrics.
-        font-size: 0.95em;
+        font-size: 0.95rem;
         line-height: 1;
         transform: translateY($date-optical-offset);
         color: var(--text-color-secondary);
