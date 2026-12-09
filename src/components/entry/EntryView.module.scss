@@ -117,6 +117,11 @@ $title-icons-optical-offset: -5px;
     justify-content: center;
   }
 
+  .linkBadgesRowLeftAligned {
+    justify-content: flex-start;
+    margin-top: 20px;
+  }
+
   @media screen and (max-width: 600px) {
     .header {
       // Match the title's top spacing to its 20px left/right inset.

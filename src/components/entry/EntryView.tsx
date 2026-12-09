@@ -8,6 +8,7 @@ import TechnologyIcon from '../icons/TechnologyIcon'
 import { DigitalStore } from '../../models/enums'
 import Bullet from '../Bullet'
 import formatDate from '../../utils/formatDate'
+import classNames from '../../utils/classNames'
 import styles from './EntryView.module.scss'
 
 interface EntryViewProps {
@@ -91,7 +92,12 @@ const EntryView = ({
       {/* Store badges, repo link, and external links. */}
       {(hasStores || hasLinks) && (
         <section className={styles.linkBadgesSection}>
-          <div className={styles.linkBadgesRow}>
+          <div
+            className={classNames(
+              styles.linkBadgesRow,
+              !hasCarousel && styles.linkBadgesRowLeftAligned,
+            )}
+          >
             <LinkBadges
               gitHubUrl={gitHubUrl}
               storeLinks={buildStoreLinks(storeUrls)}
