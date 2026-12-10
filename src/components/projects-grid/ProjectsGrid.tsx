@@ -6,7 +6,6 @@ import { type MatchingTextsMap } from '../search/SearchEntries'
 import styles from './ProjectsGrid.module.scss'
 
 interface ProjectsGridProps {
-  title?: string
   projects: EntryPreview[]
   matchingTextsMap?: MatchingTextsMap
   pageSize?: number
@@ -15,7 +14,6 @@ interface ProjectsGridProps {
 const PAGE_SIZE = 16
 
 const ProjectsGrid = ({
-  title,
   projects,
   matchingTextsMap,
   pageSize = PAGE_SIZE,
@@ -44,15 +42,6 @@ const ProjectsGrid = ({
 
   return (
     <div className={styles.gridWrapper}>
-      {title && (
-        <div className={styles.titleWrapper}>
-          <h2 className={styles.title}>{title}</h2>
-          <span className={styles.projectCount}>{`${projects.length} project${
-            projects.length > 1 ? 's' : ''
-          }`}</span>
-        </div>
-      )}
-
       <div className={styles.grid}>
         {thumbnailsShowing.map((project) => (
           <ProjectCard
