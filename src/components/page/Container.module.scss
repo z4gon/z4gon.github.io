@@ -2,6 +2,14 @@
   width: 100%;
   max-width: 350px;
   margin: auto;
+  box-sizing: border-box;
+
+  // full width on mobile, with side padding so text doesn't touch the edges
+  @media screen and (max-width: 700px) {
+    max-width: none;
+    padding-right: 15px;
+    padding-left: 15px;
+  }
 
   &.wide {
     @media screen and (min-width: 701px) {
