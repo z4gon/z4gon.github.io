@@ -1,5 +1,6 @@
 import type { EntryPreview } from '../../models/Entry'
 import Link from '../link/Link'
+import formatDate from '../../utils/formatDate'
 import styles from './ProjectCard.module.scss'
 
 type ProjectCardProps = EntryPreview & {
@@ -11,15 +12,18 @@ const ProjectCard = ({
   thumbnail,
   title,
   technologies,
+  date,
   matchingTexts,
 }: ProjectCardProps) => {
   return (
     <Link href={`/project/${id}`} className={styles.link}>
       <article className={styles.card}>
         <div className={styles.thumbnailContainer}>
-          <video autoPlay loop muted playsInline className={styles.thumbnail}>
-            <source src={thumbnail.videoUrl} type="video/mp4" />
-          </video>
+          <div className={styles.videoWrapper}>
+            <video autoPlay loop muted playsInline className={styles.thumbnail}>
+              <source src={thumbnail.videoUrl} type="video/mp4" />
+            </video>
+          </div>
         </div>
 
         {matchingTexts.length > 0 && (
@@ -34,15 +38,25 @@ const ProjectCard = ({
         )}
 
         <div className={styles.information}>
-          {technologies.length > 0 && (
-            // TODO: display more than one technology
-            <img
-              className={styles.technology}
-              src={`/img/technologies/${technologies[0]}.png`}
-              alt={technologies[0]}
-            />
-          )}
-          <h2 className={styles.title}>{title}</h2>
+          <div className={styles.header}>
+            {technologies.length > 0 && (
+              <ul className={styles.technologies}>
+                {technologies.map((technology) => (
+                  <li key={technology}>
+                    <img
+                      className={styles.technology}
+                      src={`/img/technologies/${technology}.png`}
+                      alt={technology}
+                    />
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            <h2 className={styles.title}>{title}</h2>
+          </div>
+
+          <time className={styles.date}>{formatDate(date)}</time>
         </div>
       </article>
     </Link>

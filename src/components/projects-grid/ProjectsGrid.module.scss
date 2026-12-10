@@ -2,22 +2,24 @@
   padding-bottom: 25px;
   margin-bottom: 20px;
 
+  // repeat(N, X): N copies of track X. minmax(0, 1fr): equal columns, free to shrink —
+  // plain 1fr has a content minimum, so long titles would widen their column and squeeze the rest
   .grid {
     width: 100%;
 
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
 
     @media screen and (min-width: 701px) {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     @media screen and (min-width: 1051px) {
-      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
     @media screen and (min-width: 1401px) {
-      grid-template-columns: 1fr 1fr 1fr 1fr;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
     grid-auto-columns: 25rem;
