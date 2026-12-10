@@ -13,6 +13,11 @@
 
     margin: 0.5rem;
 
+    // single column on mobile: no horizontal margin, let cards span the container width
+    @media screen and (max-width: 700px) {
+      margin: 0.5rem 0;
+    }
+
     transition: border 0.2s ease-in-out;
     border: solid 2px var(--bg);
     border-radius: 12px;
