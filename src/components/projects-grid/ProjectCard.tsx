@@ -1,29 +1,48 @@
 import type { EntryPreview } from '../../models/Entry'
+import { buildEntryUrl } from '../../utils/entry'
 import Link from '../link/Link'
 import formatDate from '../../utils/formatDate'
 import styles from './ProjectCard.module.scss'
 
-type ProjectCardProps = EntryPreview & {
+type ProjectCardProps = {
+  entry: EntryPreview
   matchingTexts: string[]
+  useVideoThumbnail: boolean
 }
 
 const ProjectCard = ({
-  id,
-  thumbnail,
-  title,
-  technologies,
-  date,
+  entry,
   matchingTexts,
+  useVideoThumbnail,
 }: ProjectCardProps) => {
+  const { id, type, thumbnail, title, technologies, date } = entry
+
   return (
-    <Link href={`/project/${id}`} className={styles.link}>
+    <Link href={buildEntryUrl(type, id)} className={styles.link}>
       <article className={styles.card}>
         <div className={styles.thumbnailContainer}>
-          <div className={styles.videoWrapper}>
-            <video autoPlay loop muted playsInline className={styles.thumbnail}>
-              <source src={thumbnail.videoUrl} type="video/mp4" />
-            </video>
-          </div>
+          {useVideoThumbnail && thumbnail.videoUrl ? (
+            <div className={styles.videoWrapper}>
+              <video
+                autoPlay
+                loop
+                muted
+                playsInline
+                className={styles.thumbnail}
+              >
+                <source src={thumbnail.videoUrl} type="video/mp4" />
+              </video>
+            </div>
+          ) : (
+            <div className={styles.imageWrapper}>
+              <img
+                src={thumbnail.imageUrl}
+                alt=""
+                loading="lazy"
+                className={styles.image}
+              />
+            </div>
+          )}
         </div>
 
         {matchingTexts.length > 0 && (

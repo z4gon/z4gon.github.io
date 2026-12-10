@@ -9,6 +9,7 @@ interface ProjectsGridProps {
   projects: EntryPreview[]
   matchingTextsMap?: MatchingTextsMap
   pageSize?: number
+  useVideoThumbnails?: boolean
 }
 
 const PAGE_SIZE = 16
@@ -17,6 +18,7 @@ const ProjectsGrid = ({
   projects,
   matchingTextsMap,
   pageSize = PAGE_SIZE,
+  useVideoThumbnails = true,
 }: ProjectsGridProps) => {
   const [page, setPage] = useState(0)
 
@@ -46,8 +48,9 @@ const ProjectsGrid = ({
         {thumbnailsShowing.map((project) => (
           <ProjectCard
             key={project.id}
-            {...project}
+            entry={project}
             matchingTexts={matchingTextsMap?.[project.id] ?? []}
+            useVideoThumbnail={useVideoThumbnails}
           />
         ))}
       </div>

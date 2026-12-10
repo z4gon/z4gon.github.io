@@ -1,4 +1,5 @@
-import { entryUrl, type EntryLinkData } from '../../models/Entry'
+import { buildEntryUrl } from '../../utils/entry'
+import { type EntryLinkData } from '../../models/Entry'
 import Link from '../link/Link'
 import classNames from '../../utils/classNames'
 import styles from './EntryNav.module.scss'
@@ -17,7 +18,7 @@ const EntryNav = ({ prev, next, showTitles }: EntryNavProps) =>
     >
       {prev && (
         <Link
-          href={entryUrl(prev.type, prev.id)}
+          href={buildEntryUrl(prev.type, prev.id)}
           className={classNames(styles.link, styles.prevLink)}
           aria-label={`Older entry: ${prev.title}`}
         >
@@ -26,7 +27,7 @@ const EntryNav = ({ prev, next, showTitles }: EntryNavProps) =>
       )}
       {next && (
         <Link
-          href={entryUrl(next.type, next.id)}
+          href={buildEntryUrl(next.type, next.id)}
           className={classNames(styles.link, styles.nextLink)}
           aria-label={`Newer entry: ${next.title}`}
         >

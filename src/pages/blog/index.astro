@@ -1,5 +1,5 @@
 ---
-import PostsGrid from '../../components/blog/PostsGrid'
+import ProjectsGrid from '../../components/projects-grid/ProjectsGrid'
 import Container from '../../components/page/Container'
 import Spacer from '../../components/Spacer'
 import { getEntryPreviews } from '../../models/Entry'
@@ -15,7 +15,7 @@ const entries = await getEntryPreviews('blog')
     <Container className={styles.blogIndex}>
       <Spacer amount="lg" />
       <h1 class={styles.title}>Blog</h1>
-      <PostsGrid posts={entries} client:load />
+      <ProjectsGrid projects={entries} useVideoThumbnails={false} client:load />
       <Spacer amount="xl" />
     </Container>
   </Page>

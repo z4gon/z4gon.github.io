@@ -1,7 +1,8 @@
-import { reference, getCollection, type CollectionEntry } from 'astro:content'
+import { reference, type CollectionEntry, getCollection } from 'astro:content'
 import { z } from 'astro/zod'
 import { Category, DigitalStore, EntryType, Tag, Technology } from './enums'
 import { type Author, getAuthor } from './Author'
+import { compareEntries, toEntryPreview } from '../utils/entry'
 
 export const entrySchema = z
   .object({
@@ -71,14 +72,12 @@ export const entrySchema = z
 
 export type RawEntry = CollectionEntry<'blog' | 'projects'>
 
+// prev/next navigation links between entries
 export type EntryLinkData = {
   id: string
   type: EntryType
   title: string
 }
-
-export const entryUrl = (type: EntryType, id: string) =>
-  `/${type === EntryType.Project ? 'project' : 'blog'}/${id}`
 
 // swap the author reference with an actual resolved author property
 export type EntryData = Omit<z.infer<typeof entrySchema>, 'author'> & {
@@ -90,6 +89,7 @@ export type EntryData = Omit<z.infer<typeof entrySchema>, 'author'> & {
 export type EntryPreview = Pick<
   EntryData,
   | 'id'
+  | 'type'
   | 'date'
   | 'title'
   | 'subtitle'
@@ -102,6 +102,7 @@ export type EntryPreview = Pick<
   | 'priority'
 >
 
+// swap the author reference with an actual resolved author property
 const withResolvedAuthor = async (entry: RawEntry) =>
   ({
     ...entry.data,
@@ -109,26 +110,6 @@ const withResolvedAuthor = async (entry: RawEntry) =>
     body: entry.body,
     author: await getAuthor(entry.data.author),
   }) satisfies EntryData
-
-export const toEntryPreview = (entry: EntryData) => ({
-  id: entry.id,
-  date: entry.date,
-  title: entry.title,
-  subtitle: entry.subtitle,
-  tags: entry.tags,
-  category: entry.category,
-  technologies: entry.technologies,
-  author: entry.author,
-  summary: entry.summary,
-  thumbnail: entry.thumbnail,
-  priority: entry.priority,
-})
-
-// priority asc, then date desc — shared by listings and prev/next navigation
-const compareEntries = (
-  a: { priority: number; date: string },
-  b: { priority: number; date: string },
-) => a.priority - b.priority || b.date.localeCompare(a.date)
 
 export const getEntryPreviews = async (
   collection: 'blog' | 'projects',
