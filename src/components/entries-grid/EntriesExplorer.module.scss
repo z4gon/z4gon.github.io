@@ -4,4 +4,13 @@
   gap: 12px;
 
   padding: 20px 0;
+
+  // cards are inset by their 0.5rem margin; align chips with the first column
+  @media screen and (min-width: 701px) {
+    padding-left: 0.5rem;
+  }
+
+  @media screen and (max-width: 700px) {
+    padding-top: 0;
+  }
 }
