@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro'
 import Page from '../layouts/Page.astro'
 import Container from '../components/page/Container'
 import Spacer from '../components/Spacer'
-import ProjectsExplorer from '../components/projects-grid/ProjectsExplorer'
+import EntriesExplorer from '../components/entries-grid/EntriesExplorer'
 import SearchEntries from '../components/search/SearchEntries'
 
 const entries = await getEntryPreviews('projects')
@@ -15,7 +15,7 @@ const entries = await getEntryPreviews('projects')
     <SearchEntries entries={entries} client:load slot="navbar-center" />
     <Container>
       <Spacer amount="lg" />
-      <ProjectsExplorer projects={entries} client:load />
+      <EntriesExplorer entries={entries} client:load />
       <Spacer amount="xl" />
     </Container>
   </Page>

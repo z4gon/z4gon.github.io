@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'preact/hooks'
 import { Category } from '../../models/enums'
 import type { EntryPreview } from '../../models/Entry'
-import ProjectsGrid from './ProjectsGrid'
+import EntriesGrid from './EntriesGrid'
 import ChipButton from '../ChipButton'
 import { SEARCH_ENTRIES_EVENT } from '../../events'
 import type { SearchResults } from '../search/SearchEntries'
-import styles from './ProjectsExplorer.module.scss'
+import styles from './EntriesExplorer.module.scss'
 
 const ALL_CATEGORIES = 'All'
 const CATEGORIES = [
@@ -16,13 +16,13 @@ const CATEGORIES = [
   Category.ComputeShaders,
 ]
 
-interface ProjectsExplorerProps {
-  projects: EntryPreview[]
+interface EntriesExplorerProps {
+  entries: EntryPreview[]
 }
 
-const ProjectsExplorer = ({ projects }: ProjectsExplorerProps) => {
+const EntriesExplorer = ({ entries }: EntriesExplorerProps) => {
   const [searchResults, setSearchResults] = useState({
-    entries: projects,
+    entries,
     matchingTextsMap: {},
   })
   const [category, setCategory] = useState(ALL_CATEGORIES)
@@ -38,10 +38,10 @@ const ProjectsExplorer = ({ projects }: ProjectsExplorerProps) => {
       window.removeEventListener(SEARCH_ENTRIES_EVENT, onSearchResults)
   }, [])
 
-  const filteredProjects =
+  const filteredEntries =
     category === ALL_CATEGORIES
       ? searchResults.entries
-      : searchResults.entries.filter((project) => project.category === category)
+      : searchResults.entries.filter((entry) => entry.category === category)
 
   return (
     <>
@@ -57,12 +57,12 @@ const ProjectsExplorer = ({ projects }: ProjectsExplorerProps) => {
         ))}
       </div>
 
-      <ProjectsGrid
-        projects={filteredProjects}
+      <EntriesGrid
+        entries={filteredEntries}
         matchingTextsMap={searchResults.matchingTextsMap}
       />
     </>
   )
 }
 
-export default ProjectsExplorer
+export default EntriesExplorer

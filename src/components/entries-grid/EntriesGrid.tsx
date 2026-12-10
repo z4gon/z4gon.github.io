@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'preact/hooks'
 import type { EntryPreview } from '../../models/Entry'
 import Button from '../Button'
-import ProjectCard from './ProjectCard'
+import EntryCard from './EntryCard'
 import { type MatchingTextsMap } from '../search/SearchEntries'
-import styles from './ProjectsGrid.module.scss'
+import styles from './EntriesGrid.module.scss'
 
-interface ProjectsGridProps {
-  projects: EntryPreview[]
+interface EntriesGridProps {
+  entries: EntryPreview[]
   matchingTextsMap?: MatchingTextsMap
   pageSize?: number
   useVideoThumbnails?: boolean
@@ -14,19 +14,19 @@ interface ProjectsGridProps {
 
 const PAGE_SIZE = 16
 
-const ProjectsGrid = ({
-  projects,
+const EntriesGrid = ({
+  entries,
   matchingTextsMap,
   pageSize = PAGE_SIZE,
   useVideoThumbnails = true,
-}: ProjectsGridProps) => {
+}: EntriesGridProps) => {
   const [page, setPage] = useState(0)
 
   useEffect(() => {
     setPage(0)
-  }, [projects])
+  }, [entries])
 
-  const hasNext = projects.length > (page + 1) * pageSize
+  const hasNext = entries.length > (page + 1) * pageSize
 
   const loadMore = () => {
     if (!hasNext) {
@@ -36,20 +36,20 @@ const ProjectsGrid = ({
     setPage((currentPage) => currentPage + 1)
   }
 
-  if (projects.length === 0) {
+  if (entries.length === 0) {
     return null
   }
 
-  const thumbnailsShowing = projects.slice(0, (page + 1) * pageSize)
+  const thumbnailsShowing = entries.slice(0, (page + 1) * pageSize)
 
   return (
     <div className={styles.gridWrapper}>
       <div className={styles.grid}>
-        {thumbnailsShowing.map((project) => (
-          <ProjectCard
-            key={project.id}
-            entry={project}
-            matchingTexts={matchingTextsMap?.[project.id] ?? []}
+        {thumbnailsShowing.map((entry) => (
+          <EntryCard
+            key={entry.id}
+            entry={entry}
+            matchingTexts={matchingTextsMap?.[entry.id] ?? []}
             useVideoThumbnail={useVideoThumbnails}
           />
         ))}
@@ -57,7 +57,7 @@ const ProjectsGrid = ({
 
       {hasNext && (
         <div className={styles.actions}>
-          <p>{`Showing ${thumbnailsShowing.length} of ${projects.length}`}</p>
+          <p>{`Showing ${thumbnailsShowing.length} of ${entries.length}`}</p>
           <Button onClick={() => loadMore()}>Show More</Button>
         </div>
       )}
@@ -65,4 +65,4 @@ const ProjectsGrid = ({
   )
 }
 
-export default ProjectsGrid
+export default EntriesGrid

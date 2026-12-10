@@ -2,19 +2,19 @@ import type { EntryPreview } from '../../models/Entry'
 import { buildEntryUrl } from '../../utils/entry'
 import Link from '../link/Link'
 import formatDate from '../../utils/formatDate'
-import styles from './ProjectCard.module.scss'
+import styles from './EntryCard.module.scss'
 
-type ProjectCardProps = {
+type EntryCardProps = {
   entry: EntryPreview
   matchingTexts: string[]
   useVideoThumbnail: boolean
 }
 
-const ProjectCard = ({
+const EntryCard = ({
   entry,
   matchingTexts,
   useVideoThumbnail,
-}: ProjectCardProps) => {
+}: EntryCardProps) => {
   const { id, type, thumbnail, title, technologies, date } = entry
 
   return (
@@ -48,7 +48,7 @@ const ProjectCard = ({
         {matchingTexts.length > 0 && (
           <ul
             className={styles.matchingTexts}
-            aria-label="Why this project matched your search"
+            aria-label="Why this entry matched your search"
           >
             {matchingTexts.map((text) => (
               <li key={text}>{text}</li>
@@ -82,4 +82,4 @@ const ProjectCard = ({
   )
 }
 
-export default ProjectCard
+export default EntryCard
