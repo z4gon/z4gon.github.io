@@ -32,3 +32,10 @@ To disable astro telemetry when working locally, do:
 ```sh
 npm exec -- astro telemetry disable
 ```
+
+## Media Optimization
+
+Before committing media to `public/res/`, optimize it locally:
+
+- Images: [ImageOptim](https://github.com/ImageOptim/ImageOptim)
+- Video: [HandBrake](https://github.com/HandBrake/HandBrake) (H.264, CRF ~22–23, Web Optimized)
