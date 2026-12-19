@@ -2,7 +2,7 @@ import IconLink from '../link/IconLink'
 import GitHubIcon from '../icons/GitHubIcon'
 import Link from '../link/Link'
 import styles from './NavBar.module.scss'
-import { githubUser, githubUrl } from '../../config'
+import { githubUser, githubUrl } from '../../site'
 
 const icons = [
   {

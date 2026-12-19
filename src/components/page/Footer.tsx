@@ -1,6 +1,6 @@
 import IconLink from '../link/IconLink'
 import GitHubIcon from '../icons/GitHubIcon'
-import { githubUser, githubUrl } from '../../config'
+import { githubUser, githubUrl } from '../../site'
 import styles from './Footer.module.scss'
 
 const icons = [

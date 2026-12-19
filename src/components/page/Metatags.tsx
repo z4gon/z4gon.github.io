@@ -1,4 +1,9 @@
-import { site } from '../../config'
+import {
+  siteDescription,
+  siteFaviconUrl,
+  siteMetaImageUrl,
+  siteTitle,
+} from '../../site'
 
 // page-level overrides, falling back to site config
 interface MetatagsProps {
@@ -9,9 +14,9 @@ interface MetatagsProps {
 }
 
 const Metatags = ({ path, ...siteOverrides }: MetatagsProps) => {
-  const title = siteOverrides.title ?? site.title
-  const metaDescription = siteOverrides.metaDescription ?? site.description
-  const metaImageUrl = siteOverrides.metaImageUrl ?? site.metaImageUrl
+  const title = siteOverrides.title ?? siteTitle
+  const metaDescription = siteOverrides.metaDescription ?? siteDescription
+  const metaImageUrl = siteOverrides.metaImageUrl ?? siteMetaImageUrl
 
   const siteUrl = import.meta.env.SITE
 
@@ -36,7 +41,7 @@ const Metatags = ({ path, ...siteOverrides }: MetatagsProps) => {
       {/* Twitter: format only, content falls back to og:* tags */}
       <meta name="twitter:card" content="summary_large_image" />
 
-      <link rel="icon" href={site.faviconUrl} />
+      <link rel="icon" href={siteFaviconUrl} />
 
       {/* https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls */}
       <link rel="canonical" href={url} />
