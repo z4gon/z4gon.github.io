@@ -1,5 +1,6 @@
 // Day number, abbreviated month word, year number, ordered by the browser locale.
 const dateFormatter = new Intl.DateTimeFormat(undefined, {
+  timeZone: 'UTC',
   day: 'numeric',
   month: 'short',
   year: 'numeric',
