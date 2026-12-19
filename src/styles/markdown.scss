@@ -37,17 +37,17 @@
     // sized figures: width-driven and centered by default
     // (classes come from the ::image/::video directives, so they must stay unhashed)
     &:global(.media-small) {
-      width: 25%;
+      width: 22%;
       margin: 1.5em auto;
     }
 
     &:global(.media-medium) {
-      width: 50%;
+      width: 46%;
       margin: 1.5em auto;
     }
 
     &:global(.media-large) {
-      width: 75%;
+      width: 72%;
       margin: 1.5em auto;
     }
 
@@ -75,12 +75,12 @@
     // margin, since floats don't collapse margins)
     &:global(.align-left) {
       float: left;
-      margin: 0 1.5em 1em 0;
+      margin: 0 0.5em 1em 0;
     }
 
     &:global(.align-right) {
       float: right;
-      margin: 0 0 1em 1.5em;
+      margin: 0 0 1em 0.5em;
     }
 
     figcaption {
@@ -110,7 +110,7 @@
   h4,
   h5,
   h6 {
-    margin: 0.6em 0 0.6em;
+    margin: 1em 0 1em;
   }
 
   h2 {
@@ -118,19 +118,19 @@
   }
 
   h3 {
-    font-size: 1.3rem;
-  }
-
-  h4 {
     font-size: 1.2rem;
   }
 
+  h4 {
+    font-size: 1rem;
+  }
+
   h5 {
-    font-size: 1.1rem;
+    font-size: 0.8rem;
   }
 
   h6 {
-    font-size: 1rem;
+    font-size: 0.6rem;
   }
 
   a {
