@@ -14,7 +14,6 @@ export const gaMeasurementId = 'G-NPBT98N1FD'
 
 // Projects pinned to the top of listings, in display order.
 export const FEATURED_PROJECTS = [
-  'duelyst-2',
   'starcat',
   'black-hole-vfx-unity',
   'water-caustics-shader-unity',
@@ -22,14 +21,14 @@ export const FEATURED_PROJECTS = [
   'ice-attack-vfx-unity',
   'metal-render-pipeline',
   '3d-animated-character-unity',
+  'water-shader-unity',
+  'cg-ball-of-lava-shader-unity',
+  'sci-fi-shield-shader-unity',
+  'space-portal-shader-unity',
   'ui-stars-fireworks-vfx-unity',
   'mario-kart-item-box-vfx',
-  'sci-fi-shield-shader-unity',
   'ground-slash-vfx-unity',
   'character-skin-transition-shader-unity',
   'snowy-rock-triplanar-shader-unreal',
-  'space-portal-shader-unity',
   'fire-vfx-unity',
-  'water-shader-unity',
-  'cg-ball-of-lava-shader-unity',
 ] as const
