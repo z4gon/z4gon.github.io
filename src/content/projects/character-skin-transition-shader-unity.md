@@ -5,7 +5,6 @@ thumbnail:
   imageUrl: /res/projects/character-skin-transition-shader-unity/thumbnail.gif
   videoUrl: /res/projects/character-skin-transition-shader-unity/thumbnail.mp4
 metaImageUrl: /res/projects/character-skin-transition-shader-unity/thumbnail.gif
-priority: -2
 carousel:
   videosUrls:
     - /res/projects/character-skin-transition-shader-unity/12.mp4

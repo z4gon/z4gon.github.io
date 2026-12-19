@@ -5,7 +5,6 @@ thumbnail:
   imageUrl: /res/projects/ice-attack-vfx-unity/thumbnail.gif
   videoUrl: /res/projects/ice-attack-vfx-unity/thumbnail.mp4
 metaImageUrl: /res/projects/ice-attack-vfx-unity/thumbnail.gif
-priority: -5
 carousel:
   imagesUrls: []
   videosUrls:

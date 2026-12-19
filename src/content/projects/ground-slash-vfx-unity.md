@@ -5,7 +5,6 @@ thumbnail:
   imageUrl: /res/projects/ground-slash-vfx-unity/thumbnail.gif
   videoUrl: /res/projects/ground-slash-vfx-unity/thumbnail.mp4
 metaImageUrl: /res/projects/ground-slash-vfx-unity/thumbnail.gif
-priority: -3
 carousel:
   imagesUrls: []
   videosUrls:

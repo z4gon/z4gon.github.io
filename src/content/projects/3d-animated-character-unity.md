@@ -5,7 +5,6 @@ thumbnail:
   imageUrl: /res/projects/3d-animated-character-unity/thumbnail.gif
   videoUrl: /res/projects/3d-animated-character-unity/thumbnail.mp4
 metaImageUrl: /res/projects/3d-animated-character-unity/thumbnail.gif
-priority: -4
 carousel:
   imagesUrls:
     - /res/projects/3d-animated-character-unity/34.jpg

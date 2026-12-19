@@ -5,7 +5,6 @@ thumbnail:
   imageUrl: /res/projects/fire-vfx-unity/thumbnail.gif
   videoUrl: /res/projects/fire-vfx-unity/thumbnail.mp4
 metaImageUrl: /res/projects/fire-vfx-unity/thumbnail.gif
-priority: -2
 carousel:
   imagesUrls: []
   videosUrls:

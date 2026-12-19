@@ -4,7 +4,6 @@ thumbnail:
   imageUrl: /res/projects/duelyst-2/thumbnail.gif
   videoUrl: /res/projects/duelyst-2/thumbnail.mp4
 metaImageUrl: /res/projects/duelyst-2/thumbnail.gif
-priority: -200
 carousel:
   imagesUrls:
     - /res/projects/duelyst-2/1.jpg

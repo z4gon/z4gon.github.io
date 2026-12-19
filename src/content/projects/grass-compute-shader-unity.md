@@ -5,7 +5,6 @@ thumbnail:
   imageUrl: /res/projects/grass-compute-shader-unity/thumbnail.gif
   videoUrl: /res/projects/grass-compute-shader-unity/thumbnail.mp4
 metaImageUrl: /res/projects/grass-compute-shader-unity/thumbnail.gif
-priority: -5
 carousel:
   videosUrls:
     - /res/projects/grass-compute-shader-unity/11.mp4

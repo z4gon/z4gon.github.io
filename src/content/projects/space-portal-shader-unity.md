@@ -5,7 +5,6 @@ thumbnail:
   imageUrl: /res/projects/space-portal-shader-unity/thumbnail.gif
   videoUrl: /res/projects/space-portal-shader-unity/thumbnail.mp4
 metaImageUrl: /res/projects/space-portal-shader-unity/thumbnail.gif
-priority: -2
 carousel:
   videosUrls:
     - /res/projects/space-portal-shader-unity/10.mp4

@@ -5,7 +5,6 @@ thumbnail:
   imageUrl: /res/projects/metal-render-pipeline/thumbnail.gif
   videoUrl: /res/projects/metal-render-pipeline/thumbnail.mp4
 metaImageUrl: /res/projects/metal-render-pipeline/thumbnail.gif
-priority: -4
 carousel:
   videosUrls:
     - /res/projects/metal-render-pipeline/7.mp4

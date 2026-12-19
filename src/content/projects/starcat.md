@@ -4,7 +4,6 @@ thumbnail:
   imageUrl: /res/projects/starcat/thumbnail.gif
   videoUrl: /res/projects/starcat/thumbnail.mp4
 metaImageUrl: /res/projects/starcat/thumbnail.gif
-priority: -100
 carousel:
   videosUrls:
     - /res/projects/starcat/1.mp4

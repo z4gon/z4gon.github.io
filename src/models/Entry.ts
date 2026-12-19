@@ -2,15 +2,12 @@ import { reference, type CollectionEntry, getCollection } from 'astro:content'
 import { z } from 'astro/zod'
 import { Category, DigitalStore, EntryType, Tag, Technology } from './enums'
 import { type Author, getAuthor } from './Author'
-import { compareEntries, toEntryPreview } from '../utils/entry'
+import { type ComparableEntry, getEntryComparator } from '../utils/entry'
 
 export const entrySchema = z
   .object({
     type: z.enum(EntryType),
     visible: z.boolean().default(true),
-
-    // overrides timestamp sorting, makes entry bubble up
-    priority: z.number().default(0),
 
     date: z.string(),
 
@@ -70,6 +67,8 @@ export const entrySchema = z
     }
   })
 
+// --------------- types
+
 export type RawEntry = CollectionEntry<'blog' | 'projects'>
 
 // prev/next navigation links between entries
@@ -99,8 +98,9 @@ export type EntryPreview = Pick<
   | 'summary'
   | 'thumbnail'
   | 'author'
-  | 'priority'
 >
+
+// -------------- entry previews
 
 // swap the author reference with an actual resolved author property
 const withResolvedAuthor = async (entry: RawEntry) =>
@@ -111,17 +111,34 @@ const withResolvedAuthor = async (entry: RawEntry) =>
     author: await getAuthor(entry.data.author),
   }) satisfies EntryData
 
+const toEntryPreview = (entry: EntryData): EntryPreview => ({
+  id: entry.id,
+  type: entry.type,
+  date: entry.date,
+  title: entry.title,
+  subtitle: entry.subtitle,
+  tags: entry.tags,
+  category: entry.category,
+  technologies: entry.technologies,
+  author: entry.author,
+  summary: entry.summary,
+  thumbnail: entry.thumbnail,
+})
+
 export const getEntryPreviews = async (
   collection: 'blog' | 'projects',
 ): Promise<EntryPreview[]> => {
   const entries = await getCollection(collection, ({ data }) => data.visible)
+  const compareFunc = getEntryComparator(entries[0]?.data.type)
 
   return Promise.all(
     entries.map(async (entry) =>
       toEntryPreview(await withResolvedAuthor(entry)),
     ),
-  ).then((previews) => previews.sort(compareEntries))
+  ).then((previews) => previews.sort(compareFunc))
 }
+
+// ----------- static paths
 
 export const toEntryData = (entry: RawEntry, author: Author): EntryData => ({
   id: entry.id,
@@ -129,8 +146,16 @@ export const toEntryData = (entry: RawEntry, author: Author): EntryData => ({
   author,
 })
 
+const toComparableEntry = (x: RawEntry): ComparableEntry => ({
+  id: x.id,
+  date: x.data.date,
+})
+
 export const toStaticPathData = async (entries: RawEntry[]) => {
-  const sorted = entries.toSorted((a, b) => compareEntries(a.data, b.data))
+  const compareFunc = getEntryComparator(entries[0]?.data.type)
+  const sorted = entries.toSorted((a, b) =>
+    compareFunc(toComparableEntry(a), toComparableEntry(b)),
+  )
   const authors = await Promise.all(
     sorted.map((entry) => getAuthor(entry.data.author)),
   )
@@ -140,7 +165,7 @@ export const toStaticPathData = async (entries: RawEntry[]) => {
     return { id, type: data.type, title: data.title }
   }
 
-  // "next" = newer (earlier in the sorted list), "prev" = older
+  // "next" = earlier in the listing order, "prev" = later
   return sorted.flatMap((entry, i) => {
     const ids = [entry.id, ...(entry.data.aliases ?? [])]
 

@@ -5,7 +5,6 @@ thumbnail:
   imageUrl: /res/projects/snowy-rock-triplanar-shader-unreal/thumbnail.gif
   videoUrl: /res/projects/snowy-rock-triplanar-shader-unreal/thumbnail.mp4
 metaImageUrl: /res/projects/snowy-rock-triplanar-shader-unreal/thumbnail.gif
-priority: -2
 carousel:
   videosUrls:
     - /res/projects/snowy-rock-triplanar-shader-unreal/1.mp4

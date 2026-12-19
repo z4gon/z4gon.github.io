@@ -5,7 +5,6 @@ thumbnail:
   imageUrl: /res/projects/sci-fi-shield-shader-unity/thumbnail.gif
   videoUrl: /res/projects/sci-fi-shield-shader-unity/thumbnail.mp4
 metaImageUrl: /res/projects/sci-fi-shield-shader-unity/thumbnail.gif
-priority: -3
 carousel:
   videosUrls:
     - /res/projects/sci-fi-shield-shader-unity/1.mp4

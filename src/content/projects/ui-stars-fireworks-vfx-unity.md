@@ -5,7 +5,6 @@ thumbnail:
   imageUrl: /res/projects/ui-stars-fireworks-vfx-unity/thumbnail.gif
   videoUrl: /res/projects/ui-stars-fireworks-vfx-unity/thumbnail.mp4
 metaImageUrl: /res/projects/ui-stars-fireworks-vfx-unity/thumbnail.gif
-priority: -4
 carousel:
   videosUrls:
     - /res/projects/ui-stars-fireworks-vfx-unity/8.mp4

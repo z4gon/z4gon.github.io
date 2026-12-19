@@ -5,7 +5,6 @@ thumbnail:
   imageUrl: /res/projects/water-shader-unity/thumbnail.gif
   videoUrl: /res/projects/water-shader-unity/thumbnail.mp4
 metaImageUrl: /res/projects/water-shader-unity/thumbnail.gif
-priority: -2
 carousel:
   imagesUrls: []
   videosUrls:

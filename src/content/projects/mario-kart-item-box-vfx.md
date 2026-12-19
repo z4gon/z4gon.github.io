@@ -5,7 +5,6 @@ thumbnail:
   imageUrl: /res/projects/mario-kart-item-box-vfx/thumbnail.gif
   videoUrl: /res/projects/mario-kart-item-box-vfx/thumbnail.mp4
 metaImageUrl: /res/projects/mario-kart-item-box-vfx/thumbnail.gif
-priority: -4
 carousel:
   videosUrls:
     - /res/projects/mario-kart-item-box-vfx/13.mp4

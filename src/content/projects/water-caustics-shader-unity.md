@@ -5,7 +5,6 @@ thumbnail:
   imageUrl: /res/projects/water-caustics-shader-unity/thumbnail.gif
   videoUrl: /res/projects/water-caustics-shader-unity/thumbnail.mp4
 metaImageUrl: /res/projects/water-caustics-shader-unity/thumbnail.gif
-priority: -5
 carousel:
   videosUrls:
     - /res/projects/water-caustics-shader-unity/1.mp4

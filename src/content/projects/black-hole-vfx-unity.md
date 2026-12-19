@@ -5,7 +5,6 @@ thumbnail:
   imageUrl: /res/projects/black-hole-vfx-unity/thumbnail.gif
   videoUrl: /res/projects/black-hole-vfx-unity/thumbnail.mp4
 metaImageUrl: /res/projects/black-hole-vfx-unity/thumbnail.gif
-priority: -6
 carousel:
   videosUrls:
     - /res/projects/black-hole-vfx-unity/1.mp4
