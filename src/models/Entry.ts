@@ -43,6 +43,7 @@ export const entrySchema = z
       .object({
         imagesUrls: z.array(z.string()).default([]),
         videosUrls: z.array(z.string()).default([]),
+        youtubeIds: z.array(z.string()).default([]),
       })
       .optional(),
   })

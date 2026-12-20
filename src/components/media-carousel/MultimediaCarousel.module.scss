@@ -22,10 +22,12 @@
       box-sizing: border-box;
       scroll-snap-align: start;
 
-      video {
+      video,
+      iframe {
         display: block;
         width: 100%;
         height: 250px;
+        border: 0;
         background: #000;
       }
 
@@ -125,6 +127,7 @@
       padding: 0;
 
       video,
+      iframe,
       .image {
         height: 30vh;
       }

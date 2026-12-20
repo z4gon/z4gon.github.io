@@ -7,18 +7,20 @@ import styles from './MultimediaCarousel.module.scss'
 interface MultimediaCarouselProps {
   imagesUrls?: string[]
   videosUrls?: string[]
+  youtubeIds?: string[]
   autoPlayVideos?: boolean
 }
 
 enum SlideType {
   Video = 'video',
+  YouTube = 'youtube',
   Image = 'image',
 }
 
-type Slide = { type: SlideType; url: string; index: number }
+type Slide = { type: SlideType; source: string; index: number }
 
 const buildSlideKey = (slide: Slide, index: number) =>
-  `${slide.type}:${slide.url}:${index}`
+  `${slide.type}:${slide.source}:${index}`
 
 interface VideoSlideProps {
   url: string
@@ -29,6 +31,21 @@ const VideoSlide = ({ url, autoPlay }: VideoSlideProps) => (
   <video autoPlay={autoPlay} preload="metadata" loop muted playsInline controls>
     <source src={url} type="video/mp4" />
   </video>
+)
+
+interface YouTubeSlideProps {
+  videoId: string
+}
+
+const YouTubeSlide = ({ videoId }: YouTubeSlideProps) => (
+  <iframe
+    src={`https://www.youtube-nocookie.com/embed/${videoId}`}
+    title="YouTube video"
+    loading="lazy"
+    allow="encrypted-media; fullscreen"
+    allowFullScreen
+    referrerPolicy="strict-origin-when-cross-origin"
+  />
 )
 
 interface ImageSlideProps {
@@ -102,13 +119,27 @@ const SlideDots = ({ slides, activeIndex, onSelect }: SlideDotsProps) => (
 const MultimediaCarouselContent = ({
   imagesUrls = [],
   videosUrls = [],
+  youtubeIds = [],
   autoPlayVideos = false,
 }: MultimediaCarouselProps) => {
   const viewportRef = useRef<HTMLDivElement>(null)
   const [activeIndex, setActiveIndex] = useState(0)
   const slides: Slide[] = [
-    ...videosUrls.map((url, index) => ({ type: SlideType.Video, url, index })),
-    ...imagesUrls.map((url, index) => ({ type: SlideType.Image, url, index })),
+    ...videosUrls.map((source, index) => ({
+      type: SlideType.Video,
+      source,
+      index,
+    })),
+    ...youtubeIds.map((source, index) => ({
+      type: SlideType.YouTube,
+      source,
+      index,
+    })),
+    ...imagesUrls.map((source, index) => ({
+      type: SlideType.Image,
+      source,
+      index,
+    })),
   ]
 
   if (slides.length === 0) {
@@ -148,12 +179,14 @@ const MultimediaCarouselContent = ({
           <div className={styles.slide} key={buildSlideKey(slide, slideIndex)}>
             {slide.type === SlideType.Video ? (
               <VideoSlide
-                url={slide.url}
+                url={slide.source}
                 autoPlay={slide.index === 0 || autoPlayVideos}
               />
+            ) : slide.type === SlideType.YouTube ? (
+              <YouTubeSlide videoId={slide.source} />
             ) : (
               <ImageSlide
-                url={slide.url}
+                url={slide.source}
                 index={slide.index}
                 fullscreenImagesUrls={imagesUrls}
               />

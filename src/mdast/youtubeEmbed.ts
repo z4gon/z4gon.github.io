@@ -26,7 +26,7 @@ export default defineMdastPlugin({
         src: `https://www.youtube-nocookie.com/embed/${videoId}`,
         title: 'YouTube video',
         loading: 'lazy',
-        allow: 'autoplay; encrypted-media;',
+        allow: 'encrypted-media; fullscreen;',
         allowFullScreen: true,
         referrerPolicy: 'strict-origin-when-cross-origin',
       },
