@@ -16,6 +16,7 @@ interface EntryViewProps {
   // Must stay a named slot (`slot="carousel"`), not a prop: `client:load`
   // only hydrates components written directly in the .astro template.
   carousel?: ComponentChildren
+  outline?: ComponentChildren
   // The entry's rendered markdown body, passed as `<Content slot="markdownContent" />`.
   markdownContent?: ComponentChildren
   prev?: EntryLinkData
@@ -39,6 +40,7 @@ const EntryView = ({
   prev,
   next,
   carousel,
+  outline,
   markdownContent,
 }: EntryViewProps) => {
   const {
@@ -56,63 +58,66 @@ const EntryView = ({
   const hasLinks = Boolean(gitHubUrl) || Object.keys(externalLinks).length > 0
 
   return (
-    <article className={styles.details}>
-      {/* Entry title, subtitle, author, technology, tags, and date. */}
-      <section className={styles.header}>
-        <EntryNav prev={prev} next={next} />
-        <div className={styles.information}>
-          <h1 className={styles.title}>
-            {title}
-            {technologies.map((technology) => (
-              <TechnologyIcon key={technology} technology={technology} />
-            ))}
-          </h1>
-          {subtitle && <span className={styles.subtitle}>{subtitle}</span>}
-        </div>
-        <div className={styles.tags}>
-          <TagsList tags={tags} />
-        </div>
-        <div className={styles.authorDate}>
-          <Avatar
-            username={entry.author.id}
-            pictureUrl={entry.author.pictureUrl}
-            small
-          />
-          <Bullet />
-          <time dateTime={date} className={styles.date}>
-            {formatDate(date)}
-          </time>
-        </div>
-      </section>
-
-      {/* Rendered based on the entry data, not the slot: Astro passes named
-          slots as truthy elements even when their content didn't render. */}
-      {hasCarousel && <div className={styles.carousel}>{carousel}</div>}
-
-      {/* Store badges, repo link, and external links. */}
-      {(hasStores || hasLinks) && (
-        <section className={styles.linkBadgesSection}>
-          <div
-            className={classNames(
-              styles.linkBadgesRow,
-              !hasCarousel && styles.linkBadgesRowLeftAligned,
-            )}
-          >
-            <LinkBadges
-              gitHubUrl={gitHubUrl}
-              storeLinks={buildStoreLinks(storeUrls)}
-              externalLinks={buildExternalLinks(externalLinks)}
+    <>
+      {outline}
+      <article className={styles.details}>
+        {/* Entry title, subtitle, author, technology, tags, and date. */}
+        <section className={styles.header}>
+          <EntryNav prev={prev} next={next} />
+          <div className={styles.information}>
+            <h1 className={styles.title}>
+              {title}
+              {technologies.map((technology) => (
+                <TechnologyIcon key={technology} technology={technology} />
+              ))}
+            </h1>
+            {subtitle && <span className={styles.subtitle}>{subtitle}</span>}
+          </div>
+          <div className={styles.tags}>
+            <TagsList tags={tags} />
+          </div>
+          <div className={styles.authorDate}>
+            <Avatar
+              username={entry.author.id}
+              pictureUrl={entry.author.pictureUrl}
+              small
             />
+            <Bullet />
+            <time dateTime={date} className={styles.date}>
+              {formatDate(date)}
+            </time>
           </div>
         </section>
-      )}
 
-      {markdownContent && (
-        <div className={styles.markdownContent}>{markdownContent}</div>
-      )}
+        {/* Rendered based on the entry data, not the slot: Astro passes named
+          slots as truthy elements even when their content didn't render. */}
+        {hasCarousel && <div className={styles.carousel}>{carousel}</div>}
 
-      <EntryNav prev={prev} next={next} showTitles />
-    </article>
+        {/* Store badges, repo link, and external links. */}
+        {(hasStores || hasLinks) && (
+          <section className={styles.linkBadgesSection}>
+            <div
+              className={classNames(
+                styles.linkBadgesRow,
+                !hasCarousel && styles.linkBadgesRowLeftAligned,
+              )}
+            >
+              <LinkBadges
+                gitHubUrl={gitHubUrl}
+                storeLinks={buildStoreLinks(storeUrls)}
+                externalLinks={buildExternalLinks(externalLinks)}
+              />
+            </div>
+          </section>
+        )}
+
+        {markdownContent && (
+          <div className={styles.markdownContent}>{markdownContent}</div>
+        )}
+
+        <EntryNav prev={prev} next={next} showTitles />
+      </article>
+    </>
   )
 }
 

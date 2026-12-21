@@ -1,6 +1,6 @@
 @use '../../styles/markdown' as markdown;
 
-// Matches the entry Container's desktop max-width (Container.module.scss).
+// Same as Container's desktop max width.
 $max-content-width: 900px;
 
 // Nudges the date up to sit level with the avatar username (itself offset

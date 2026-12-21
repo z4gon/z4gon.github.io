@@ -1,0 +1,181 @@
+@use '../../styles/breakpoints' as breakpoints;
+
+// Matches NavBar's min-height.
+$navbar-height: 60px;
+$handle-width: 22px;
+// 16px icon + 8px gap + 7px chevron + 24px padding + 1px border.
+$outline-collapsed-width: 56px;
+
+// Used when collapsed, including the default CSS state before JS runs (no flash).
+@mixin collapsedToggle {
+  position: static;
+  transform: none;
+  width: auto;
+  height: auto;
+  padding: 8px 12px;
+  border: none;
+  border-radius: inherit;
+  background: none;
+  gap: 8px;
+
+  .listIcon {
+    display: block;
+  }
+
+  .chevron {
+    transform: rotate(-45deg);
+  }
+}
+
+.outline {
+  // Center under the navbar.
+  position: fixed;
+  top: calc(50% + #{$navbar-height * 0.5});
+  left: 0;
+  transform: translateY(-50%);
+  box-sizing: border-box;
+  // Above the carousel, below the fullscreen viewer.
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  width: 350px;
+  // Leave room for the handle on narrow screens.
+  max-width: calc(100vw - #{$handle-width + 2px});
+  // Viewport height minus 140px (20px edges + 100px extra).
+  max-height: calc(100vh - 140px);
+  background-color: var(--bg-content-dark);
+  border: 1px solid var(--panel-border);
+  border-left: none;
+  border-radius: 0 10px 10px 0;
+
+  .toggle {
+    position: absolute;
+    top: 50%;
+    // Sit on the border so there's no seam.
+    right: -1px;
+    transform: translate(100%, -50%);
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: $handle-width;
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--panel-border);
+    border-left: none;
+    border-radius: 0 8px 8px 0;
+    background-color: var(--bg-content-dark);
+    color: var(--text-color-secondary);
+    font: inherit;
+    cursor: pointer;
+
+    &:hover {
+      color: var(--text-color);
+    }
+  }
+
+  .listIcon {
+    display: none;
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+  }
+
+  .chevron {
+    flex-shrink: 0;
+    width: 7px;
+    height: 7px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    // Left when open, right when collapsed.
+    transform: rotate(135deg);
+  }
+
+  .list {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 0;
+    margin: 0;
+    padding: 16px 20px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    list-style: none;
+  }
+
+  .item {
+    // Indent 10px per heading level (h1 = 0).
+    @for $depth from 2 through 6 {
+      &[data-depth='#{$depth}'] {
+        padding-left: ($depth - 1) * 10px;
+      }
+    }
+  }
+
+  .link {
+    position: relative;
+    display: block;
+    padding-left: 12px;
+    color: var(--text-color-dim);
+    font-size: 0.85rem;
+    line-height: 1.3;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+
+    &::before {
+      content: '-';
+      position: absolute;
+      left: 0;
+    }
+
+    &:visited {
+      color: var(--text-color-dim);
+    }
+
+    &:hover {
+      color: var(--text-color-secondary);
+      text-decoration: underline;
+    }
+
+    &.active {
+      color: var(--text-color);
+      font-weight: 700;
+    }
+  }
+
+  &[data-collapsed='true'] {
+    width: $outline-collapsed-width;
+
+    .list {
+      display: none;
+    }
+
+    .toggle {
+      @include collapsedToggle;
+    }
+  }
+
+  // Default to collapsed before JS runs, so there's no flash.
+  @include breakpoints.below-desktop {
+    &:not([data-collapsed='false']) {
+      width: $outline-collapsed-width;
+
+      .list {
+        display: none;
+      }
+
+      .toggle {
+        @include collapsedToggle;
+      }
+    }
+  }
+
+  // Sit at bottom-left on phones.
+  @include breakpoints.mobile {
+    top: auto;
+    bottom: 20px;
+    transform: none;
+  }
+}
