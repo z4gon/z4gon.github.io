@@ -5,6 +5,11 @@ thumbnail:
   imageUrl: /res/projects/water-shader-unity/thumbnail.gif
   videoUrl: /res/projects/water-shader-unity/thumbnail.mp4
 metaImageUrl: /res/projects/water-shader-unity/thumbnail.gif
+carousel:
+  youtubeIds:
+    - ag5X-ObzOY8
+    - 0AfmcD5DlXs
+    - S920GVHesBM
 title: Water Shader
 subtitle: With Shader Graph in Unity URP
 tags:
@@ -19,10 +24,6 @@ type: project
 author: z4gon
 summary: Water shader with dynamic configurations, which can simulate several environmental effects.
 ---
-
-::youtube[ag5X-ObzOY8]
-::youtube[0AfmcD5DlXs]
-::youtube[S920GVHesBM]
 
 ## Overview
 
