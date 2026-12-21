@@ -1,0 +1,29 @@
+// Keep in sync with src/utils/responsive.ts.
+$desktop-min-width: 1250px;
+$desktop-max-width: $desktop-min-width - 1px;
+$mobile-max-width: 700px;
+$mobile-min-width: $mobile-max-width + 1px;
+
+@mixin desktop {
+  @media screen and (min-width: $desktop-min-width) {
+    @content;
+  }
+}
+
+@mixin below-desktop {
+  @media screen and (max-width: $desktop-max-width) {
+    @content;
+  }
+}
+
+@mixin mobile {
+  @media screen and (max-width: $mobile-max-width) {
+    @content;
+  }
+}
+
+@mixin above-mobile {
+  @media screen and (min-width: $mobile-min-width) {
+    @content;
+  }
+}

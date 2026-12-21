@@ -1,5 +1,8 @@
 @use '../../styles/markdown' as markdown;
 
+// Matches the entry Container's desktop max-width (Container.module.scss).
+$max-content-width: 900px;
+
 // Nudges the date up to sit level with the avatar username (itself offset
 // in Avatar.module.scss; keep the values in sync).
 $date-optical-offset: -1px;
@@ -18,6 +21,8 @@ $title-icons-optical-offset: -5px;
   display: flex;
   flex-direction: column;
   align-items: stretch;
+  width: 100%;
+  max-width: $max-content-width;
 
   .header {
     display: flex;

@@ -1,9 +1,11 @@
+@use '../../styles/breakpoints' as breakpoints;
+
 .carousel {
   position: relative;
   width: 100%;
 
   // Keeps a 10px gap above the carousel, desktop only.
-  @media screen and (min-width: 701px) {
+  @include breakpoints.above-mobile {
     margin-top: 10px;
   }
 
@@ -121,7 +123,7 @@
     }
   }
 
-  @media (max-width: 700px) {
+  @include breakpoints.mobile {
     .viewport .slide {
       flex-basis: 100%;
       padding: 0;

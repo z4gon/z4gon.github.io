@@ -1,3 +1,5 @@
+@use '../../styles/breakpoints' as breakpoints;
+
 .container {
   width: 100%;
   max-width: 350px;
@@ -5,14 +7,14 @@
   box-sizing: border-box;
 
   // full width on mobile, with side padding so text doesn't touch the edges
-  @media screen and (max-width: 700px) {
+  @include breakpoints.mobile {
     max-width: none;
     padding-right: 15px;
     padding-left: 15px;
   }
 
   &.wide {
-    @media screen and (min-width: 701px) {
+    @include breakpoints.above-mobile {
       max-width: 700px;
     }
 
@@ -28,7 +30,7 @@
   &.narrow {
     max-width: 100%;
 
-    @media screen and (min-width: 701px) {
+    @include breakpoints.above-mobile {
       max-width: 700px;
     }
 

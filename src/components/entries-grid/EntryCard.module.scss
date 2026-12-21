@@ -1,3 +1,5 @@
+@use '../../styles/breakpoints' as breakpoints;
+
 .link {
   text-decoration: none;
   color: var(--text-color);
@@ -14,7 +16,7 @@
     margin: 0.5rem;
 
     // single column on mobile: no horizontal margin, let cards span the container width
-    @media screen and (max-width: 700px) {
+    @include breakpoints.mobile {
       margin: 0.5rem 0;
     }
 
