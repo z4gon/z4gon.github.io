@@ -1,18 +1,46 @@
-import { useContext } from 'preact/hooks'
-import FullscreenImageCarouselContext from './FullscreenImageCarouselContext'
+import { useEffect, useState } from 'preact/hooks'
+import {
+  OPEN_FULLSCREEN_IMAGE_EVENT,
+  type OpenFullscreenImageDetail,
+} from '../../events'
 import styles from './FullscreenImageCarousel.module.scss'
 
 const FullscreenImageCarousel = () => {
-  const {
-    imagesUrls = [],
-    currentIndex,
-    close,
-    next,
-    previous,
-  } = useContext(FullscreenImageCarouselContext)
+  const [imagesUrls, setImagesUrls] = useState<string[]>([])
+  const [currentIndex, setCurrentIndex] = useState<number | null>(null)
+
+  useEffect(() => {
+    const onOpen = (event: Event) => {
+      const detail = (event as CustomEvent<OpenFullscreenImageDetail>).detail
+      setImagesUrls(detail.imagesUrls)
+      setCurrentIndex(detail.imageIndex)
+    }
+
+    window.addEventListener(OPEN_FULLSCREEN_IMAGE_EVENT, onOpen)
+    return () => window.removeEventListener(OPEN_FULLSCREEN_IMAGE_EVENT, onOpen)
+  }, [])
 
   if (currentIndex === null || imagesUrls.length === 0) {
     return null
+  }
+
+  const close = () => {
+    setImagesUrls([])
+    setCurrentIndex(null)
+  }
+
+  const next = () => {
+    setCurrentIndex((index) =>
+      index === null ? null : (index + 1) % imagesUrls.length,
+    )
+  }
+
+  const previous = () => {
+    setCurrentIndex((index) =>
+      index === null
+        ? null
+        : (index - 1 + imagesUrls.length) % imagesUrls.length,
+    )
   }
 
   return (
