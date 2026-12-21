@@ -7,13 +7,10 @@ date: '2022-12-26T00:00:00.000Z'
 author: z4gon
 type: blog-post
 metaImageUrl: /res/blog/metal-render-pipeline-part-6-transform-component-mesh-renderer/cover.jpg
+gitHubUrl: https://github.com/z4gon/metal-render-pipeline
 ---
 
 ::image[/res/blog/metal-render-pipeline-part-6-transform-component-mesh-renderer/cover.jpg]
-
-## Source Code
-
-[See Project in GitHub 👩‍💻](https://github.com/z4gon/metal-render-pipeline)
 
 ## References
 

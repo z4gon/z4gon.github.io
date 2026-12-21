@@ -7,13 +7,10 @@ date: '2022-12-21T00:00:00.000Z'
 author: z4gon
 type: blog-post
 metaImageUrl: /res/blog/metal-render-pipeline-part-5-game-object-caches-renderer/cover.jpg
+gitHubUrl: https://github.com/z4gon/metal-render-pipeline
 ---
 
 ::image[/res/blog/metal-render-pipeline-part-5-game-object-caches-renderer/cover.jpg]{creditUrl="https://unsplash.com/photos/CxE1H2_9B9s"}
-
-## Source Code
-
-[See Project in GitHub 👩‍💻](https://github.com/z4gon/metal-render-pipeline)
 
 ## References
 

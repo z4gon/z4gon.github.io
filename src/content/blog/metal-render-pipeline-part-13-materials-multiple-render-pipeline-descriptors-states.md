@@ -7,13 +7,10 @@ date: '2023-01-01T00:00:00.000Z'
 author: z4gon
 type: blog-post
 metaImageUrl: /res/blog/metal-render-pipeline-part-13-materials-multiple-render-pipeline-descriptors-states/cover.jpg
+gitHubUrl: https://github.com/z4gon/metal-render-pipeline
 ---
 
 ::image[/res/blog/metal-render-pipeline-part-13-materials-multiple-render-pipeline-descriptors-states/cover.jpg]
-
-## Source Code
-
-[See Project in GitHub 👩‍💻](https://github.com/z4gon/metal-render-pipeline)
 
 ## References
 

@@ -7,13 +7,10 @@ date: '2022-12-28T01:00:00.000Z'
 author: z4gon
 type: blog-post
 metaImageUrl: /res/blog/metal-render-pipeline-part-9-draw-indexed-primitives/cover.jpg
+gitHubUrl: https://github.com/z4gon/metal-render-pipeline
 ---
 
 ::image[/res/blog/metal-render-pipeline-part-9-draw-indexed-primitives/cover.jpg]{creditUrl="https://vulkan-tutorial.com/Vertex_buffers/Index_buffer"}
-
-## Source Code
-
-[See Project in GitHub 👩‍💻](https://github.com/z4gon/metal-render-pipeline)
 
 ## References
 
