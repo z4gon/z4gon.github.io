@@ -27,8 +27,19 @@ const FullscreenImageCarousel = () => {
       setCurrentIndex(Number(trigger.getAttribute(FULLSCREEN_INDEX_ATTR)))
     }
 
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setImagesUrls([])
+        setCurrentIndex(null)
+      }
+    }
+
     document.addEventListener('click', onClick)
-    return () => document.removeEventListener('click', onClick)
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.removeEventListener('click', onClick)
+      window.removeEventListener('keydown', onKeyDown)
+    }
   }, [])
 
   if (currentIndex === null || imagesUrls.length === 0) {
@@ -64,24 +75,8 @@ const FullscreenImageCarousel = () => {
       <div
         style={{ backgroundImage: `url(${imagesUrls[currentIndex]})` }}
         className={styles.image}
-        // hack to make div listen to on key down
-        tabIndex={0}
         role="group"
         aria-label={`Image ${currentIndex + 1} of ${imagesUrls.length}`}
-        onKeyDown={(event) => {
-          // on next
-          if (event.key === 'ArrowRight') {
-            next()
-          }
-          // on previous
-          if (event.key === 'ArrowLeft') {
-            previous()
-          }
-          // on esc
-          if (event.key === 'Escape') {
-            close()
-          }
-        }}
       >
         <button
           className={styles.closeButton}

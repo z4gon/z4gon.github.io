@@ -1,6 +1,6 @@
 ---
 type: blog-post
-visible: false
+visible: true
 date: '2026-11-30'
 title: Lorem Ipsum Dolor Sit Amet Consectetur Adipiscing Elit
 subtitle: >-
