@@ -1,4 +1,5 @@
 import { defineMdastPlugin } from 'satteri'
+import { buildYouTubeEmbedUrl, YOUTUBE_IFRAME_PROPS } from '../utils/youtube'
 
 // ::youtube[VIDEO_ID]
 export default defineMdastPlugin({
@@ -23,12 +24,8 @@ export default defineMdastPlugin({
       hName: 'iframe',
       hProperties: {
         className: 'youtube-embed',
-        src: `https://www.youtube-nocookie.com/embed/${videoId}`,
-        title: 'YouTube video',
-        loading: 'lazy',
-        allow: 'encrypted-media; fullscreen;',
-        allowFullScreen: true,
-        referrerPolicy: 'strict-origin-when-cross-origin',
+        src: buildYouTubeEmbedUrl(videoId),
+        ...YOUTUBE_IFRAME_PROPS,
       },
     })
   },

@@ -1,5 +1,6 @@
 import { useRef, useState } from 'preact/hooks'
 import classNames from '../../utils/classNames'
+import { buildYouTubeEmbedUrl, YOUTUBE_IFRAME_PROPS } from '../../utils/youtube'
 import OpenFullscreenImageButton from './OpenFullscreenImageButton'
 import FullscreenImageCarouselProvider from './FullscreenImageCarouselProvider'
 import styles from './MultimediaCarousel.module.scss'
@@ -38,14 +39,7 @@ interface YouTubeSlideProps {
 }
 
 const YouTubeSlide = ({ videoId }: YouTubeSlideProps) => (
-  <iframe
-    src={`https://www.youtube-nocookie.com/embed/${videoId}`}
-    title="YouTube video"
-    loading="lazy"
-    allow="encrypted-media; fullscreen"
-    allowFullScreen
-    referrerPolicy="strict-origin-when-cross-origin"
-  />
+  <iframe src={buildYouTubeEmbedUrl(videoId)} {...YOUTUBE_IFRAME_PROPS} />
 )
 
 interface ImageSlideProps {

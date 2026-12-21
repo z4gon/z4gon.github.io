@@ -40,7 +40,11 @@ carousel:
     - https://images.unsplash.com/photo-1506744038136-46273834b3fb
     - https://images.unsplash.com/photo-1542273917363-3b1817f69a2d
     - https://images.unsplash.com/photo-1501854140801-50d01698950b
-  videosUrls: []
+  videosUrls:
+    - https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9a/Time_Lapse_of_New_York_City.ogv/Time_Lapse_of_New_York_City.ogv.240p.vp9.webm
+    - https://upload.wikimedia.org/wikipedia/commons/transcoded/9/9a/Time_Lapse_of_New_York_City.ogv/Time_Lapse_of_New_York_City.ogv.240p.vp9.webm
+  youtubeIds:
+    - SGP6Y0Pnhe4
 ---
 
 Lorem ipsum dolor sit amet, **consectetur adipiscing elit**, sed do eiusmod
