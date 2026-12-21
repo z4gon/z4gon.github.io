@@ -19,11 +19,6 @@ metaImageUrl: /res/blog/metal-render-pipeline-part-12-nested-model-matrices/cove
 
 - [Metal Render Pipeline tutorial series by Rick Twohy](https://www.youtube.com/playlist?list=PLEXt1-oJUa4BVgjZt9tK2MhV_DW7PVDsg)
 
-## Table of Content
-
-- [Implementation](#implementation)
-- [Result](#result)
-
 ---
 
 ## Implementation

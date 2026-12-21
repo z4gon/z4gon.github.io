@@ -22,14 +22,6 @@ metaImageUrl: /res/blog/metal-render-pipeline-part-4-vertex-descriptors/cover.jp
 
 ---
 
-## Table of Content
-
-- [Vertex Descriptor](#vertex-descriptor)
-- [Vertex Shader](#vertex-shader)
-- [Result](#result)
-
----
-
 ## Vertex Descriptor
 
 - [MTLVertexDescriptor](https://developer.apple.com/documentation/metal/mtlvertexdescriptor)

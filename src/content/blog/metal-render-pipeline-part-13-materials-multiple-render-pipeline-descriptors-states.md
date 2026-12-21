@@ -19,14 +19,6 @@ metaImageUrl: /res/blog/metal-render-pipeline-part-13-materials-multiple-render-
 
 - [Metal Render Pipeline tutorial series by Rick Twohy](https://www.youtube.com/playlist?list=PLEXt1-oJUa4BVgjZt9tK2MhV_DW7PVDsg)
 
-## Table of Content
-
-- [Material](#material)
-- [MTLRenderPipelineDescriptor](#mtlrenderpipelinedescriptor)
-- [Mesh Renderer](#mesh-renderer)
-- [Shader](#shader)
-- [Result](#result)
-
 ---
 
 ## Material

@@ -22,14 +22,6 @@ metaImageUrl: /res/blog/metal-render-pipeline-part-9-draw-indexed-primitives/cov
 
 ---
 
-## Table of Content
-
-- [Mesh Indices](#mesh-indices)
-- [Index Buffer](#index-buffer)
-- [Draw Indexed Primitive](#draw-indexed-primitive)
-
----
-
 ## Mesh Indices
 
 The **Mesh** now also sets an array of indices to go along the array of vertices.

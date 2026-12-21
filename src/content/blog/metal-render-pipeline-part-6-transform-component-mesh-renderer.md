@@ -21,14 +21,6 @@ metaImageUrl: /res/blog/metal-render-pipeline-part-6-transform-component-mesh-re
 
 ---
 
-## Table of Content
-
-- [Transform](#transform)
-- [Component](#component)
-- [MeshRenderer](#meshrenderer)
-
----
-
 ## Transform
 
 ::image[/res/blog/metal-render-pipeline-part-6-transform-component-mesh-renderer/cover.jpg]

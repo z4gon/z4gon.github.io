@@ -22,16 +22,6 @@ metaImageUrl: /res/blog/metal-render-pipeline-part-7-3d-affine-transformation-ma
 
 ---
 
-## Table of Content
-
-- [Translation](#translation)
-- [Scaling](#scaling)
-- [Rotation](#rotation)
-- [Shader](#shader)
-- [Result](#result)
-
----
-
 ## Translation
 
 The Affine **translation** **matrix** allows to transform the **position** of the game object.

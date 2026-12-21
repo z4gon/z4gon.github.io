@@ -22,15 +22,6 @@ metaImageUrl: /res/blog/metal-render-pipeline-part-3-vertex-fragment-shaders/cov
 
 ---
 
-## Table of Content
-
-- [Vertex Struct in CPU](#vertex-struct)
-- [Vertex Shader](#vertex-shader)
-- [Fragment Shader](#fragment-shader)
-- [Result](#result)
-
----
-
 ## Vertex Struct in CPU
 
 We will expand the data definition for the vertices, including not only the **position** in **screen space**, but also the **color** of the vertices.

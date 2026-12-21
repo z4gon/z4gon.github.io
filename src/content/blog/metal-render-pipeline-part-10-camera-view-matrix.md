@@ -21,15 +21,6 @@ metaImageUrl: /res/blog/metal-render-pipeline-part-10-camera-view-matrix/cover.j
 
 ---
 
-## Table of Content
-
-- [Camera Component](#camera-component)
-- [Scene](#scene)
-- [Shader](#shader)
-- [Result](#result)
-
----
-
 ## Camera Component
 
 The **Camera** is implemented as a **component** attached to a **game object**, it reuses the **position** of the **transform** to calculate the **view matrix**.

@@ -21,15 +21,6 @@ metaImageUrl: /res/blog/metal-render-pipeline-part-5-game-object-caches-renderer
 
 ---
 
-## Table of Content
-
-- [Objects Caches](#objects-caches)
-- [Game Object](#game-object)
-- [Renderer](#renderer)
-- [Game View](#game-view)
-
----
-
 ## Objects Caches
 
 We will extract the code that initializes the **MTLLibrary**, **MTLRenderPipelineState**, **MTLRenderPipelineDescriptor** and **MTLVertexDescriptor** into separate classes.

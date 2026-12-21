@@ -22,15 +22,6 @@ metaImageUrl: /res/blog/metal-render-pipeline-part-2-rendering-primitive-triangl
 
 ---
 
-## Table of Content
-
-- [Vertex Buffer](#vertex-buffer)
-- [Vertex Shader](#vertex-shader)
-- [Draw Primitives](#draw-primitives)
-- [Result](#result)
-
----
-
 ## Vertex Buffer
 
 [Rendering Primitives](https://developer.apple.com/documentation/metal/using_a_render_pipeline_to_render_primitives)

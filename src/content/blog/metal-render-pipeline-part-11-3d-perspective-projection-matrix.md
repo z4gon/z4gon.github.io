@@ -26,24 +26,6 @@ metaImageUrl: /res/blog/metal-render-pipeline-part-11-3d-perspective-projection-
 
 ---
 
-## Table of Content
-
-- [3D Perspective Projection Matrix](#3d-perspective-projection-matrix)
-  - [View Frustrum](#view-frustrum)
-  - [Clipping](#clipping)
-  - [Matrix](#matrix)
-- [Cube Mesh](#cube-mesh)
-- [Depth Stencil](#depth-stencil)
-  - [Descriptor](#descriptor)
-  - [State](#state)
-  - [Pixel Format](#pixel-format)
-- [Mesh Renderer](#mesh-renderer)
-- [Camera](#camera)
-- [Scene](#scene)
-- [Shader](#shader)
-
----
-
 ## 3D Perspective Projection Matrix
 
 ### View Frustrum

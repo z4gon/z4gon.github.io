@@ -21,15 +21,6 @@ metaImageUrl: /res/blog/metal-render-pipeline-part-8-scene-graph/cover.jpg
 
 ---
 
-## Table of Content
-
-- [Scene](#scene)
-- [Scene Manager](#scene-manager)
-- [Testing Objects](#testing-objects)
-- [Result](#result)
-
----
-
 ## Scene
 
 The **Scene** will also be a **Transform** object, it will be the **root** transform of the scene.

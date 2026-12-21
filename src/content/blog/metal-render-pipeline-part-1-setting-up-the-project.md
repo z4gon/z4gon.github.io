@@ -22,20 +22,6 @@ metaImageUrl: /res/blog/metal-render-pipeline-part-1-setting-up-the-project/cove
 
 ---
 
-## Table of Content
-
-- [Creating the XCode project](#creating-the-xcode-project)
-- [MTKView](#mtkview)
-- [The Command Structure](#the-command-structure)
-  - [Resources](#resources)
-- [Basic Render Pipeline](#basic-render-pipeline)
-  - [Code](#code)
-    - [Shaders](#shaders)
-    - [Game View](#game-view)
-  - [Result](#result)
-
----
-
 ## Creating the XCode project
 
 We just need to create a very basic **macOS** app using **Swift** and **Storyboards** for the UI.

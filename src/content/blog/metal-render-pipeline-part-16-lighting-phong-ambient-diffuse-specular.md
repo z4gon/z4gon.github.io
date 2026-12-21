@@ -22,21 +22,6 @@ metaImageUrl: /res/blog/metal-render-pipeline-part-16-lighting-phong-ambient-dif
 - [C arrays behave as pointers](https://stackoverflow.com/questions/2094666/pointers-in-c-when-to-use-the-ampersand-and-the-asterisk)
 - [C Pointers](https://www.programiz.com/c-programming/c-pointers)
 
-## Table of Content
-
-- [Light Component](#light-component)
-- [Light Data](#light-data)
-- [Light Manager](#light-manager)
-- [Scene](#scene)
-- [Material](#material)
-- [Material Data](#material-data)
-- [Lit Shader](#lit-shader)
-  - [Attenuation](#attenuation)
-  - [Ambient](#ambient)
-  - [Diffuse](#diffuse)
-  - [Specular](#specular)
-- [Result](#result)
-
 ---
 
 ## Light Component
