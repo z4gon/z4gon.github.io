@@ -1,5 +1,9 @@
 import { defineMdastPlugin } from 'satteri'
-import type { Link, Paragraph, Text } from 'mdast'
+import type { Link, Paragraph, PhrasingContent, Text } from 'mdast'
+import {
+  FULLSCREEN_IMAGES_ATTR,
+  FULLSCREEN_INDEX_ATTR,
+} from '../utils/fullscreenImage'
 
 // mdast plugins run before hast (HTML elements) exists; the visitor API only
 // accepts mdast nodes, and mdast has no img/video node. data.hName/hProperties
@@ -28,9 +32,11 @@ const ALIGN_CLASS: Record<FigureAlign, string> = {
 // ::image[/res/cat.jpg]{size="medium" align="right" caption="A cat"
 // creditUrl="https://unsplash.com/photos/x"} ->
 // <figure class="media-medium align-right">
-//   <img src="/res/cat.jpg" alt="A cat" />
+//   <a class="media-fullscreen-link" href="/res/cat.jpg" data-fullscreen-images='["/res/cat.jpg"]' data-fullscreen-index="0"><img src="/res/cat.jpg" alt="A cat" /></a>
 //   <figcaption>A cat <a href="https://unsplash.com/photos/x" target="_blank" rel="noopener noreferrer">credit</a></figcaption>
 // </figure>
+// Clicking the image link opens the viewer through the delegated click handler
+// in FullscreenImageCarousel (markdown output is static HTML, not an island).
 // ::video[/res/clip.mp4]{size="small" caption="A clip"} is the same with
 // <video src controls muted playsinline>. figcaption when caption or creditUrl
 // is set; the credit link text is always "credit". alt falls back to caption.
@@ -81,8 +87,23 @@ export default defineMdastPlugin({
       children: [],
     }
 
-    // media is only child for now
-    const children: RetagParagraph[] = [media]
+    // image clicks open the viewer; the link is the no-JS fallback
+    const figureMedia: RetagParagraph = isImage
+      ? {
+          type: 'paragraph',
+          data: {
+            hName: 'a',
+            hProperties: {
+              href: src,
+              className: 'media-fullscreen-link',
+              [FULLSCREEN_IMAGES_ATTR]: JSON.stringify([src]),
+              [FULLSCREEN_INDEX_ATTR]: '0',
+            },
+          },
+          children: [media as unknown as PhrasingContent],
+        }
+      : media
+    const children: RetagParagraph[] = [figureMedia]
 
     // build figcaption children
     const figcaptionChildren: (Text | RetagLink)[] = []

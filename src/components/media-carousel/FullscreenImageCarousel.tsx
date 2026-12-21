@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'preact/hooks'
 import {
-  OPEN_FULLSCREEN_IMAGE_EVENT,
-  type OpenFullscreenImageDetail,
-} from '../../events'
+  FULLSCREEN_IMAGES_ATTR,
+  FULLSCREEN_INDEX_ATTR,
+} from '../../utils/fullscreenImage'
 import styles from './FullscreenImageCarousel.module.scss'
 
 const FullscreenImageCarousel = () => {
@@ -10,14 +10,25 @@ const FullscreenImageCarousel = () => {
   const [currentIndex, setCurrentIndex] = useState<number | null>(null)
 
   useEffect(() => {
-    const onOpen = (event: Event) => {
-      const detail = (event as CustomEvent<OpenFullscreenImageDetail>).detail
-      setImagesUrls(detail.imagesUrls)
-      setCurrentIndex(detail.imageIndex)
+    // markdown ::image buttons are static HTML, not islands, so any element
+    // with the data attributes opens the viewer
+    const onClick = (event: MouseEvent) => {
+      const trigger = (event.target as Element | null)?.closest<HTMLElement>(
+        `[${FULLSCREEN_IMAGES_ATTR}]`,
+      )
+      if (!trigger) {
+        return
+      }
+      // prevent the browser from opening the image file directly
+      event.preventDefault()
+      setImagesUrls(
+        JSON.parse(trigger.getAttribute(FULLSCREEN_IMAGES_ATTR) ?? '[]'),
+      )
+      setCurrentIndex(Number(trigger.getAttribute(FULLSCREEN_INDEX_ATTR)))
     }
 
-    window.addEventListener(OPEN_FULLSCREEN_IMAGE_EVENT, onOpen)
-    return () => window.removeEventListener(OPEN_FULLSCREEN_IMAGE_EVENT, onOpen)
+    document.addEventListener('click', onClick)
+    return () => document.removeEventListener('click', onClick)
   }, [])
 
   if (currentIndex === null || imagesUrls.length === 0) {
@@ -81,23 +92,35 @@ const FullscreenImageCarousel = () => {
           <img src="/img/ui/close-icon.png" alt="" aria-hidden="true" />
         </button>
 
-        <button
-          className={styles.nextButton}
-          type="button"
-          aria-label="Next image"
-          onClick={next}
-        >
-          <img src="/img/ui/chevron-right-icon.png" alt="" aria-hidden="true" />
-        </button>
+        {imagesUrls.length > 1 && (
+          <>
+            <button
+              className={styles.nextButton}
+              type="button"
+              aria-label="Next image"
+              onClick={next}
+            >
+              <img
+                src="/img/ui/chevron-right-icon.png"
+                alt=""
+                aria-hidden="true"
+              />
+            </button>
 
-        <button
-          className={styles.previousButton}
-          type="button"
-          aria-label="Previous image"
-          onClick={previous}
-        >
-          <img src="/img/ui/chevron-right-icon.png" alt="" aria-hidden="true" />
-        </button>
+            <button
+              className={styles.previousButton}
+              type="button"
+              aria-label="Previous image"
+              onClick={previous}
+            >
+              <img
+                src="/img/ui/chevron-right-icon.png"
+                alt=""
+                aria-hidden="true"
+              />
+            </button>
+          </>
+        )}
       </div>
     </div>
   )

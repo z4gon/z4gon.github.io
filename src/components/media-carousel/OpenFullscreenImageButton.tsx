@@ -1,7 +1,7 @@
 import {
-  OPEN_FULLSCREEN_IMAGE_EVENT,
-  type OpenFullscreenImageDetail,
-} from '../../events'
+  FULLSCREEN_IMAGES_ATTR,
+  FULLSCREEN_INDEX_ATTR,
+} from '../../utils/fullscreenImage'
 import styles from './OpenFullscreenImageButton.module.scss'
 
 interface OpenFullscreenImageButtonProps {
@@ -17,11 +17,9 @@ const OpenFullscreenImageButton = ({
     className={styles.openButton}
     type="button"
     aria-label="View image fullscreen"
-    onClick={() => {
-      const detail: OpenFullscreenImageDetail = { imagesUrls, imageIndex }
-      window.dispatchEvent(
-        new CustomEvent(OPEN_FULLSCREEN_IMAGE_EVENT, { detail }),
-      )
+    {...{
+      [FULLSCREEN_IMAGES_ATTR]: JSON.stringify(imagesUrls),
+      [FULLSCREEN_INDEX_ATTR]: imageIndex,
     }}
   >
     <img src="/img/ui/full-screen-icon.png" alt="" aria-hidden="true" />

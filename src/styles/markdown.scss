@@ -26,6 +26,12 @@
   figure {
     margin: 1.5em 0;
 
+    // image link emitted by the ::image directive (class is unhashed)
+    :global(.media-fullscreen-link) {
+      display: block;
+      cursor: zoom-in;
+    }
+
     img,
     video {
       display: block;

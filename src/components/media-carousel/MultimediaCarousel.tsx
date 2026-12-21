@@ -2,7 +2,6 @@ import { useRef, useState } from 'preact/hooks'
 import classNames from '../../utils/classNames'
 import { buildYouTubeEmbedUrl, YOUTUBE_IFRAME_PROPS } from '../../utils/youtube'
 import OpenFullscreenImageButton from './OpenFullscreenImageButton'
-import FullscreenImageCarousel from './FullscreenImageCarousel'
 import styles from './MultimediaCarousel.module.scss'
 
 interface MultimediaCarouselProps {
@@ -215,10 +214,7 @@ const MultimediaCarouselContent = ({
 }
 
 const MultimediaCarousel = (props: MultimediaCarouselProps) => (
-  <>
-    <MultimediaCarouselContent {...props} />
-    <FullscreenImageCarousel />
-  </>
+  <MultimediaCarouselContent {...props} />
 )
 
 export default MultimediaCarousel

@@ -1,6 +1,7 @@
 ---
 import NavBar from '../components/page/NavBar'
 import Footer from '../components/page/Footer'
+import FullscreenImageCarousel from '../components/media-carousel/FullscreenImageCarousel'
 import styles from './Page.module.scss'
 
 const hasNavbarCenter = Astro.slots.has('navbar-center')
@@ -19,4 +20,5 @@ const hasNavbarCenter = Astro.slots.has('navbar-center')
     <slot />
   </div>
   <Footer />
+  <FullscreenImageCarousel client:load />
 </div>
