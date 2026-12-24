@@ -41,26 +41,11 @@ externalLinks:
   'Noche Games': https://nochegames.com
 ---
 
-## Details
+## Overview
 
-- I was the solo indie developer on the project. Managed everything from conception, art & programming until deployment in AppStore and PlayStore.
-- A stylish 2D Side-Scroller with a cat character that shoots a weapon. The player has to destroy enemies and avoid obstacles.
-- The game is developed in Unity3D engine.
-- Gameplay programming and behaviors for Unity with C#.
-- Designing architecture for testability and reusability of systems.
-- Dependency injection using Zenject.
-- Game mechanics, enemy attacks with the command pattern and coroutines.
-- 2D Animations using Unity Animator / Mecanim.
-- UI elements and animations.
-- Optimization of sprite assets for reduced app bundle size, sprite atlases.
-- Integrating audio assets from the Asset Store, working with AudioSources and Mixers.
-- Unity Ads, integrating the SDK and managing the Unity Ads dashboard configs.
-- CI/CD with Unity Cloud Build and integrating with the APIs of PlayStore/AppStore for automated deploy of builds.
-- Unit Tests for EditMode/PlayMode.
-- TestFlight in the AppStore and internal testing tracks in the PlayStore.
-- Production deploy of apps in the PlayStore Console and the AppStore Connect.
-- AssetBundles and LoadAsync for memory usage optimization.
-- ScriptableObjects.
+I was the solo indie developer on the project, handling everything from conception, art and programming through to deployment on the App Store and Play Store.
+
+_The Star Cat_ is a stylish 2D side-scroller built in the Unity3D engine with C#: a cat character shoots a weapon, destroys enemies and avoids obstacles. Gameplay programming and behaviours are written in C#.
 
 ## Rendering
 
@@ -69,8 +54,9 @@ externalLinks:
 - **Cinemachine** for camera behaviour, including camera shake.
 - **TextMeshPro** for UI text.
 - **VFX (animation-driven)**: explosions, flares, alarms, warnings, charging and turbine effects built from Animator-driven clips and controller scripts, no Particle System or VFX Graph.
-- **Art & animation**: sprite atlases, Mecanim state machines and blend trees for movement transitions.
-- **AssetBundle Browser** package for inspecting and building asset bundles used with `AssetBundleLoader`.
+- **Art & animation**: 2D animations using Unity Animator / Mecanim state machines and blend trees for movement transitions; sprites packed into atlases to reduce app bundle size.
+- **UI**: Unity UI (uGUI) with TextMeshPro, plus custom animated UI components for menus, HUD, boss bar, pause and settings views.
+- **Audio**: Asset Store audio assets played through AudioSources and audio mixers, with dedicated music and SFX managers.
 
 ## Gameplay & Content
 
@@ -78,20 +64,26 @@ externalLinks:
 - **Enemies**: LaserRoach and TriFly minions, each with aimed and horizontal attack variants.
 - **Obstacles**: boxes, expanders, mines, oscillators, rotating blades and walls.
 - **Difficulty system**: Normal and Hard modes configured through ScriptableObjects.
+- **ScriptableObjects**: enemies, attacks, difficulty, game values and sound effects are data-driven configs.
 - **Endless level generation**: pre-built level segments are pooled and spawned on demand to keep the run going, tracking history to avoid repeating segments; a passage crosses the screen and hides the swap to the next background.
 - **Object pooling**: `ObjectsPool` reuses projectiles and dynamic game objects to cut allocations.
 - **Movement math**: Bezier curves, paths and easing functions for enemy and projectile motion.
 - **PlayTest tooling**: in-scene debug flags for testing bosses, levels, minions and attacks.
+- **Enemy attacks**: game mechanics and enemy attacks use the command pattern with coroutines for timed sequences.
 
 ## Engineering
 
-- **Automated tests**: EditMode unit tests plus PlayMode integration tests using fake implementations and shared fixtures.
-- **IL2CPP scripting backend**, enforced for iOS and Android in CI; code lives in `Starcat.asmdef`, and `link.xml` tells the managed linker to preserve types/members in `Starcat`, TextMeshPro and Unity Ads that are only reached via reflection.
+- **Architecture**: systems designed for testability and reusability; gameplay code lives in a dedicated `Starcat.asmdef` assembly.
+- **Automated tests**: EditMode unit tests (7 files) and PlayMode integration tests (~80 files) using fake implementations and shared fixtures.
+- **IL2CPP scripting backend**, enforced for iOS and Android in CI; `link.xml` tells the managed linker to preserve types/members in `Starcat`, TextMeshPro and Unity Ads that are only reached via reflection.
 - **Error reporting**: Sentry Unity SDK (`io.sentry.unity`) for crash and error tracking.
+- **Asset pipeline**: AssetBundles built from a custom editor window and inspected with AssetBundle Browser, loaded asynchronously with `LoadAsync` so loading doesn't stall or freeze the game.
+- **Ads**: Unity Ads SDK integration with interstitial and rewarded placements, plus Unity Ads dashboard configuration.
 - **GitHub Actions CI**: C# formatting (`dotnet-format`), IL2CPP enforcement, no engine code stripping, no PlayTest flags left enabled and no Unity Test Mode.
 - **Release automation**: post-build scripts upload the IPA to App Store Connect (`xcrun altool`) and the AAB to Google Play via the Google Play Developer API (JWT auth).
 - **iOS post-build steps**: inject `NSUserTrackingUsageDescription` into `Info.plist` for ATT compliance and disable Swift standard library embedding on `UnityFramework` to pass App Store bundle validation.
 - **Release process**: semantic version tags, incrementing build numbers via an editor menu item, a dedicated `release` branch and Unity Cloud Build.
+- **Store testing & deployment**: TestFlight on the App Store and internal testing tracks on Google Play, then production release through App Store Connect and the Google Play Console.
 - **WebGL build**: published on itch.io as the browser-playable version.
 
 ::youtube[3EQ1cwSD_BY]
