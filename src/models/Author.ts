@@ -11,7 +11,7 @@ export type Author = {
   id: string
 } & z.infer<typeof authorSchema>
 
-export type AuthorReference = { collection: 'authors'; id: string }
+type AuthorReference = { collection: 'authors'; id: string }
 
 // Resolves a blog post's `author` reference into the author's entry data
 // (plus the entry id, the author's username)

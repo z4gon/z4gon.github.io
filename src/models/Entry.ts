@@ -82,7 +82,6 @@ export type EntryLinkData = {
 // swap the author reference with an actual resolved author property
 export type EntryData = Omit<z.infer<typeof entrySchema>, 'author'> & {
   id: string
-  body?: string
   author: Author
 }
 
@@ -108,7 +107,6 @@ const withResolvedAuthor = async (entry: RawEntry) =>
   ({
     ...entry.data,
     id: entry.id,
-    body: entry.body,
     author: await getAuthor(entry.data.author),
   }) satisfies EntryData
 

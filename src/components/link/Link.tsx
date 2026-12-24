@@ -11,13 +11,7 @@ interface LinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
  * Base link component. Renders a plain anchor;
  * set `newTab` to open in a new tab (adding noopener noreferrer).
  */
-export const Link = ({
-  href,
-  newTab,
-  className,
-  children,
-  ...rest
-}: LinkProps) => (
+const Link = ({ href, newTab, className, children, ...rest }: LinkProps) => (
   <a
     href={href}
     target={newTab ? '_blank' : undefined}

@@ -9,7 +9,7 @@ export const buildEntryUrl = (type: EntryType, id: string) =>
 export type ComparableEntry = { id: string; date: string }
 
 // date desc
-export const compareEntryDates = (a: ComparableEntry, b: ComparableEntry) =>
+const compareEntryDates = (a: ComparableEntry, b: ComparableEntry) =>
   b.date.localeCompare(a.date)
 
 // featured entries first (in listed order), then date desc

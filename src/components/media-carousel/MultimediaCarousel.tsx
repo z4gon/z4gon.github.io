@@ -8,7 +8,6 @@ interface MultimediaCarouselProps {
   imagesUrls?: string[]
   videosUrls?: string[]
   youtubeIds?: string[]
-  autoPlayVideos?: boolean
 }
 
 enum SlideType {
@@ -113,7 +112,6 @@ const MultimediaCarouselContent = ({
   imagesUrls = [],
   videosUrls = [],
   youtubeIds = [],
-  autoPlayVideos = false,
 }: MultimediaCarouselProps) => {
   const viewportRef = useRef<HTMLDivElement>(null)
   const [activeIndex, setActiveIndex] = useState(0)
@@ -171,10 +169,7 @@ const MultimediaCarouselContent = ({
         {slides.map((slide, slideIndex) => (
           <div className={styles.slide} key={buildSlideKey(slide, slideIndex)}>
             {slide.type === SlideType.Video ? (
-              <VideoSlide
-                url={slide.source}
-                autoPlay={slide.index === 0 || autoPlayVideos}
-              />
+              <VideoSlide url={slide.source} autoPlay={slide.index === 0} />
             ) : slide.type === SlideType.YouTube ? (
               <YouTubeSlide videoId={slide.source} />
             ) : (

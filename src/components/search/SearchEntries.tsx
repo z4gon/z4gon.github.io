@@ -12,7 +12,7 @@ const getSearchableValues = (entry: EntryPreview): string[] =>
     entry.title,
     entry.subtitle,
     entry.category,
-    ...(entry.technologies ? entry.technologies : []),
+    ...entry.technologies,
     ...entry.tags,
     entry.summary,
   ].filter((x): x is string => !!x)

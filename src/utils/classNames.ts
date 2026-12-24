@@ -5,7 +5,7 @@
  * - `boolean | null | undefined`: ignored, so conditionals can be passed
  *   directly without a ternary, e.g. `classNames("item", isActive && "item--active")`
  */
-export type ClassNamesValue =
+type ClassNamesValue =
   string | boolean | null | undefined | Record<string, boolean | undefined>
 
 /**

@@ -8,7 +8,6 @@ import styles from './EntriesGrid.module.scss'
 interface EntriesGridProps {
   entries: EntryPreview[]
   matchingTextsMap?: MatchingTextsMap
-  pageSize?: number
   useVideoThumbnails?: boolean
 }
 
@@ -17,7 +16,6 @@ const PAGE_SIZE = 16
 const EntriesGrid = ({
   entries,
   matchingTextsMap,
-  pageSize = PAGE_SIZE,
   useVideoThumbnails = true,
 }: EntriesGridProps) => {
   const [page, setPage] = useState(0)
@@ -26,7 +24,7 @@ const EntriesGrid = ({
     setPage(0)
   }, [entries])
 
-  const hasNext = entries.length > (page + 1) * pageSize
+  const hasNext = entries.length > (page + 1) * PAGE_SIZE
 
   const loadMore = () => {
     if (!hasNext) {
@@ -40,7 +38,7 @@ const EntriesGrid = ({
     return null
   }
 
-  const thumbnailsShowing = entries.slice(0, (page + 1) * pageSize)
+  const thumbnailsShowing = entries.slice(0, (page + 1) * PAGE_SIZE)
 
   return (
     <div className={styles.gridWrapper}>
