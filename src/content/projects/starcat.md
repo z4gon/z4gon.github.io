@@ -43,8 +43,6 @@ _The Star Cat_ is a stylish 2D side-scroller built in Unity with C#. A cat shoot
 
 ::clear
 
-::video[/res/projects/starcat/1.mp4]{size="large" caption="Gameplay"}
-
 ## Rendering
 
 ::image[/res/projects/starcat/screen-2.jpg]{size="medium" align="right" caption="Corridor stage with flyer enemies and lasers"}
