@@ -111,6 +111,17 @@
     }
   }
 
+  // Lists next to a floated figure:
+  // - outside bullets stay at the left edge and overlap the image.
+  // - inside bullets move with the text instead, the compromise is that wrapped lines don't line up with text
+  figure:global(.align-left) + ul,
+  figure:global(.align-left) + ol,
+  figure:global(.align-right) + ul,
+  figure:global(.align-right) + ol {
+    margin-left: 0;
+    list-style-position: inside;
+  }
+
   h2,
   h3,
   h4,
