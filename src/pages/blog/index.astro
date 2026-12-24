@@ -1,5 +1,5 @@
 ---
-import EntriesGrid from '../../components/entries-grid/EntriesGrid'
+import EntriesList from '../../components/entries-list/EntriesList'
 import Container from '../../components/page/Container'
 import Spacer from '../../components/Spacer'
 import { getEntryPreviews } from '../../models/Entry'
@@ -15,7 +15,7 @@ const entries = await getEntryPreviews('blog')
     <Container className={styles.blogIndex}>
       <Spacer amount="lg" />
       <h1 class={styles.title}>Blog</h1>
-      <EntriesGrid entries={entries} useVideoThumbnails={false} client:load />
+      <EntriesList entries={entries} client:load />
       <Spacer amount="xl" />
     </Container>
   </Page>

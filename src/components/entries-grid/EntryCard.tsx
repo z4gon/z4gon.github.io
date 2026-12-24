@@ -7,21 +7,16 @@ import styles from './EntryCard.module.scss'
 type EntryCardProps = {
   entry: EntryPreview
   matchingTexts: string[]
-  useVideoThumbnail: boolean
 }
 
-const EntryCard = ({
-  entry,
-  matchingTexts,
-  useVideoThumbnail,
-}: EntryCardProps) => {
+const EntryCard = ({ entry, matchingTexts }: EntryCardProps) => {
   const { id, type, thumbnail, title, technologies, date } = entry
 
   return (
     <Link href={buildEntryUrl(type, id)} className={styles.link}>
       <article className={styles.card}>
         <div className={styles.thumbnailContainer}>
-          {useVideoThumbnail && thumbnail.videoUrl ? (
+          {thumbnail.videoUrl ? (
             <div className={styles.videoWrapper}>
               <video
                 autoPlay

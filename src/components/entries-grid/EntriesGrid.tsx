@@ -8,16 +8,11 @@ import styles from './EntriesGrid.module.scss'
 interface EntriesGridProps {
   entries: EntryPreview[]
   matchingTextsMap?: MatchingTextsMap
-  useVideoThumbnails?: boolean
 }
 
 const PAGE_SIZE = 16
 
-const EntriesGrid = ({
-  entries,
-  matchingTextsMap,
-  useVideoThumbnails = true,
-}: EntriesGridProps) => {
+const EntriesGrid = ({ entries, matchingTextsMap }: EntriesGridProps) => {
   const [page, setPage] = useState(0)
 
   useEffect(() => {
@@ -48,7 +43,6 @@ const EntriesGrid = ({
             key={entry.id}
             entry={entry}
             matchingTexts={matchingTextsMap?.[entry.id] ?? []}
-            useVideoThumbnail={useVideoThumbnails}
           />
         ))}
       </div>
