@@ -42,7 +42,7 @@ $date-optical-offset: -1px;
       width: $thumbnail-width;
       min-height: $thumbnail-height;
       overflow: hidden;
-      background: black;
+      background: var(--black);
 
       @include breakpoints.mobile {
         width: 100%;

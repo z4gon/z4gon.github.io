@@ -7,7 +7,7 @@
   width: 100vw;
 
   z-index: 3;
-  background: black;
+  background: var(--black);
 
   display: flex;
   flex-direction: column;
@@ -36,7 +36,7 @@
 
     padding: 8px;
 
-    background: rgba(0, 0, 0, 0.6);
+    background: var(--black-60);
     cursor: pointer;
 
     transition: transform 0.1s ease-in-out;

@@ -1,7 +1,6 @@
 const ExternalLinkIcon = ({ className }: { className?: string }) => (
   <svg
     className={className}
-    fill="#000000"
     xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 30 30"
     width="60px"
