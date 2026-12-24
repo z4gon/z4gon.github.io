@@ -4,16 +4,6 @@ thumbnail:
   imageUrl: /res/projects/starcat/thumbnail.gif
   videoUrl: /res/projects/starcat/thumbnail.mp4
 metaImageUrl: /res/projects/starcat/thumbnail.gif
-carousel:
-  videosUrls:
-    - /res/projects/starcat/1.mp4
-  imagesUrls:
-    - /res/projects/starcat/screen-1.jpg
-    - /res/projects/starcat/screen-2.jpg
-    - /res/projects/starcat/screen-3.jpg
-    - /res/projects/starcat/screen-4.jpg
-    - /res/projects/starcat/screen-5.jpg
-    - /res/projects/starcat/screen-6.jpg
 title: The Star Cat
 subtitle: Published Mobile Game for iOS & Android
 tags:
@@ -41,13 +31,23 @@ externalLinks:
   'Noche Games': https://nochegames.com
 ---
 
+::youtube[3EQ1cwSD_BY]
+
 ## Overview
+
+::image[/res/projects/starcat/screen-1.jpg]{size="medium" align="left" caption="Space stage: expanders, mines and projectiles"}
 
 I was the solo developer on this. Design, art, code, and shipping to the App Store and Play Store.
 
 _The Star Cat_ is a stylish 2D side-scroller built in Unity with C#. A cat shoots a gun, destroys enemies, and dodges obstacles. All gameplay code and behaviours are C#.
 
+::clear
+
+::video[/res/projects/starcat/1.mp4]{size="large" caption="Gameplay"}
+
 ## Rendering
+
+::image[/res/projects/starcat/screen-2.jpg]{size="medium" align="right" caption="Corridor stage with flyer enemies and lasers"}
 
 - **Universal Render Pipeline (URP)** with the **2D Renderer** and 2D lighting.
 - **Shader Graph** custom shader (`ChromaShader`) for chromatic effects, used by enemy chroma variants.
@@ -58,9 +58,13 @@ _The Star Cat_ is a stylish 2D side-scroller built in Unity with C#. A cat shoot
 - **UI**: Unity UI (uGUI) with TextMeshPro, plus custom animated components for menus, HUD, boss bar, pause and settings.
 - **Audio**: Asset Store audio through AudioSources and mixers, with separate music and SFX managers.
 
+::clear
+
 ## Gameplay & Content
 
-- **Boss fights**: Cyclops boss with multiple attack patterns, plus Cyclops Probe weapons.
+::image[/res/projects/starcat/screen-3.jpg]{size="medium" align="left" caption="Lab stage with minion enemies"}
+
+- **Boss fights**: Cyclops boss with multiple attack patterns, plus Cyclops Drone weapons.
 - **Enemies**: LaserRoach and TriFly minions, each with aimed and horizontal attack variants.
 - **Obstacles**: boxes, expanders, mines, oscillators, rotating blades and walls.
 - **Difficulty**: Normal and Hard modes, set up in ScriptableObjects.
@@ -70,6 +74,16 @@ _The Star Cat_ is a stylish 2D side-scroller built in Unity with C#. A cat shoot
 - **Movement math**: Bezier curves, paths and easing functions for enemy and projectile motion.
 - **PlayTest tooling**: in-scene debug flags for testing bosses, levels, minions and attacks.
 - **Enemy attacks**: mechanics and attacks use the command pattern with coroutines for timed sequences.
+
+::clear
+
+::image[/res/projects/starcat/screen-4.jpg]{size="large" caption="Cyclops boss: beam attack"}
+
+::image[/res/projects/starcat/screen-5.jpg]{size="medium" align="left" caption="Cyclops boss: drone attack"}
+
+::image[/res/projects/starcat/screen-6.jpg]{size="medium" align="right" caption="Cyclops boss: orb spread"}
+
+::clear
 
 ## Engineering
 
@@ -85,5 +99,3 @@ _The Star Cat_ is a stylish 2D side-scroller built in Unity with C#. A cat shoot
 - **Release process**: semver tags, build numbers bumped from an editor menu item, a dedicated `release` branch, and Unity Cloud Build.
 - **Store testing & deployment**: TestFlight and Google Play internal testing tracks, then production via App Store Connect and Google Play Console.
 - **WebGL build**: published on itch.io as the browser version.
-
-::youtube[3EQ1cwSD_BY]
