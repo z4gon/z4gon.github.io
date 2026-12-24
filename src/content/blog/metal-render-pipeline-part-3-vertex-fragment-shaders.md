@@ -6,6 +6,7 @@ thumbnail:
 date: '2022-12-01T00:00:00.000Z'
 author: z4gon
 technologies: [Metal]
+tags: [Shader, Vertex Shader, Fragment Shader]
 type: blog-post
 metaImageUrl: /res/blog/metal-render-pipeline-part-3-vertex-fragment-shaders/cover.jpg
 gitHubUrl: https://github.com/z4gon/metal-render-pipeline

@@ -6,6 +6,7 @@ thumbnail:
 date: '2022-12-27T00:00:00.000Z'
 author: z4gon
 technologies: [Metal]
+tags: [Rendering, Vertex Shader]
 type: blog-post
 metaImageUrl: /res/blog/metal-render-pipeline-part-7-3d-affine-transformation-matrices/cover.jpg
 gitHubUrl: https://github.com/z4gon/metal-render-pipeline

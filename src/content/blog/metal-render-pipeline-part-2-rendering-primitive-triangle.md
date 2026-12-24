@@ -6,6 +6,7 @@ thumbnail:
 date: '2022-11-30T00:00:00.000Z'
 author: z4gon
 technologies: [Metal]
+tags: [Rendering, Graphics API, Vertex Shader]
 type: blog-post
 metaImageUrl: /res/blog/metal-render-pipeline-part-2-rendering-primitive-triangle/cover.jpg
 gitHubUrl: https://github.com/z4gon/metal-render-pipeline

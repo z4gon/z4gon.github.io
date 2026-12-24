@@ -6,6 +6,7 @@ thumbnail:
 date: '2022-12-30T00:00:00.000Z'
 author: z4gon
 technologies: [Metal]
+tags: [Rendering, Game Engine]
 type: blog-post
 metaImageUrl: /res/blog/metal-render-pipeline-part-12-nested-model-matrices/cover.jpg
 gitHubUrl: https://github.com/z4gon/metal-render-pipeline

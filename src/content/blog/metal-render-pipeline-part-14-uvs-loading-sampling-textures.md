@@ -6,6 +6,7 @@ thumbnail:
 date: '2023-01-01T01:00:00.000Z'
 author: z4gon
 technologies: [Metal]
+tags: [Material, Rendering, Fragment Shader]
 type: blog-post
 metaImageUrl: /res/blog/metal-render-pipeline-part-14-uvs-loading-sampling-textures/cover.jpg
 gitHubUrl: https://github.com/z4gon/metal-render-pipeline
