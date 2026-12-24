@@ -1,14 +1,17 @@
 @use '../../styles/breakpoints' as breakpoints;
 
-.gridWrapper {
+.wrapper {
   padding-bottom: 25px;
   margin-bottom: 20px;
 
-  // repeat(N, X): N copies of track X. minmax(0, 1fr): equal columns, free to shrink —
-  // plain 1fr has a content minimum, so long titles would widen their column and squeeze the rest
-  .grid {
+  .entries {
     width: 100%;
+    box-sizing: border-box;
+  }
 
+  .grid {
+    // repeat(N, X): N copies of track X. minmax(0, 1fr): equal columns, free to shrink —
+    // plain 1fr has a content minimum, so long titles would widen their column and squeeze the rest
     display: grid;
     grid-template-columns: minmax(0, 1fr);
 
@@ -25,8 +28,12 @@
     }
 
     grid-auto-columns: 25rem;
+  }
 
-    box-sizing: border-box;
+  .list {
+    display: grid;
+    // every row gets the height of the tallest card
+    grid-auto-rows: 1fr;
   }
 
   .actions {

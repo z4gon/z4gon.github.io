@@ -1,6 +1,8 @@
 ---
 import Container from '../components/page/Container'
-import EntriesGrid from '../components/entries-grid/EntriesGrid'
+import PaginatedEntries, {
+  EntriesLayout,
+} from '../components/entries/PaginatedEntries'
 import Spacer from '../components/Spacer'
 import Base from '../layouts/Base.astro'
 import Page from '../layouts/Page.astro'
@@ -25,7 +27,11 @@ const projects = (await getEntryPreviews('projects')).slice(0, PROJECT_LIMIT)
       </p>
 
       <Spacer amount="xl" />
-      <EntriesGrid entries={projects} />
+      <PaginatedEntries
+        entries={projects}
+        pageSize={projects.length}
+        layout={EntriesLayout.Grid}
+      />
       <Spacer amount="xxxl" />
     </Container>
   </Page>

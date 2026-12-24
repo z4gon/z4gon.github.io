@@ -1,6 +1,8 @@
 ---
-import EntriesList from '../../components/entries-list/EntriesList'
+import EntriesExplorer from '../../components/entries/EntriesExplorer'
+import { EntriesLayout } from '../../components/entries/PaginatedEntries'
 import Container from '../../components/page/Container'
+import SearchEntries from '../../components/search/SearchEntries'
 import Spacer from '../../components/Spacer'
 import { getEntryPreviews } from '../../models/Entry'
 import Base from '../../layouts/Base.astro'
@@ -12,10 +14,15 @@ const entries = await getEntryPreviews('blog')
 
 <Base title="Blog" metaDescription="Articles and notes by z4gon.">
   <Page>
+    <SearchEntries entries={entries} client:load slot="navbar-center" />
     <Container className={styles.blogIndex}>
       <Spacer amount="lg" />
       <h1 class={styles.title}>Blog</h1>
-      <EntriesList entries={entries} client:load />
+      <EntriesExplorer
+        entries={entries}
+        layout={EntriesLayout.List}
+        client:load
+      />
       <Spacer amount="xl" />
     </Container>
   </Page>

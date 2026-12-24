@@ -1,15 +1,16 @@
 import type { EntryPreview } from '../../models/Entry'
 import { buildEntryUrl } from '../../utils/entry'
 import Link from '../link/Link'
+import TechnologyIcon from '../icons/TechnologyIcon'
 import formatDate from '../../utils/formatDate'
-import styles from './EntryCard.module.scss'
+import styles from './EntryGridCard.module.scss'
 
-type EntryCardProps = {
+type EntryGridCardProps = {
   entry: EntryPreview
   matchingTexts: string[]
 }
 
-const EntryCard = ({ entry, matchingTexts }: EntryCardProps) => {
+const EntryGridCard = ({ entry, matchingTexts }: EntryGridCardProps) => {
   const { id, type, thumbnail, title, technologies, date } = entry
 
   return (
@@ -57,10 +58,9 @@ const EntryCard = ({ entry, matchingTexts }: EntryCardProps) => {
               <ul className={styles.technologies}>
                 {technologies.map((technology) => (
                   <li key={technology}>
-                    <img
+                    <TechnologyIcon
+                      technology={technology}
                       className={styles.technology}
-                      src={`/img/technologies/${technology}.png`}
-                      alt={technology}
                     />
                   </li>
                 ))}
@@ -77,4 +77,4 @@ const EntryCard = ({ entry, matchingTexts }: EntryCardProps) => {
   )
 }
 
-export default EntryCard
+export default EntryGridCard
