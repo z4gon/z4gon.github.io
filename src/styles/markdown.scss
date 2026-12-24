@@ -147,6 +147,7 @@
   }
 
   code {
+    color: var(--inline-code-color);
     font-family: 'JetBrains Mono', monospace;
     font-size: 0.85rem;
   }
@@ -175,6 +176,7 @@
     }
 
     code {
+      color: inherit;
       font-family: inherit;
       font-size: inherit;
     }
