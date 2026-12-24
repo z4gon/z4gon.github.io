@@ -6,13 +6,13 @@ $avatar-optical-offset: -2px;
   line-height: 1;
 
   img {
-    height: 2.6em;
+    height: 1.5em;
     border-radius: 50%;
   }
 
   .username {
     margin-left: 10px;
-    font-size: 1.1rem;
+    font-size: 0.95rem;
     font-weight: bold;
     // optical alignment next to the date pill
     transform: translateY($avatar-optical-offset);
@@ -20,11 +20,12 @@ $avatar-optical-offset: -2px;
 
   &.small {
     img {
-      height: 1.5em;
+      height: 1.15rem;
     }
 
     .username {
-      font-size: 0.95rem;
+      margin-left: 6px;
+      font-size: 0.8rem;
     }
   }
 }

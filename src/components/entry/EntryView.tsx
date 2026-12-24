@@ -80,7 +80,6 @@ const EntryView = ({
             <Avatar
               username={entry.author.id}
               pictureUrl={entry.author.pictureUrl}
-              small
             />
             <Bullet />
             <time dateTime={date} className={styles.date}>
