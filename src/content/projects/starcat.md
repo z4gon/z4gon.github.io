@@ -1,9 +1,9 @@
 ---
 date: '2022-07-01T00:00:00.000Z'
 thumbnail:
-  imageUrl: /res/projects/starcat/thumbnail.gif
+  imageUrl: /res/projects/starcat/space-stage-expanders-mines.jpg
   videoUrl: /res/projects/starcat/thumbnail.mp4
-metaImageUrl: /res/projects/starcat/thumbnail.gif
+metaImageUrl: /res/projects/starcat/space-stage-expanders-mines.jpg
 title: The Star Cat
 subtitle: Published Mobile Game for iOS & Android
 tags:
@@ -35,7 +35,7 @@ externalLinks:
 
 ## Overview
 
-::image[/res/projects/starcat/screen-1.jpg]{size="medium" align="left" caption="Space stage: expanders, mines and projectiles"}
+::image[/res/projects/starcat/space-stage-expanders-mines.jpg]{size="medium" align="left" caption="Space stage: expanders, mines and projectiles"}
 
 I was the solo developer on this. Design, art, code, and shipping to the App Store and Play Store.
 
@@ -45,7 +45,7 @@ _The Star Cat_ is a stylish 2D side-scroller built in Unity with C#. A cat shoot
 
 ## Rendering
 
-::image[/res/projects/starcat/screen-2.jpg]{size="medium" align="right" caption="Corridor stage with flyer enemies and lasers"}
+::image[/res/projects/starcat/corridor-stage-lasers.jpg]{size="medium" align="right" caption="Corridor stage with flyer enemies and lasers"}
 
 - **Universal Render Pipeline (URP)** with the **2D Renderer** and 2D lighting.
 - **Shader Graph** custom shader (`ChromaShader`) for chromatic effects, used by enemy chroma variants.
@@ -60,7 +60,7 @@ _The Star Cat_ is a stylish 2D side-scroller built in Unity with C#. A cat shoot
 
 ## Gameplay & Content
 
-::image[/res/projects/starcat/screen-3.jpg]{size="medium" align="left" caption="Lab stage with minion enemies"}
+::image[/res/projects/starcat/lab-stage-minions.jpg]{size="medium" align="left" caption="Lab stage with minion enemies"}
 
 - **Boss fights**: Cyclops boss with multiple attack patterns, plus Cyclops Drone weapons.
 - **Enemies**: LaserRoach and TriFly minions, each with aimed and horizontal attack variants.
@@ -75,11 +75,11 @@ _The Star Cat_ is a stylish 2D side-scroller built in Unity with C#. A cat shoot
 
 ::clear
 
-::image[/res/projects/starcat/screen-4.jpg]{size="large" caption="Cyclops boss: beam attack"}
+::image[/res/projects/starcat/cyclops-beam.jpg]{size="large" caption="Cyclops boss: beam attack"}
 
-::image[/res/projects/starcat/screen-5.jpg]{size="medium" align="left" caption="Cyclops boss: drone attack"}
+::image[/res/projects/starcat/cyclops-drone.jpg]{size="medium" align="left" caption="Cyclops boss: drone attack"}
 
-::image[/res/projects/starcat/screen-6.jpg]{size="medium" align="right" caption="Cyclops boss: orb spread"}
+::image[/res/projects/starcat/cyclops-orb-spread.jpg]{size="medium" align="right" caption="Cyclops boss: orb spread"}
 
 ::clear
 

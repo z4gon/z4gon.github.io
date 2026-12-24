@@ -62,9 +62,6 @@ export const entrySchema = z
       if (entry.category === undefined) {
         addIssue('category', 'projects must define a category')
       }
-      if (entry.thumbnail.videoUrl === undefined) {
-        addIssue('thumbnail.videoUrl', 'projects must define a video thumbnail')
-      }
     }
   })
 
