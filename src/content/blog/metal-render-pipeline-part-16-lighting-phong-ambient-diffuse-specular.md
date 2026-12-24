@@ -5,6 +5,7 @@ thumbnail:
   imageUrl: /res/blog/metal-render-pipeline-part-16-lighting-phong-ambient-diffuse-specular/cover.jpg
 date: '2023-01-05T00:00:00.000Z'
 author: z4gon
+technologies: [Metal]
 type: blog-post
 metaImageUrl: /res/blog/metal-render-pipeline-part-16-lighting-phong-ambient-diffuse-specular/cover.jpg
 gitHubUrl: https://github.com/z4gon/metal-render-pipeline

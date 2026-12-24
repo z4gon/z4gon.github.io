@@ -5,6 +5,7 @@ thumbnail:
   imageUrl: /res/blog/metal-render-pipeline-part-1-setting-up-the-project/cover.jpg
 date: '2022-11-29T00:00:00.000Z'
 author: z4gon
+technologies: [Metal]
 type: blog-post
 metaImageUrl: /res/blog/metal-render-pipeline-part-1-setting-up-the-project/cover.jpg
 gitHubUrl: https://github.com/z4gon/metal-render-pipeline
