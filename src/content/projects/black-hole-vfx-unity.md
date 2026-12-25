@@ -56,22 +56,19 @@ summary: A blackhole visual effect implemented with VFX Graph in Unity.
 
 Implemented with Shader Graph, Shuriken Particle System and VFX Graph for the URP in **Unity 2021.3.10f1**
 
-## Screenshots
+<br/>
 
-::image[/res/projects/black-hole-vfx-unity/21.jpg]
+## Final Versions
 
-::video[/res/projects/black-hole-vfx-unity/1.mp4]
+::video[/res/projects/black-hole-vfx-unity/1.mp4]{align="left" size="medium"}
+::video[/res/projects/black-hole-vfx-unity/2.mp4]{align="right" size="medium"}
+::clear
 
-### Table of Content
+::image[/res/projects/black-hole-vfx-unity/21.jpg]{size="large"}
 
-- [Implementation](#implementation)
-  - [Twirl Distortion](#twirl-distortion)
-  - [Fresnel Sphere](#fresnel-sphere)
-  - [Twirl Texture](#twirl-texture)
-  - [Twirl Particle System](#twirl-particle-system)
-  - [Rotating Particles VFX Graph](#rotating-particles-vfx-graph)
+<br/>
 
-### References
+## References
 
 - [Black Hole VFX tutorial by Gabriel Aguiar](https://www.youtube.com/watch?v=FlE8e1JwVzs)
 - [Space Texture](https://unsplash.com/photos/-hI5dX2ObAs)
