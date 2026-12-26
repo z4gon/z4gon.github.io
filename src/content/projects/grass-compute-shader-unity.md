@@ -7,20 +7,20 @@ thumbnail:
 metaImageUrl: /res/projects/grass-compute-shader-unity/thumbnail.gif
 carousel:
   videosUrls:
-    - /res/projects/grass-compute-shader-unity/11.mp4
-    - /res/projects/grass-compute-shader-unity/10.mp4
-    - /res/projects/grass-compute-shader-unity/12b.mp4
-    - /res/projects/grass-compute-shader-unity/12a.mp4
-    - /res/projects/grass-compute-shader-unity/9.mp4
-    - /res/projects/grass-compute-shader-unity/8.mp4
-    - /res/projects/grass-compute-shader-unity/7b.mp4
-    - /res/projects/grass-compute-shader-unity/7a.mp4
-    - /res/projects/grass-compute-shader-unity/6.mp4
-    - /res/projects/grass-compute-shader-unity/5.mp4
-    - /res/projects/grass-compute-shader-unity/4.mp4
-    - /res/projects/grass-compute-shader-unity/3.mp4
-    - /res/projects/grass-compute-shader-unity/2.mp4
-    - /res/projects/grass-compute-shader-unity/1.mp4
+    - /res/projects/grass-compute-shader-unity/grass-color-picker.mp4
+    - /res/projects/grass-compute-shader-unity/dense-grass-age.mp4
+    - /res/projects/grass-compute-shader-unity/final-wind-patterns.mp4
+    - /res/projects/grass-compute-shader-unity/grass-shadows-age.mp4
+    - /res/projects/grass-compute-shader-unity/grass-age-patches.mp4
+    - /res/projects/grass-compute-shader-unity/grass-age.mp4
+    - /res/projects/grass-compute-shader-unity/wind-tuning.mp4
+    - /res/projects/grass-compute-shader-unity/wind-parameters.mp4
+    - /res/projects/grass-compute-shader-unity/larger-grass-patch.mp4
+    - /res/projects/grass-compute-shader-unity/grass-blade-displacement.mp4
+    - /res/projects/grass-compute-shader-unity/grass-blade-curve.mp4
+    - /res/projects/grass-compute-shader-unity/grass-blade-mesh.mp4
+    - /res/projects/grass-compute-shader-unity/grass-placement.mp4
+    - /res/projects/grass-compute-shader-unity/terrain-modeling.mp4
   imagesUrls:
     - /res/projects/grass-compute-shader-unity/blade.jpg
 title: Grass Compute Shader
@@ -60,7 +60,7 @@ Written in HLSL for **Unity 2021.3.10f1**
 
 ## Final Version
 
-::video[/res/projects/grass-compute-shader-unity/thumbnail.mp4]
+::video[/res/projects/grass-compute-shader-unity/thumbnail.mp4]{caption="Final procedural grass field"}
 
 ## Implementation
 
@@ -349,33 +349,33 @@ Pass
 
 ## Progress
 
-::video[/res/projects/grass-compute-shader-unity/1.mp4]
+::video[/res/projects/grass-compute-shader-unity/terrain-modeling.mp4]{caption="Modeling the terrain mesh in Blender"}
 
-::video[/res/projects/grass-compute-shader-unity/2.mp4]
+::video[/res/projects/grass-compute-shader-unity/grass-placement.mp4]{caption="Scattering grass blade positions across the terrain"}
 
-::video[/res/projects/grass-compute-shader-unity/3.mp4]
+::video[/res/projects/grass-compute-shader-unity/grass-blade-mesh.mp4]{caption="Procedural grass blade mesh"}
 
-::video[/res/projects/grass-compute-shader-unity/4.mp4]
+::video[/res/projects/grass-compute-shader-unity/grass-blade-curve.mp4]{caption="Curving grass blades and previewing Perlin noise areas"}
 
-::video[/res/projects/grass-compute-shader-unity/5.mp4]
+::video[/res/projects/grass-compute-shader-unity/grass-blade-displacement.mp4]{caption="Displacing grass blade vertices using Perlin noise"}
 
-::video[/res/projects/grass-compute-shader-unity/6.mp4]
+::video[/res/projects/grass-compute-shader-unity/larger-grass-patch.mp4]{caption="Larger patch of grass with more blades"}
 
-::video[/res/projects/grass-compute-shader-unity/7a.mp4]
+::video[/res/projects/grass-compute-shader-unity/wind-parameters.mp4]{caption="Previewing Perlin noise with different parameters for different wind behavior"}
 
-::video[/res/projects/grass-compute-shader-unity/7b.mp4]
+::video[/res/projects/grass-compute-shader-unity/wind-tuning.mp4]{caption="Adjusting wind force, velocity and noise"}
 
-::video[/res/projects/grass-compute-shader-unity/8.mp4]
+::video[/res/projects/grass-compute-shader-unity/grass-age.mp4]{caption="Grass age noise differentiating young and old grass colors"}
 
-::video[/res/projects/grass-compute-shader-unity/9.mp4]
+::video[/res/projects/grass-compute-shader-unity/grass-age-patches.mp4]{caption="Grass age patches across the terrain"}
 
-::video[/res/projects/grass-compute-shader-unity/10.mp4]
+::video[/res/projects/grass-compute-shader-unity/dense-grass-age.mp4]{caption="Dense grass with age color variation"}
 
-::video[/res/projects/grass-compute-shader-unity/11.mp4]
+::video[/res/projects/grass-compute-shader-unity/grass-color-picker.mp4]{caption="Adjusting the grass colors in the Inspector"}
 
-::video[/res/projects/grass-compute-shader-unity/12a.mp4]
+::video[/res/projects/grass-compute-shader-unity/grass-shadows-age.mp4]{caption="Grass shadows with age colors"}
 
-::video[/res/projects/grass-compute-shader-unity/12b.mp4]
+::video[/res/projects/grass-compute-shader-unity/final-wind-patterns.mp4]{caption="Final version, experiment with wind patterns"}
 
 ## References
 
