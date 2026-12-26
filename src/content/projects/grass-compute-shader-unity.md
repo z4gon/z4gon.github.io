@@ -5,24 +5,6 @@ thumbnail:
   imageUrl: /res/projects/grass-compute-shader-unity/thumbnail.gif
   videoUrl: /res/projects/grass-compute-shader-unity/thumbnail.mp4
 metaImageUrl: /res/projects/grass-compute-shader-unity/thumbnail.gif
-carousel:
-  videosUrls:
-    - /res/projects/grass-compute-shader-unity/grass-color-picker.mp4
-    - /res/projects/grass-compute-shader-unity/dense-grass-age.mp4
-    - /res/projects/grass-compute-shader-unity/final-wind-patterns.mp4
-    - /res/projects/grass-compute-shader-unity/grass-shadows-age.mp4
-    - /res/projects/grass-compute-shader-unity/grass-age-patches.mp4
-    - /res/projects/grass-compute-shader-unity/grass-age.mp4
-    - /res/projects/grass-compute-shader-unity/wind-tuning.mp4
-    - /res/projects/grass-compute-shader-unity/wind-parameters.mp4
-    - /res/projects/grass-compute-shader-unity/larger-grass-patch.mp4
-    - /res/projects/grass-compute-shader-unity/grass-blade-displacement.mp4
-    - /res/projects/grass-compute-shader-unity/grass-blade-curve.mp4
-    - /res/projects/grass-compute-shader-unity/grass-blade-mesh.mp4
-    - /res/projects/grass-compute-shader-unity/grass-placement.mp4
-    - /res/projects/grass-compute-shader-unity/terrain-modeling.mp4
-  imagesUrls:
-    - /res/projects/grass-compute-shader-unity/blade.jpg
 title: Grass Compute Shader
 subtitle: Procedural Grass System with Compute Shaders in Unity
 tags:
