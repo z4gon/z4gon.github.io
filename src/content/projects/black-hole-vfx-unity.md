@@ -5,28 +5,6 @@ thumbnail:
   imageUrl: /res/projects/black-hole-vfx-unity/thumbnail.gif
   videoUrl: /res/projects/black-hole-vfx-unity/thumbnail.mp4
 metaImageUrl: /res/projects/black-hole-vfx-unity/thumbnail.gif
-carousel:
-  videosUrls:
-    - /res/projects/black-hole-vfx-unity/1.mp4
-    - /res/projects/black-hole-vfx-unity/2.mp4
-  imagesUrls:
-    - /res/projects/black-hole-vfx-unity/21.jpg
-    - /res/projects/black-hole-vfx-unity/20.jpg
-    - /res/projects/black-hole-vfx-unity/19.jpg
-    - /res/projects/black-hole-vfx-unity/18.jpg
-    - /res/projects/black-hole-vfx-unity/17.jpg
-    - /res/projects/black-hole-vfx-unity/16.jpg
-    - /res/projects/black-hole-vfx-unity/15.jpg
-    - /res/projects/black-hole-vfx-unity/10.jpg
-    - /res/projects/black-hole-vfx-unity/9.jpg
-    - /res/projects/black-hole-vfx-unity/8.jpg
-    - /res/projects/black-hole-vfx-unity/7.jpg
-    - /res/projects/black-hole-vfx-unity/6.jpg
-    - /res/projects/black-hole-vfx-unity/5.jpg
-    - /res/projects/black-hole-vfx-unity/4.jpg
-    - /res/projects/black-hole-vfx-unity/3.jpg
-    - /res/projects/black-hole-vfx-unity/2.jpg
-    - /res/projects/black-hole-vfx-unity/1.jpg
 title: Black Hole VFX
 subtitle: Implemented with Shader Graph, Shuriken Particle System and VFX Graph for the URP in Unity
 tags:
@@ -42,6 +20,8 @@ type: project
 author: z4gon
 summary: A blackhole visual effect implemented with VFX Graph in Unity.
 ---
+
+::youtube[-5LGCh8JF5g]
 
 ## Overview
 
@@ -60,11 +40,11 @@ Implemented with Shader Graph, Shuriken Particle System and VFX Graph for the UR
 
 ## Final Versions
 
-::video[/res/projects/black-hole-vfx-unity/1.mp4]{align="left" size="medium"}
-::video[/res/projects/black-hole-vfx-unity/2.mp4]{align="right" size="medium"}
+::video[/res/projects/black-hole-vfx-unity/final-result.mp4]{caption="Final result" align="left" size="medium"}
+::video[/res/projects/black-hole-vfx-unity/final-result-2.mp4]{caption="Final result" align="right" size="medium"}
 ::clear
 
-::image[/res/projects/black-hole-vfx-unity/21.jpg]{size="large"}
+::image[/res/projects/black-hole-vfx-unity/final-result.jpg]{size="large" caption="Final result"}
 
 <br/>
 
@@ -81,8 +61,9 @@ Implemented with Shader Graph, Shuriken Particle System and VFX Graph for the UR
 - Make sure the **Camera** is using an **Opaque Color Texture**, it can also need to be configured in the **Scriptable Render Pipeline Asset**.
 - This makes the **Camera** to write the current **Color Buffer** into a texture that can later be accessed by the Shaders.
 
-::image[/res/projects/black-hole-vfx-unity/1.jpg]
-::image[/res/projects/black-hole-vfx-unity/2.jpg]
+::image[/res/projects/black-hole-vfx-unity/camera-opaque-texture.jpg]{caption="Camera Opaque Texture set to Use Pipeline Settings" align="left" size="medium"}
+::image[/res/projects/black-hole-vfx-unity/urp-asset-opaque-texture.jpg]{caption="URP Asset with Opaque Texture enabled" align="right" size="medium"}
+::clear
 
 - Use the **Screen Color** to access the **Color Buffer** of the **Camera**, similar to what **Grab Pass** would do in a custom shader using **Shader Lab**.
 - Use the **Screen Position** to sample this texture and obtain the corresponding color pixel in it.
@@ -93,31 +74,31 @@ Implemented with Shader Graph, Shuriken Particle System and VFX Graph for the UR
 - **Multiply** the Noise texture by a **Mask Texture**, to restrain the distortion to a circular shape (or any other desired shape).
 - **Add** this **Noise** to the **Screen Position**, to displace and distort the **Screen Color**.
 
-::image[/res/projects/black-hole-vfx-unity/3.jpg]
-::image[/res/projects/black-hole-vfx-unity/4.jpg]
+::image[/res/projects/black-hole-vfx-unity/noise-distortion-graph.jpg]{caption="Noise distortion graph with Mask, Power and Scene Color nodes"}
+::image[/res/projects/black-hole-vfx-unity/noise-distortion-scene.jpg]{caption="Noise distortion applied to the scene"}
 
 - Use a **Twirl** Node to distort the UV coordinates used to generate the Noise Texture.
 
-::image[/res/projects/black-hole-vfx-unity/5.jpg]
+::image[/res/projects/black-hole-vfx-unity/twirl-node-graph.jpg]{caption="Twirl node distorting the noise UVs"}
 
 - Use a **Rotation** Node to rotate the Twirl transformation of the UVs.
 - Use the **Time** multiplied by a **Velocity** parameter to animate the Twirl distortion over time.
 
-::image[/res/projects/black-hole-vfx-unity/6.jpg]
+::image[/res/projects/black-hole-vfx-unity/twirl-rotation-graph.jpg]{caption="Rotation node animated with Time and Velocity"}
 
 ### Fresnel Sphere
 
 - Create a simple **Fresnel** effect and parametrize the **power**.
 - Parametrize the **color** in **HDR** mode, so we can set intensity and generate a **Glow** effect with the **Bloom** post processing.
 
-::image[/res/projects/black-hole-vfx-unity/7.jpg]
-::image[/res/projects/black-hole-vfx-unity/8.jpg]
+::image[/res/projects/black-hole-vfx-unity/fresnel-graph.jpg]{caption="Fresnel effect graph with HDR Fresnel color"}
+::image[/res/projects/black-hole-vfx-unity/fresnel-core-scene.jpg]{caption="Fresnel core sphere in the scene"}
 
 ### Twirl Texture
 
 - Draw two lines with glow effect, and use the **twirl filter** in **Affinity** **Photo** to distort them.
 
-::image[/res/projects/black-hole-vfx-unity/9.jpg]
+::image[/res/projects/black-hole-vfx-unity/twirl-texture.jpg]{caption="Twirl texture created in Affinity Photo"}
 
 ### Twirl Particle System
 
@@ -129,46 +110,47 @@ Implemented with Shader Graph, Shuriken Particle System and VFX Graph for the UR
 - Make the particles **rotate** with **Rotation over Lifetime**.
 - Make the particles spawn with random rotation and size, between two given numbers.
 
-::image[/res/projects/black-hole-vfx-unity/10.jpg]
+::image[/res/projects/black-hole-vfx-unity/twirl-particle-system.jpg]{caption="Twirl particle system setup"}
 
 ### Rotating Particles VFX Graph
 
 - Install the **Visual Effects Graph** package.
 
-::image[/res/projects/black-hole-vfx-unity/11.jpg]
+::image[/res/projects/black-hole-vfx-unity/vfx-graph-package.jpg]{caption="Visual Effect Graph package installed"}
 
 - Increase the total **capacity** and **spawn rate** of the VFX.
 - Set an **initial size** randomly between two values.
 
-::image[/res/projects/black-hole-vfx-unity/12.jpg]
-::image[/res/projects/black-hole-vfx-unity/13.jpg]
+::image[/res/projects/black-hole-vfx-unity/vfx-spawn-rate-and-capacity.jpg]{caption="Spawn rate and particle capacity" align="left" size="medium"}
+::image[/res/projects/black-hole-vfx-unity/vfx-initial-lifetime-and-size.jpg]{caption="Initial lifetime and size ranges" align="right" size="medium"}
+::clear
 
 - Configure the **ouput particle quad** renderer to use the **default particle texture**.
 - Make the **blend** mode **additive**.
 - Set the **color over life** to **fade in** and **out**.
 
-::image[/res/projects/black-hole-vfx-unity/14.jpg]
+::image[/res/projects/black-hole-vfx-unity/vfx-output-particle-quad.jpg]{caption="Output Particle Quad with additive blend and color over life"}
 
 - Set the **size over life** for particles in the update particle section.
 
-::image[/res/projects/black-hole-vfx-unity/15.jpg]
+::image[/res/projects/black-hole-vfx-unity/vfx-size-over-life.jpg]{caption="Size over life in the Update Particle context"}
 
 - Initialize the **position** of the particles in a sphere shape.
 
-::image[/res/projects/black-hole-vfx-unity/16.jpg]
+::image[/res/projects/black-hole-vfx-unity/vfx-sphere-position.jpg]{caption="Particles initialized in a sphere shape"}
 
 - Make the particles **conform to a sphere**, to simulate the attraction of the black hole gravity.
 
-::image[/res/projects/black-hole-vfx-unity/17.jpg]
+::image[/res/projects/black-hole-vfx-unity/vfx-conform-to-sphere.jpg]{caption="Conform to Sphere in the Update Particle context"}
 
 - Make the particles initialize in a **disc shape**, by setting the position again, using the current position for X and Z axises, but setting Y to a random range.
 
-::image[/res/projects/black-hole-vfx-unity/18.jpg]
+::image[/res/projects/black-hole-vfx-unity/vfx-disc-position.jpg]{caption="Particle position set to a disc shape"}
 
 - **Rotate** the particles along the Y axis during update.
 
-::image[/res/projects/black-hole-vfx-unity/19.jpg]
+::image[/res/projects/black-hole-vfx-unity/vfx-rotate-y-axis.jpg]{caption="Rotate 3D along the Y axis"}
 
 - Set the **intensity** of the **HDR** color of the particles, to generate **Glow** through the **Bloom** post processing effect.
 
-::image[/res/projects/black-hole-vfx-unity/20.jpg]
+::image[/res/projects/black-hole-vfx-unity/vfx-hdr-color.jpg]{caption="HDR color intensity for the particles"}
