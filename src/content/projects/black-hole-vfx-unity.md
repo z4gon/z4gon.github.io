@@ -40,11 +40,11 @@ Implemented with Shader Graph, Shuriken Particle System and VFX Graph for the UR
 
 ## Final Versions
 
-::video[/res/projects/black-hole-vfx-unity/final-result.mp4]{caption="Final result" align="left" size="medium"}
-::video[/res/projects/black-hole-vfx-unity/final-result-2.mp4]{caption="Final result" align="right" size="medium"}
+::video[/res/projects/black-hole-vfx-unity/black-hole-fixed-camera.mp4]{caption="Black hole rotating, fixed camera" align="left" size="medium"}
+::video[/res/projects/black-hole-vfx-unity/black-hole-orbiting-camera.mp4]{caption="Black hole rotating, orbiting camera" align="right" size="medium"}
 ::clear
 
-::image[/res/projects/black-hole-vfx-unity/final-result.jpg]{size="large" caption="Final result"}
+::image[/res/projects/black-hole-vfx-unity/black-hole-finished.jpg]{size="large" caption="Finished black hole"}
 
 <br/>
 
