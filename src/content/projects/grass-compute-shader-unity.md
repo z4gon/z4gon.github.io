@@ -52,7 +52,7 @@ Written in HLSL for **Unity 2021.3.10f1**
 
 - Create a **Mesh** procedurally, to render the grass blades.
 
-::image[/res/projects/grass-compute-shader-unity/blade.jpg]
+::image[/res/projects/grass-compute-shader-unity/blade.jpg]{caption="Procedural grass blade mesh"}
 
 ```cs
 public static Mesh GetGrassBladeMesh()
