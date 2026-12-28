@@ -24,6 +24,8 @@
   }
 
   figure {
+    // full content width by default
+    width: 100%;
     margin: 1.5em 0;
 
     // image link emitted by the ::image directive (class is unhashed)
@@ -35,12 +37,15 @@
     img,
     video {
       display: block;
+      width: 100%;
+      // unsized figures take the full width, so don't cap their height
+      max-height: none;
       // no vertical margin: the global img rule already applies one, which
       // would double the figure's own spacing
       margin: 0 auto;
     }
 
-    // sized figures: width-driven and centered by default
+    // sized figures: narrower and centered by default
     // (classes come from the ::image/::video directives, so they must stay unhashed)
     &:global(.media-small) {
       width: 22%;
@@ -63,17 +68,11 @@
 
     &:global(.media-small),
     &:global(.media-medium),
-    &:global(.media-large),
-    &:global(.media-full) {
+    &:global(.media-large) {
       img,
       video {
-        width: 100%;
+        max-height: 480px;
       }
-    }
-
-    &:global(.media-full) img,
-    &:global(.media-full) video {
-      max-height: none;
     }
 
     // floated figures: text wraps around them

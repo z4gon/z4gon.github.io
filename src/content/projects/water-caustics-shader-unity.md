@@ -37,9 +37,9 @@ Water Caustics Shader implemented with Shader Graph in **Unity 2021.3.10f1**
 
 ## Final Version
 
-::image[/res/projects/water-caustics-shader-unity/0.jpg]{size="large" caption="Water caustics on the pool scene"}
+::image[/res/projects/water-caustics-shader-unity/0.jpg]{caption="Water caustics on the pool scene"}
 
-::video[/res/projects/water-caustics-shader-unity/1.mp4]{size="large" caption="Water caustics in motion"}
+::video[/res/projects/water-caustics-shader-unity/1.mp4]{caption="Water caustics in motion"}
 
 ## Scene Setup
 
@@ -192,9 +192,9 @@ void TriplanarProjection_float(
 
 - The end result simulates the caustics of the water surface, but a much lower computational cost.
 
-::image[/res/projects/water-caustics-shader-unity/2.jpg]{size="large" caption="Caustics end result"}
+::image[/res/projects/water-caustics-shader-unity/2.jpg]{caption="Caustics end result"}
 
-::video[/res/projects/water-caustics-shader-unity/7.mp4]{size="large" caption="Caustics over a black material color"}
+::video[/res/projects/water-caustics-shader-unity/7.mp4]{caption="Caustics over a black material color"}
 
 ### Additive Caustics
 
