@@ -192,9 +192,9 @@ void TriplanarProjection_float(
 
 - The end result simulates the caustics of the water surface, but a much lower computational cost.
 
-::image[/res/projects/water-caustics-shader-unity/2.jpg]{caption="Caustics end result"}
+::image[/res/projects/water-caustics-shader-unity/2.jpg]{size="large" caption="Caustics end result"}
 
-::video[/res/projects/water-caustics-shader-unity/7.mp4]{caption="Caustics over a black material color"}
+::video[/res/projects/water-caustics-shader-unity/7.mp4]{size="large" caption="Caustics over a black material color"}
 
 ### Additive Caustics
 
