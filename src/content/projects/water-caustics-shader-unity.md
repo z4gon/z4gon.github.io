@@ -163,11 +163,15 @@ void TriplanarProjection_float(
 
 ::image[/res/projects/water-caustics-shader-unity/caustics-tiling.jpg]{caption="Caustics tiling and speed"}
 
+::video[/res/projects/water-caustics-shader-unity/caustics-scale.mp4]{caption="Caustics scale"}
+
 ### Caustics Texture Rotation
 
 - Make one of the Caustic Textures **rotated** by the amount determined by **Caustic Texture Rotation**.
 
 ::image[/res/projects/water-caustics-shader-unity/texture-rotation.jpg]{caption="Caustics texture rotation"}
+
+::video[/res/projects/water-caustics-shader-unity/caustics-rotation.mp4]{caption="Caustics rotation"}
 
 ### Caustics Distortion
 
@@ -180,9 +184,7 @@ void TriplanarProjection_float(
 
 ::video[/res/projects/water-caustics-shader-unity/distortion-parameters.mp4]{caption="Changing the caustics distortion parameters"}
 
-::video[/res/projects/water-caustics-shader-unity/caustics-rotation.mp4]{caption="Caustics rotation"}
-
-::video[/res/projects/water-caustics-shader-unity/caustics-scale.mp4]{caption="Caustics scale"}
+::video[/res/projects/water-caustics-shader-unity/caustics-brightness.mp4]{caption="Caustics Brightness"}
 
 ### Caustics Distorted Triplanar
 
@@ -219,8 +221,6 @@ void TriplanarProjection_float(
 #### Oclussion Screenshots
 
 - Using different angles of light.
-
-::video[/res/projects/water-caustics-shader-unity/caustics-brightness.mp4]{caption="Changing the caustics brightness parameter"}
 
 ::video[/res/projects/water-caustics-shader-unity/moving-light.mp4]{caption="Moving the light source moves the shadows, and caustics only show on non-shadow areas"}
 
