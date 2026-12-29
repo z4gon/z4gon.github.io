@@ -204,7 +204,7 @@ void TriplanarProjection_float(
 
 ::image[/res/projects/water-caustics-shader-unity/additive-caustics.jpg]{caption="Additive caustics"}
 
-::video[/res/projects/water-caustics-shader-unity/caustics-color.mp4]{caption="Changing the caustics color"}
+::video[/res/projects/water-caustics-shader-unity/additive-caustics.mp4]{caption="Additive caustics"}
 
 ### Oclussion
 
