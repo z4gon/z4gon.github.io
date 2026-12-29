@@ -180,7 +180,7 @@ void TriplanarProjection_float(
 
 ::video[/res/projects/water-caustics-shader-unity/distortion-parameters.mp4]{caption="Changing the caustics distortion parameters"}
 
-::video[/res/projects/water-caustics-shader-unity/caustics-over-black.mp4]{caption="Caustics over a black material color"}
+::video[/res/projects/water-caustics-shader-unity/caustics-rotation.mp4]{caption="Caustics rotation"}
 
 ### Caustics Distorted Triplanar
 
