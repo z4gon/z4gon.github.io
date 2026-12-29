@@ -182,6 +182,8 @@ void TriplanarProjection_float(
 
 ::video[/res/projects/water-caustics-shader-unity/caustics-rotation.mp4]{caption="Caustics rotation"}
 
+::video[/res/projects/water-caustics-shader-unity/caustics-scale.mp4]{caption="Caustics scale"}
+
 ### Caustics Distorted Triplanar
 
 - Use the **distorted** **World Position** of the vertices as input to **sample** the **Triplanar Projection**.
@@ -201,8 +203,6 @@ void TriplanarProjection_float(
 - **Add** the **caustics color** to a **primary Texture**, to **overlay** on top of whatever color the object has.
 
 ::image[/res/projects/water-caustics-shader-unity/additive-caustics.jpg]{caption="Additive caustics"}
-
-::video[/res/projects/water-caustics-shader-unity/additive-caustics.mp4]{caption="Additive caustics"}
 
 ::video[/res/projects/water-caustics-shader-unity/caustics-color.mp4]{caption="Changing the caustics color"}
 
