@@ -37,16 +37,16 @@ Water Caustics Shader implemented with Shader Graph in **Unity 2021.3.10f1**
 
 ## Final Version
 
-::image[/res/projects/water-caustics-shader-unity/0.jpg]{caption="Water caustics on the pool scene"}
+::image[/res/projects/water-caustics-shader-unity/final-result.jpg]{caption="Water caustics on the pool scene"}
 
-::video[/res/projects/water-caustics-shader-unity/1.mp4]{caption="Water caustics in motion"}
+::video[/res/projects/water-caustics-shader-unity/final-result.mp4]{caption="Water caustics in motion"}
 
 ## Scene Setup
 
 - Built a basic pool and put some primitive objects inside.
 - Used the stlylized skybox to make the scene look more polished.
 
-::image[/res/projects/water-caustics-shader-unity/1.jpg]{caption="Scene setup"}
+::image[/res/projects/water-caustics-shader-unity/scene-setup.jpg]{caption="Scene setup"}
 
 ## HLSL
 
@@ -161,13 +161,13 @@ void TriplanarProjection_float(
 - Define a **Custom Function** **Node** using the **Triplanar Projection** we defined in **HLSL**.
 - Set a **Caustics Texture**, a **Tiling** and a **Speed** for the **Offset** of the **UVs**.
 
-::image[/res/projects/water-caustics-shader-unity/4.jpg]{caption="Caustics tiling and speed"}
+::image[/res/projects/water-caustics-shader-unity/caustics-tiling.jpg]{caption="Caustics tiling and speed"}
 
 ### Caustics Texture Rotation
 
 - Make one of the Caustic Textures **rotated** by the amount determined by **Caustic Texture Rotation**.
 
-::image[/res/projects/water-caustics-shader-unity/5.jpg]{caption="Caustics texture rotation"}
+::image[/res/projects/water-caustics-shader-unity/texture-rotation.jpg]{caption="Caustics texture rotation"}
 
 ### Caustics Distortion
 
@@ -176,35 +176,35 @@ void TriplanarProjection_float(
 
 - Use **Caustics Distortion Scale** to control the scale of the noise.
 
-::image[/res/projects/water-caustics-shader-unity/6.jpg]{caption="Caustics distortion"}
+::image[/res/projects/water-caustics-shader-unity/caustics-distortion.jpg]{caption="Caustics distortion"}
 
-::video[/res/projects/water-caustics-shader-unity/5.mp4]{caption="Caustics distortion"}
+::video[/res/projects/water-caustics-shader-unity/caustics-distortion.mp4]{caption="Caustics distortion"}
 
-::video[/res/projects/water-caustics-shader-unity/9.mp4]{caption="Changing the caustics distortion parameters"}
+::video[/res/projects/water-caustics-shader-unity/distortion-parameters.mp4]{caption="Changing the caustics distortion parameters"}
 
 ### Caustics Distorted Triplanar
 
 - Use the **distorted** **World Position** of the vertices as input to **sample** the **Triplanar Projection**.
 
-::image[/res/projects/water-caustics-shader-unity/7.jpg]{caption="Caustics distorted triplanar"}
+::image[/res/projects/water-caustics-shader-unity/distorted-triplanar.jpg]{caption="Caustics distorted triplanar"}
 
 ### Caustics End Result
 
 - The end result simulates the caustics of the water surface, but a much lower computational cost.
 
-::image[/res/projects/water-caustics-shader-unity/2.jpg]{caption="Caustics end result"}
+::image[/res/projects/water-caustics-shader-unity/caustics-over-black.jpg]{caption="Caustics end result"}
 
-::video[/res/projects/water-caustics-shader-unity/7.mp4]{caption="Caustics over a black material color"}
+::video[/res/projects/water-caustics-shader-unity/caustics-over-black.mp4]{caption="Caustics over a black material color"}
 
 ### Additive Caustics
 
 - **Add** the **caustics color** to a **primary Texture**, to **overlay** on top of whatever color the object has.
 
-::image[/res/projects/water-caustics-shader-unity/3.jpg]{caption="Additive caustics"}
+::image[/res/projects/water-caustics-shader-unity/additive-caustics.jpg]{caption="Additive caustics"}
 
-::video[/res/projects/water-caustics-shader-unity/6.mp4]{caption="Additive caustics"}
+::video[/res/projects/water-caustics-shader-unity/additive-caustics.mp4]{caption="Additive caustics"}
 
-::video[/res/projects/water-caustics-shader-unity/4.mp4]{caption="Changing the caustics color"}
+::video[/res/projects/water-caustics-shader-unity/caustics-color.mp4]{caption="Changing the caustics color"}
 
 ### Oclussion
 
@@ -214,37 +214,37 @@ void TriplanarProjection_float(
 - Multiply the **Distance** and **Shadow Attenuations** by the **Color** of the light.
 - Multiply everything together to calculate a **colorized oclussion mask** for the **caustics**.
 
-::image[/res/projects/water-caustics-shader-unity/11.jpg]{caption="Oclussion graph"}
+::image[/res/projects/water-caustics-shader-unity/occlusion-graph.jpg]{caption="Oclussion graph"}
 
 #### Oclussion Screenshots
 
 - Using different angles of light.
 
-::video[/res/projects/water-caustics-shader-unity/8.mp4]{caption="Changing the caustics brightness parameter"}
+::video[/res/projects/water-caustics-shader-unity/caustics-brightness.mp4]{caption="Changing the caustics brightness parameter"}
 
-::video[/res/projects/water-caustics-shader-unity/2.mp4]{caption="Moving the light source moves the shadows, and caustics only show on non-shadow areas"}
+::video[/res/projects/water-caustics-shader-unity/moving-light.mp4]{caption="Moving the light source moves the shadows, and caustics only show on non-shadow areas"}
 
-::video[/res/projects/water-caustics-shader-unity/3.mp4]{caption="Moving an object inside the water changes where caustics show"}
+::video[/res/projects/water-caustics-shader-unity/moving-object.mp4]{caption="Moving an object inside the water changes where caustics show"}
 
-::image[/res/projects/water-caustics-shader-unity/8.jpg]{caption="Oclussion screenshot"}
-::image[/res/projects/water-caustics-shader-unity/9.jpg]{caption="Oclussion screenshot"}
-::image[/res/projects/water-caustics-shader-unity/10.jpg]{caption="Oclussion screenshot"}
+::image[/res/projects/water-caustics-shader-unity/occlusion-1.jpg]{caption="Oclussion screenshot"}
+::image[/res/projects/water-caustics-shader-unity/occlusion-2.jpg]{caption="Oclussion screenshot"}
+::image[/res/projects/water-caustics-shader-unity/occlusion-3.jpg]{caption="Oclussion screenshot"}
 
 ### Global Illumination
 
 - Use the **Baked GI Node** to access the **Ambient/Global Illumination** from the Scene.
 - Multiply it by the **Albedo** color coming from the **Main Texture**.
 
-::image[/res/projects/water-caustics-shader-unity/12.jpg]{caption="Global illumination"}
+::image[/res/projects/water-caustics-shader-unity/global-illumination.jpg]{caption="Global illumination"}
 
-::video[/res/projects/water-caustics-shader-unity/10.mp4]{caption="Global illumination"}
+::video[/res/projects/water-caustics-shader-unity/global-illumination.mp4]{caption="Global illumination"}
 
 ### Complete Graph
 
 - Multiply the **Oclussion** by the **Caustics** to mask it out.
 - Multiply the **Ocluded Caustics** by the **Albedo + Global Illumination**.
 
-::image[/res/projects/water-caustics-shader-unity/13.jpg]{caption="Complete graph"}
+::image[/res/projects/water-caustics-shader-unity/complete-graph.jpg]{caption="Complete graph"}
 
 ## References
 
