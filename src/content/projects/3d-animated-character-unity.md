@@ -47,9 +47,9 @@ Modelled, Textured and Animated in Blender, later setup in **Unity 2021.3.10f1**
 
 ## Final Version
 
-::image[/res/projects/3d-animated-character-unity/34-final-result.jpg]
+::image[/res/projects/3d-animated-character-unity/34-final-result.jpg]{caption="Final result"}
 
-::video[/res/projects/3d-animated-character-unity/samus.mp4]
+::video[/res/projects/3d-animated-character-unity/samus.mp4]{caption="Final result in motion"}
 
 ## Implementation
 
@@ -57,60 +57,60 @@ Modelled, Textured and Animated in Blender, later setup in **Unity 2021.3.10f1**
 
 - Design the character in a design software like Affinity.
 
-::image[/res/projects/3d-animated-character-unity/1-concept-art-design.jpg]
+::image[/res/projects/3d-animated-character-unity/1-concept-art-design.jpg]{caption="Designing the character in Affinity Photo"}
 
 - Model a low poly version.
 
-::image[/res/projects/3d-animated-character-unity/2-low-poly-blockout.jpg]
+::image[/res/projects/3d-animated-character-unity/2-low-poly-blockout.jpg]{caption="Low poly blockout with the concept art as reference"}
 
-::image[/res/projects/3d-animated-character-unity/3-low-poly-model.jpg]
+::image[/res/projects/3d-animated-character-unity/3-low-poly-model.jpg]{caption="Low poly model"}
 
 - Subdivide and add more details, to generate a high resolution version.
 
-::image[/res/projects/3d-animated-character-unity/4-high-poly-subdivision.jpg]
+::image[/res/projects/3d-animated-character-unity/4-high-poly-subdivision.jpg]{caption="High poly subdivision"}
 
 - UV Map the high resolution version using Seams.
 
-::image[/res/projects/3d-animated-character-unity/5-uv-mapping-seams.jpg]
+::image[/res/projects/3d-animated-character-unity/5-uv-mapping-seams.jpg]{caption="UV mapping with seams"}
 
 - Decimate to get a low poly again, with aligned UVs.
 
-::image[/res/projects/3d-animated-character-unity/6-decimated-low-poly-uvs.jpg]
+::image[/res/projects/3d-animated-character-unity/6-decimated-low-poly-uvs.jpg]{caption="Decimated low poly with aligned UVs"}
 
 - Use Subdivision Catmul-Clark to get an Ultra HD to bake normals.
 
-::image[/res/projects/3d-animated-character-unity/7-ultra-hd-subdivision.jpg]
+::image[/res/projects/3d-animated-character-unity/7-ultra-hd-subdivision.jpg]{caption="Ultra HD subdivision for normal baking"}
 
 ### Normal Mapping
 
 - Set Smooth Shading to both the low poly and high poly models.
 - Modify the models as needed to minimize meshes being too close together (like shoulders).
 
-::image[/res/projects/3d-animated-character-unity/8-smooth-shading-setup.jpg]
+::image[/res/projects/3d-animated-character-unity/8-smooth-shading-setup.jpg]{caption="Smooth shading setup"}
 
 - Be sure both models are superposed, bake the normals making sure the extrusion is set to minimum, and the max ray distance is 0.
 
-::image[/res/projects/3d-animated-character-unity/9-normal-map-bake.jpg]
+::image[/res/projects/3d-animated-character-unity/9-normal-map-bake.jpg]{caption="Baking the normal map"}
 
 ### Texturing
 
 - Texture the low poly model while using the normal map.
 
-::image[/res/projects/3d-animated-character-unity/10-texturing-with-normal-map.jpg]
+::image[/res/projects/3d-animated-character-unity/10-texturing-with-normal-map.jpg]{caption="Texturing the low poly model with the normal map"}
 
 ### Importing model into Unity
 
 - Import in Unity as FBX, without calculating smoothness for normals, just import the normals interpolation from the fbx.
 
-::image[/res/projects/3d-animated-character-unity/11-unity-fbx-import.jpg]
+::image[/res/projects/3d-animated-character-unity/11-unity-fbx-import.jpg]{caption="Importing the FBX into Unity"}
 
 - Setup a scene with a skybox and tweak the lighting to emulate the looks from Blender.
 
-::image[/res/projects/3d-animated-character-unity/12-unity-scene-lighting.jpg]
+::image[/res/projects/3d-animated-character-unity/12-unity-scene-lighting.jpg]{caption="Unity scene with skybox and lighting"}
 
 - Setup an emissive texture for the glowing parts of the suit.
 
-::image[/res/projects/3d-animated-character-unity/13-emissive-texture.jpg]
+::image[/res/projects/3d-animated-character-unity/13-emissive-texture.jpg]{caption="Emissive texture for the glowing parts"}
 
 ### Rigging
 
@@ -121,22 +121,22 @@ Modelled, Textured and Animated in Blender, later setup in **Unity 2021.3.10f1**
 - Name bones `Leg.L` to be able to use `Symmetrize` to obtain a mirrored `Leg.R` across the X axis.
 - Turn on `X Axis Mirror` to be able to work with both sides of the bones at the same time.
 
-::image[/res/projects/3d-animated-character-unity/14-armature-bones.jpg]
+::image[/res/projects/3d-animated-character-unity/14-armature-bones.jpg]{caption="Armature bones with X Axis Mirror"}
 
-::image[/res/projects/3d-animated-character-unity/15-finger-bones.jpg]
+::image[/res/projects/3d-animated-character-unity/15-finger-bones.jpg]{caption="Finger bones"}
 
 - Use the Weight Paint tool to define the influence of the bones on the vertices.
 
-::image[/res/projects/3d-animated-character-unity/16-weight-paint.jpg]
+::image[/res/projects/3d-animated-character-unity/16-weight-paint.jpg]{caption="Weight painting"}
 
 - Ensure all vertex groups are correctly delimited, to avoid unwanted weird movements.
 - Make all vertices belong to at least one vertex group, otherwise they will ignore the armature movement.
 
-::image[/res/projects/3d-animated-character-unity/17-vertex-groups.jpg]
+::image[/res/projects/3d-animated-character-unity/17-vertex-groups.jpg]{caption="Vertex groups"}
 
 - Separate the shoulders bones for better control of the animation.
 
-::image[/res/projects/3d-animated-character-unity/18-shoulder-bones.jpg]
+::image[/res/projects/3d-animated-character-unity/18-shoulder-bones.jpg]{caption="Separate shoulder bones"}
 
 ### Inverse Kinematics
 
@@ -144,7 +144,7 @@ Modelled, Textured and Animated in Blender, later setup in **Unity 2021.3.10f1**
 - Add the bone constraint for inverse kinematics, pointing to these bones.
 - Use IK for simplifying the complex movements in the animations.
 
-::image[/res/projects/3d-animated-character-unity/20-inverse-kinematics.jpg]
+::image[/res/projects/3d-animated-character-unity/20-inverse-kinematics.jpg]{caption="Inverse kinematics setup"}
 
 ### Animation
 
@@ -152,37 +152,37 @@ Modelled, Textured and Animated in Blender, later setup in **Unity 2021.3.10f1**
 - Use the record function to record new movements for the bones.
 - The graph editor allows to control the easing of the animation.
 
-::image[/res/projects/3d-animated-character-unity/19-animation-keyframes.jpg]
+::image[/res/projects/3d-animated-character-unity/19-animation-keyframes.jpg]{caption="Keyframes in the graph editor"}
 
 #### Idle Animation
 
 - A slow animation showing the character while idle, it includes a weigh shift between the legs, and the head looking towards the distance.
 
-::image[/res/projects/3d-animated-character-unity/21-idle-animation.jpg]
+::image[/res/projects/3d-animated-character-unity/21-idle-animation.jpg]{caption="Idle animation"}
 
 #### Walking Animation
 
 - A full walking cycle, with torso movement included.
 
-::image[/res/projects/3d-animated-character-unity/24-walking-animation.jpg]
+::image[/res/projects/3d-animated-character-unity/24-walking-animation.jpg]{caption="Walking animation"}
 
 #### Running Animation
 
 - A full running cycle, with torso movement included.
 
-::image[/res/projects/3d-animated-character-unity/25-running-animation.jpg]
+::image[/res/projects/3d-animated-character-unity/25-running-animation.jpg]{caption="Running animation"}
 
 #### Fight Combo Animation
 
 - A full martial arts combo with fist punches, uppercut, and leg movements.
 
-::image[/res/projects/3d-animated-character-unity/26-fight-combo-animation.jpg]
+::image[/res/projects/3d-animated-character-unity/26-fight-combo-animation.jpg]{caption="Fight combo animation"}
 
 #### Level Up Animation
 
 - Levitation animation for level ups.
 
-::image[/res/projects/3d-animated-character-unity/35-level-up-animation.jpg]
+::image[/res/projects/3d-animated-character-unity/35-level-up-animation.jpg]{caption="Level up animation"}
 
 #### Fighting Stance Animation
 
@@ -190,7 +190,7 @@ Modelled, Textured and Animated in Blender, later setup in **Unity 2021.3.10f1**
 - After finishing an attack, if a certain amount of time passes without performing any other attack, the character will transition to the idle animation.
 - Walking and running also trigger this fighting stance state.
 
-::image[/res/projects/3d-animated-character-unity/27-fighting-stance-animation.jpg]
+::image[/res/projects/3d-animated-character-unity/27-fighting-stance-animation.jpg]{caption="Fighting stance animation"}
 
 ### Importing Animations into Unity
 
@@ -198,34 +198,34 @@ Modelled, Textured and Animated in Blender, later setup in **Unity 2021.3.10f1**
 - In Unity, go to the Animations Tab and cut out the animations needed.
 - Setup an animatior controller to apply the animation.
 
-::image[/res/projects/3d-animated-character-unity/23-unity-animation-clips.jpg]
+::image[/res/projects/3d-animated-character-unity/23-unity-animation-clips.jpg]{caption="Cutting out the animation clips in Unity"}
 
-::image[/res/projects/3d-animated-character-unity/28-animator-controller.jpg]
+::image[/res/projects/3d-animated-character-unity/28-animator-controller.jpg]{caption="Animator controller"}
 
 - Setup animation events.
 
-::image[/res/projects/3d-animated-character-unity/29-animation-events.jpg]
+::image[/res/projects/3d-animated-character-unity/29-animation-events.jpg]{caption="Animation events"}
 
 ### 3rd Person Character Controller
 
 - Use the Third Person Character controller asset.
 
-::image[/res/projects/3d-animated-character-unity/30-third-person-controller.jpg]
+::image[/res/projects/3d-animated-character-unity/30-third-person-controller.jpg]{caption="Third Person Character Controller"}
 
 #### Input System
 
 - Expand the input asset to allow melee attacks.
 
-::image[/res/projects/3d-animated-character-unity/31-input-system.jpg]
+::image[/res/projects/3d-animated-character-unity/31-input-system.jpg]{caption="Input System with melee attacks"}
 
 #### Animator Controller
 
 - Expand the animator controller to include the melee attacks and chained attacks.
 - Use a blend tree for the idle, walk and run animations.
 
-::image[/res/projects/3d-animated-character-unity/32-animator-controller-attacks.jpg]
+::image[/res/projects/3d-animated-character-unity/32-animator-controller-attacks.jpg]{caption="Animator controller with melee attacks"}
 
-::image[/res/projects/3d-animated-character-unity/33-blend-tree.jpg]
+::image[/res/projects/3d-animated-character-unity/33-blend-tree.jpg]{caption="Blend tree for idle, walk and run"}
 
 ## References
 
