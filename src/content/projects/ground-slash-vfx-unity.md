@@ -5,23 +5,6 @@ thumbnail:
   imageUrl: /res/projects/ground-slash-vfx-unity/thumbnail.gif
   videoUrl: /res/projects/ground-slash-vfx-unity/thumbnail.mp4
 metaImageUrl: /res/projects/ground-slash-vfx-unity/thumbnail.gif
-carousel:
-  imagesUrls: []
-  videosUrls:
-    - /res/projects/ground-slash-vfx-unity/final.mp4
-    - /res/projects/ground-slash-vfx-unity/13-finished.mp4
-    - /res/projects/ground-slash-vfx-unity/12-spawn-debris-gravity.mp4
-    - /res/projects/ground-slash-vfx-unity/11-debris-cell-fracture.mp4
-    - /res/projects/ground-slash-vfx-unity/10-ground-shooter-script.mp4
-    - /res/projects/ground-slash-vfx-unity/9-first-person-character-controller.mp4
-    - /res/projects/ground-slash-vfx-unity/8-decals.mp4
-    - /res/projects/ground-slash-vfx-unity/7-spawn-trail.mp4
-    - /res/projects/ground-slash-vfx-unity/6-spawn-over-distance.mp4
-    - /res/projects/ground-slash-vfx-unity/5-gradient-fade.mp4
-    - /res/projects/ground-slash-vfx-unity/4-mesh-output.mp4
-    - /res/projects/ground-slash-vfx-unity/3-slash-model.mp4
-    - /res/projects/ground-slash-vfx-unity/2-uv-maps.mp4
-    - /res/projects/ground-slash-vfx-unity/1-model-uv-map.mp4
 title: Ground Slash VFX
 subtitle: With VFX Graph in Unity for URP
 tags:
@@ -68,7 +51,7 @@ A ground slash attack vfx implemented with a Mesh, decal textures, VFX Graph and
 
 ### VFX Graph for the Slash
 
-::video[/res/projects/ground-slash-vfx-unity/4-mesh-output.mp4]{caption="Finished model"}
+::video[/res/projects/ground-slash-vfx-unity/4-mesh-output.mp4]{caption="Scaling the slash mesh"}
 ::video[/res/projects/ground-slash-vfx-unity/5-gradient-fade.mp4]{caption="Gradient and Fade"}
 
 ## Ground Decals
