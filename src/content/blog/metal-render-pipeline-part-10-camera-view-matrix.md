@@ -18,8 +18,6 @@ gitHubUrl: https://github.com/z4gon/metal-render-pipeline
 
 - [Metal Render Pipeline tutorial series by Rick Twohy](https://www.youtube.com/playlist?list=PLEXt1-oJUa4BVgjZt9tK2MhV_DW7PVDsg)
 
----
-
 ## Camera Component
 
 The **Camera** is implemented as a **component** attached to a **game object**, it reuses the **position** of the **transform** to calculate the **view matrix**.
@@ -92,8 +90,6 @@ public static func getMouseViewportPosition(_ camera: Camera)->float2{
 }
 ```
 
----
-
 ## Scene
 
 The **Scene** now holds a struct with the Scene Constants, which will include the **view matrix** and the **projection matrix** for the **perspective projection**.
@@ -123,8 +119,6 @@ class Scene : Transform {
 }
 ```
 
----
-
 ## Shader
 
 The **Vertex Shader** function will pick up the **Scene Constants** and the **view matrix** off of the buffer.
@@ -153,8 +147,6 @@ vertex FragmentData basic_vertex_shader(
   return OUT;
 }
 ```
-
----
 
 ## Result
 

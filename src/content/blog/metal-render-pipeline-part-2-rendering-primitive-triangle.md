@@ -19,8 +19,6 @@ gitHubUrl: https://github.com/z4gon/metal-render-pipeline
 - [Metal Render Pipeline tutorial series by Rick Twohy](https://www.youtube.com/playlist?list=PLEXt1-oJUa4BVgjZt9tK2MhV_DW7PVDsg)
 - [Metal Shading Language Specification](https://developer.apple.com/metal/Metal-Shading-Language-Specification.pdf)
 
----
-
 ## Vertex Buffer
 
 [Rendering Primitives](https://developer.apple.com/documentation/metal/using_a_render_pipeline_to_render_primitives)
@@ -55,8 +53,6 @@ func createBuffers() {
 }
 ```
 
----
-
 ## Vertex Shader
 
 [Using attributes for arguments](https://metalbyexample.com/vertex-descriptors/)
@@ -75,8 +71,6 @@ vertex float4 basic_vertex_shader(
 }
 ```
 
----
-
 ## Draw Primitives
 
 [MTL PrimitiveType](https://developer.apple.com/documentation/metal/mtlprimitivetype)
@@ -91,8 +85,6 @@ renderCommandEncoder?.setVertexBuffer(vertexBuffer, offset: 0, index: 0)
 // draw a triangle using the vertices in the buffer
 renderCommandEncoder?.drawPrimitives(type: MTLPrimitiveType.triangle, vertexStart: 0, vertexCount: vertices.count)
 ```
-
----
 
 ## Result
 

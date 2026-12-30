@@ -23,8 +23,6 @@ gitHubUrl: https://github.com/z4gon/metal-render-pipeline
 - [Calculating Primitive Visibility Using Depth Testing](https://developer.apple.com/documentation/metal/render_passes/calculating_primitive_visibility_using_depth_testing)
 - [OpenGL - clip space, NDC, and screen space](https://www.youtube.com/watch?v=pThw0S8MR7w)
 
----
-
 ## 3D Perspective Projection Matrix
 
 ### View Frustrum
@@ -72,8 +70,6 @@ mutating func projectPerspective(fieldOfView: Float, aspectRatio: Float, farClip
   self = matrix_multiply(self, result)
 }
 ```
-
----
 
 ## Cube Mesh
 
@@ -126,8 +122,6 @@ class CubeMesh : Mesh{
   }
 }
 ```
-
----
 
 ## Depth Stencil
 
@@ -197,8 +191,6 @@ class GameView: MTKView {
 }
 ```
 
----
-
 ## Mesh Renderer
 
 The mesh renderer will pass the **Depth Stencil State** to the **Render Command Encoder**.
@@ -210,8 +202,6 @@ func doRender(renderCommandEncoder: MTLRenderCommandEncoder) {
   ...
 }
 ```
-
----
 
 ## Camera
 
@@ -254,8 +244,6 @@ class Camera : Component, EarlyUpdatable {
 }
 ```
 
----
-
 ## Scene
 
 The Scene will include the **projection matrix** in its **Scene Constants** that will get passed down to the **GPU**.
@@ -283,8 +271,6 @@ class Scene : Transform {
   }
 }
 ```
-
----
 
 ## Shader
 
@@ -320,8 +306,6 @@ vertex FragmentData basic_vertex_shader(
   return OUT;
 }
 ```
-
----
 
 ## Result
 

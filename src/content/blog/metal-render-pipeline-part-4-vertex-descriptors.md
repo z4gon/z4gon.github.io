@@ -19,8 +19,6 @@ gitHubUrl: https://github.com/z4gon/metal-render-pipeline
 - [Metal Render Pipeline tutorial series by Rick Twohy](https://www.youtube.com/playlist?list=PLEXt1-oJUa4BVgjZt9tK2MhV_DW7PVDsg)
 - [Size vs Stride in Swift](https://swiftunboxed.com/internals/size-stride-alignment/)
 
----
-
 ## Vertex Descriptor
 
 - [MTLVertexDescriptor](https://developer.apple.com/documentation/metal/mtlvertexdescriptor)
@@ -65,8 +63,6 @@ It can be greater sometimes to favor memory alignment.
 
 ::image[/res/blog/metal-render-pipeline-part-4-vertex-descriptors/1.png]{creditUrl="https://swiftunboxed.com/internals/size-stride-alignment/"}
 
----
-
 ## Vertex Shader
 
 The struct for the Vertex Data now needs to describe the attributes using the indexes that correspond to the vertex descriptor attributes, with `[[ attribute(n) ]]`.
@@ -94,8 +90,6 @@ vertex FragmentData basic_vertex_shader(
   return OUT;
 }
 ```
-
----
 
 ## Result
 

@@ -19,8 +19,6 @@ gitHubUrl: https://github.com/z4gon/metal-render-pipeline
 - [Metal Render Pipeline tutorial series by Rick Twohy](https://www.youtube.com/playlist?list=PLEXt1-oJUa4BVgjZt9tK2MhV_DW7PVDsg)
 - [Using a Render Pipeline to Render Primitives](https://developer.apple.com/documentation/metal/using_a_render_pipeline_to_render_primitives)
 
----
-
 ## Vertex Struct in CPU
 
 We will expand the data definition for the vertices, including not only the **position** in **screen space**, but also the **color** of the vertices.
@@ -54,8 +52,6 @@ func createBuffers() {
   vertexBuffer = device?.makeBuffer(bytes: vertices, length: vertexMemSize * vertices.count, options: [])
 }
 ```
-
----
 
 ## Vertex Shader
 
@@ -102,8 +98,6 @@ vertex FragmentData basic_vertex_shader(
 
 ::image[/res/blog/metal-render-pipeline-part-3-vertex-fragment-shaders/4.png]{creditUrl="https://developer.apple.com/documentation/metal/using_a_render_pipeline_to_render_primitives"}
 
----
-
 ## Fragment Shader
 
 The **fragment function** now takes in a **FragmentData** structure.
@@ -118,8 +112,6 @@ fragment half4 basic_fragment_shader(FragmentData IN [[ stage_in ]]){
 ```
 
 ::image[/res/blog/metal-render-pipeline-part-3-vertex-fragment-shaders/5.png]{creditUrl="https://developer.apple.com/documentation/metal/using_a_render_pipeline_to_render_primitives"}
-
----
 
 ## Result
 

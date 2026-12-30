@@ -19,8 +19,6 @@ gitHubUrl: https://github.com/z4gon/metal-render-pipeline
 - [Metal Render Pipeline tutorial series by Rick Twohy](https://www.youtube.com/playlist?list=PLEXt1-oJUa4BVgjZt9tK2MhV_DW7PVDsg)
 - [Mona Lisa Texture](https://unsplash.com/photos/cZveUvrezvY)
 
----
-
 ## Vertex
 
 We need to update the class that represents the **vertices** in the **mesh** by adding a new **float2** to represent the **uv coordinates**.
@@ -103,8 +101,6 @@ vertex FragmentData basic_vertex_shader(
 }
 ```
 
----
-
 ## Mesh
 
 We update the Quad mesh to have uv coordinates.
@@ -127,8 +123,6 @@ class QuadMesh : Mesh{
 }
 ```
 
----
-
 ## Basic UVs Shader
 
 Right now we can define a **simple fragment shader** to display the **uv coordinates** **colors**, and also animate it using the **global game time**.
@@ -149,8 +143,6 @@ fragment half4 uvs_fragment_shader(
 ### UVs Gradient
 
 ::image[/res/blog/metal-render-pipeline-part-14-uvs-loading-sampling-textures/1.jpg]
-
----
 
 ## Texture
 
@@ -182,8 +174,6 @@ class TextureLoader {
 }
 ```
 
----
-
 ## Sampler
 
 Similarly, we will keep a cache of **MTLSamplerState** to use when sampling the textures.
@@ -205,8 +195,6 @@ class LinearSamplerState : SamplerState {
   }
 }
 ```
-
----
 
 ## Material
 
@@ -243,8 +231,6 @@ let material = TextureSampleMaterial(.MonaLisa)
 self.addComponent(MeshRenderer(mesh: mesh, material: material))
 ```
 
----
-
 ## Shader
 
 In the **Metal Shader** code, we will access the **Texture** and **SamplerState** from the corresponding **blocks of memory**.
@@ -263,8 +249,6 @@ fragment half4 texture_sample_fragment_shader(
   return half4(color.r, color.g, color.b, color.a);
 }
 ```
-
----
 
 ## Result
 

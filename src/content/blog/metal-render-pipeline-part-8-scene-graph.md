@@ -18,8 +18,6 @@ gitHubUrl: https://github.com/z4gon/metal-render-pipeline
 
 - [Metal Render Pipeline tutorial series by Rick Twohy](https://www.youtube.com/playlist?list=PLEXt1-oJUa4BVgjZt9tK2MhV_DW7PVDsg)
 
----
-
 ## Scene
 
 The **Scene** will also be a **Transform** object, it will be the **root** transform of the scene.
@@ -35,8 +33,6 @@ class Scene : Transform {
   func buildScene() {}
 }
 ```
-
----
 
 ## Scene Manager
 
@@ -91,8 +87,6 @@ extension GameViewRenderer: MTKViewDelegate {
   }
 }
 ```
-
----
 
 ## Testing Objects
 
@@ -157,8 +151,6 @@ class Engine {
   }
 }
 ```
-
----
 
 ## Result
 

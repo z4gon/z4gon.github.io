@@ -18,8 +18,6 @@ gitHubUrl: https://github.com/z4gon/metal-render-pipeline
 
 - [Metal Render Pipeline tutorial series by Rick Twohy](https://www.youtube.com/playlist?list=PLEXt1-oJUa4BVgjZt9tK2MhV_DW7PVDsg)
 
----
-
 ## Transform
 
 ::image[/res/blog/metal-render-pipeline-part-6-transform-component-mesh-renderer/cover.jpg]
@@ -62,8 +60,6 @@ class Transform {
 }
 ```
 
----
-
 ## Component
 
 **GameObject** will have a list of **components** that may or may not be **Renderable** or **Updatable**.
@@ -100,8 +96,6 @@ extension GameObject : Renderable {
   }
 }
 ```
-
----
 
 ## MeshRenderer
 

@@ -19,8 +19,6 @@ gitHubUrl: https://github.com/z4gon/metal-render-pipeline
 - [Metal Render Pipeline tutorial series by Rick Twohy](https://www.youtube.com/playlist?list=PLEXt1-oJUa4BVgjZt9tK2MhV_DW7PVDsg)
 - [Spatial Transformation Matrices](https://www.brainvoyager.com/bv/doc/UsersGuide/CoordsAndTransforms/SpatialTransformationMatrices.html)
 
----
-
 ## Translation
 
 The Affine **translation** **matrix** allows to transform the **position** of the game object.
@@ -44,8 +42,6 @@ mutating func translate(position: float3) {
 }
 ```
 
----
-
 ## Scaling
 
 The Affine **scaling** **matrix** allows to transform the **scale** of the game object.
@@ -68,8 +64,6 @@ mutating func scale(scale: float3) {
   self = matrix_multiply(self, result)
 }
 ```
-
----
 
 ## Rotation
 
@@ -126,8 +120,6 @@ mutating func rotateZ(angle: Float) {
   self = matrix_multiply(self, result)
 }
 ```
-
----
 
 ## Shader
 
@@ -199,8 +191,6 @@ vertex FragmentData basic_vertex_shader(
   return OUT;
 }
 ```
-
----
 
 ## Result
 

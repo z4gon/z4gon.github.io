@@ -18,8 +18,6 @@ gitHubUrl: https://github.com/z4gon/metal-render-pipeline
 
 - [Metal Render Pipeline tutorial series by Rick Twohy](https://www.youtube.com/playlist?list=PLEXt1-oJUa4BVgjZt9tK2MhV_DW7PVDsg)
 
----
-
 ## Material
 
 The **materials** will have references to the names of the **functions** used for the **Vertex Shader** and **Fragment Shader** stages.
@@ -62,8 +60,6 @@ class FillColorMaterial: Material {
 }
 ```
 
----
-
 ## MTLRenderPipelineDescriptor
 
 The **render pipeline descriptor** will use the functions defined in the **material**, which will be reused for any i**nstances of Mat**erials that use the same **combination** of **Vertex/Fragment shaders**.
@@ -103,8 +99,6 @@ public struct RenderPipelineState {
 }
 ```
 
----
-
 ## Mesh Renderer
 
 The mesh renderer will now configure the render command encoder to use the appropriate render pipeline state, according to the associated material.
@@ -138,8 +132,6 @@ class MeshRenderer : Component, Renderable, LateUpdatable {
 }
 ```
 
----
-
 ## Shader
 
 The **metal shader** can now pickup the **passed in values** directly off of the **buffers**.
@@ -160,8 +152,6 @@ override func setGpuValues() {
   Graphics.renderCommandEncoder.setFragmentBytes(&_color, length: float4.stride, index: 1)
 }
 ```
-
----
 
 ## Result
 

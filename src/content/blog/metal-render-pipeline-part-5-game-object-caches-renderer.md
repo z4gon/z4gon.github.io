@@ -18,8 +18,6 @@ gitHubUrl: https://github.com/z4gon/metal-render-pipeline
 
 - [Metal Render Pipeline tutorial series by Rick Twohy](https://www.youtube.com/playlist?list=PLEXt1-oJUa4BVgjZt9tK2MhV_DW7PVDsg)
 
----
-
 ## Objects Caches
 
 We will extract the code that initializes the **MTLLibrary**, **MTLRenderPipelineState**, **MTLRenderPipelineDescriptor** and **MTLVertexDescriptor** into separate classes.
@@ -77,8 +75,6 @@ class Engine {
 }
 ```
 
----
-
 ## Game Object
 
 The game object will be in charge of creating the **vertexBuffer** and **drawing its primitives**, for now. In the future this should be handled by the **Mesh Renderer** **component**.
@@ -118,8 +114,6 @@ class GameObject {
 }
 ```
 
----
-
 ## Renderer
 
 To further simplify the **GameView** class, we will use a **MTKViewDelegate** to take on the work of actually rendering the view at 60 fps.
@@ -153,8 +147,6 @@ extension GameViewRenderer: MTKViewDelegate {
   }
 }
 ```
-
----
 
 ## Game View
 

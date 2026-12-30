@@ -19,8 +19,6 @@ gitHubUrl: https://github.com/z4gon/metal-render-pipeline
 - [Metal Render Pipeline tutorial series by Rick Twohy](https://www.youtube.com/playlist?list=PLEXt1-oJUa4BVgjZt9tK2MhV_DW7PVDsg)
 - [Index Buffer](https://vulkan-tutorial.com/Vertex_buffers/Index_buffer)
 
----
-
 ## Mesh Indices
 
 The **Mesh** now also sets an array of indices to go along the array of vertices.
@@ -60,8 +58,6 @@ class QuadMesh : Mesh{
 }
 ```
 
----
-
 ## Index Buffer
 
 The **Mesh Renderer** will create another **MTLBuffer** to send these indexes to the **GPU**.
@@ -87,8 +83,6 @@ class MeshRenderer : Component, Renderable {
   }
 }
 ```
-
----
 
 ## Draw Indexed Primitive
 

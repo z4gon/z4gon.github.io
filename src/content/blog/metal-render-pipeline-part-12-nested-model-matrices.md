@@ -18,8 +18,6 @@ gitHubUrl: https://github.com/z4gon/metal-render-pipeline
 
 - [Metal Render Pipeline tutorial series by Rick Twohy](https://www.youtube.com/playlist?list=PLEXt1-oJUa4BVgjZt9tK2MhV_DW7PVDsg)
 
----
-
 ## Implementation
 
 The **model matrix** is now located in the **transform** level, and every **lateUpdate**, the transform updates its model matrix.
@@ -73,8 +71,6 @@ class Transform {
   }
 }
 ```
-
----
 
 ## Result
 

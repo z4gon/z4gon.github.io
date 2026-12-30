@@ -19,16 +19,12 @@ gitHubUrl: https://github.com/z4gon/metal-render-pipeline
 - [Metal Render Pipeline tutorial series by Rick Twohy](https://www.youtube.com/playlist?list=PLEXt1-oJUa4BVgjZt9tK2MhV_DW7PVDsg)
 - [Introduction to Metal by Ludovico Cellentani](https://lcellentani.github.io/post/metal_introduction/)
 
----
-
 ## Creating the XCode project
 
 We just need to create a very basic **macOS** app using **Swift** and **Storyboards** for the UI.
 
 ::image[/res/blog/metal-render-pipeline-part-1-setting-up-the-project/1.jpg]
 ::image[/res/blog/metal-render-pipeline-part-1-setting-up-the-project/2.jpg]
-
----
 
 ## MTKView
 
@@ -41,8 +37,6 @@ This will be connected to your main **Storyboard** for the **Game View**, where 
 ::image[/res/blog/metal-render-pipeline-part-1-setting-up-the-project/3.jpg]
 ::image[/res/blog/metal-render-pipeline-part-1-setting-up-the-project/4.jpg]
 ::image[/res/blog/metal-render-pipeline-part-1-setting-up-the-project/5.jpg]
-
----
 
 ## The Command Structure
 
@@ -85,8 +79,6 @@ The **Command Queue** holds all the **Command Buffers** and ensures they execute
 - [MTL Device](https://developer.apple.com/documentation/metal/mtldevice)
   - [MTL Pixel Format](https://developer.apple.com/documentation/metal/mtlpixelformat)
   - [MTL Command Queue](https://developer.apple.com/documentation/metal/mtlcommandqueue)
-
----
 
 ## Basic Render Pipeline
 

@@ -18,8 +18,6 @@ gitHubUrl: https://github.com/z4gon/metal-render-pipeline
 
 - [Metal Render Pipeline tutorial series by Rick Twohy](https://www.youtube.com/playlist?list=PLEXt1-oJUa4BVgjZt9tK2MhV_DW7PVDsg)
 
----
-
 ## Model Mesh Reference
 
 The **Model Mesh Reference** will point to the asset that we want to load from.
@@ -81,8 +79,6 @@ class MeshCache : Cache<MeshReference, Mesh> {
 }
 ```
 
----
-
 ## Model Mesh Loader
 
 Will be in charge of actually using **ModelIO** to load the data for the **vertices** from the **.obj** file.
@@ -131,8 +127,6 @@ class ModelMeshLoader {
 }
 ```
 
----
-
 ## Mesh
 
 **Meshes** now differentiate, **BuiltIn Meshes** have just a **vertex buffer** and an **index buffer**.
@@ -175,8 +169,6 @@ class ModelMesh : Mesh {
   }
 }
 ```
-
----
 
 ## Mesh Renderer
 
@@ -244,8 +236,6 @@ func renderModelMesh(_ mesh: ModelMesh) {
   }
 }
 ```
-
----
 
 ## Textures
 
@@ -327,8 +317,6 @@ class TextureCache : Cache<TextureReference, MTLTexture> {
 }
 ```
 
----
-
 ## Model Game Object
 
 Will take in a **Mesh Reference** and a **Texture Reference**.
@@ -360,8 +348,6 @@ let samusGameObject = ModelGameObject(
   textureReference: TextureReference("samus", fileExtension: "png", textureLoaderOrigin: MTKTextureLoader.Origin.bottomLeft)
 )
 ```
-
----
 
 ## Result
 

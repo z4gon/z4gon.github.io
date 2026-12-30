@@ -21,8 +21,6 @@ gitHubUrl: https://github.com/z4gon/metal-render-pipeline
 - [C arrays behave as pointers](https://stackoverflow.com/questions/2094666/pointers-in-c-when-to-use-the-ampersand-and-the-asterisk)
 - [C Pointers](https://www.programiz.com/c-programming/c-pointers)
 
----
-
 ## Light Component
 
 Will be in charge of keeping the **position** of the **light**, by reusing the **transform object**.
@@ -58,8 +56,6 @@ class Light : Component {
 }
 ```
 
----
-
 ## Light Data
 
 Is just a **struct** that can be passed down to the **GPU** with the relevant **Light information**.
@@ -85,8 +81,6 @@ struct LightData {
   float range;
 };
 ```
-
----
 
 ## Light Manager
 
@@ -146,8 +140,6 @@ class LightManager {
 }
 ```
 
----
-
 ## Scene
 
 Now also sets the **Light Data** buffer whenever there are lights on the **scene**.
@@ -170,8 +162,6 @@ override func render() {
   super.render()
 }
 ```
-
----
 
 ## Material
 
@@ -205,8 +195,6 @@ class Material {
 }
 ```
 
----
-
 ## Material Data
 
 Is just a **struct** that can be passed down to the **GPU** with the relevant **Material values**.
@@ -226,8 +214,6 @@ struct MaterialData {
   float glossiness;
 };
 ```
-
----
 
 ## Lit Shader
 
@@ -324,8 +310,6 @@ float4 specular =  light.color * vDotL * light.intensity * attenuation;
 ```
 
 ::image[/res/blog/metal-render-pipeline-part-16-lighting-phong-ambient-diffuse-specular/3.jpg]
-
----
 
 ## Result
 
