@@ -20,7 +20,7 @@
 
   img,
   video {
-    max-height: 480px;
+    max-height: 600px;
   }
 
   figure {
@@ -71,7 +71,10 @@
     &:global(.media-large) {
       img,
       video {
-        max-height: 480px;
+        // shrink to the height cap without stretching: width stays proportional
+        width: auto;
+        max-width: 100%;
+        max-height: 600px;
       }
     }
 
