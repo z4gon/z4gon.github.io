@@ -40,8 +40,6 @@ Ball of Lava Shader implemented with the **Cg** shader programming language for 
 
 ::video[/res/projects/cg-ball-of-lava-shader-unity/7-final-version.mp4]{caption="Final version"}
 
----
-
 ## Oscillating shape-shifting
 
 1. Calculate a normalized ray vector from the center of the object, to the vertex.
@@ -154,7 +152,6 @@ fixed4 lerpColor(float displacement)
 ::video[/res/projects/cg-ball-of-lava-shader-unity/4-perlin-noise-displace.mp4]{caption="Perlin noise displacement"}
 ::video[/res/projects/cg-ball-of-lava-shader-unity/5-grayscale-height.mp4]{caption="Grayscale height"}
 ::video[/res/projects/cg-ball-of-lava-shader-unity/6-change-colors.mp4]{caption="Change colors"}
-::video[/res/projects/cg-ball-of-lava-shader-unity/7-final-version.mp4]{caption="Final version"}
 
 ## References
 
