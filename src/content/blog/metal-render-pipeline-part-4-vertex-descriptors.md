@@ -82,8 +82,8 @@ The Vertex Shader can now just take in the corresponding Vertex Data struct usin
 
 ```c
 vertex FragmentData basic_vertex_shader(
- // metal can infer the data because we are describing it using the vertex descriptor
- const VertexData IN [[ stage_in ]]
+  // metal can infer the data because we are describing it using the vertex descriptor
+  const VertexData IN [[ stage_in ]]
 ){
   FragmentData OUT;
 

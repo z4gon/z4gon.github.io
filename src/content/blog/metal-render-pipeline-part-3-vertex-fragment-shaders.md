@@ -86,8 +86,8 @@ We also need to create a new **FragmentData** structure and populate it with the
 
 ```swift
 vertex FragmentData basic_vertex_shader(
- device VertexData *vertices [[ buffer(0) ]], // access the vertices buffer at buffer with index 0
- uint vertexID [[ vertex_id ]] // get the vertex id, which corresponds to the index of the vertex in the buffer
+  device VertexData *vertices [[ buffer(0) ]], // access the vertices buffer at buffer with index 0
+  uint vertexID [[ vertex_id ]] // get the vertex id, which corresponds to the index of the vertex in the buffer
 ){
   VertexData IN = vertices[vertexID];
 

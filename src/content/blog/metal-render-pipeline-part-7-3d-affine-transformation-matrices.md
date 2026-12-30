@@ -185,9 +185,9 @@ struct ModelConstants {
 };
 
 vertex FragmentData basic_vertex_shader(
- // metal can infer the data because we are describing it using the vertex descriptor
- const VertexData IN [[ stage_in ]],
- constant ModelConstants &modelConstants [[ buffer(1) ]]
+  // metal can infer the data because we are describing it using the vertex descriptor
+  const VertexData IN [[ stage_in ]],
+  constant ModelConstants &modelConstants [[ buffer(1) ]]
 ){
   FragmentData OUT;
 
