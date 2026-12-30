@@ -46,11 +46,11 @@ Polyhedral sci-fi shield Shader implemented with HLSL/ShaderGraph and VFX Graph 
 
 ## Final Version
 
-::image[/res/projects/sci-fi-shield-shader-unity/21.jpg]
+::image[/res/projects/sci-fi-shield-shader-unity/21-final-version.jpg]
 
-::video[/res/projects/sci-fi-shield-shader-unity/1.mp4]
+::video[/res/projects/sci-fi-shield-shader-unity/1-final.mp4]
 
-::video[/res/projects/sci-fi-shield-shader-unity/2.mp4]
+::video[/res/projects/sci-fi-shield-shader-unity/2-colors.mp4]
 
 ## Implementation
 
@@ -63,9 +63,9 @@ Polyhedral sci-fi shield Shader implemented with HLSL/ShaderGraph and VFX Graph 
 - Select similar vertices and dissolve them.
 - Make the surface only have hexagons and pentagons, like a soccer ball.
 
-::image[/res/projects/sci-fi-shield-shader-unity/1.jpg]
-::image[/res/projects/sci-fi-shield-shader-unity/2.jpg]
-::image[/res/projects/sci-fi-shield-shader-unity/3.jpg]
+::image[/res/projects/sci-fi-shield-shader-unity/1-blender-icosphere-subdivision-modifier.jpg]
+::image[/res/projects/sci-fi-shield-shader-unity/2-blender-select-similar-vertices.jpg]
+::image[/res/projects/sci-fi-shield-shader-unity/3-blender-hexagon-pentagon-sphere.jpg]
 
 #### UV Mapping
 
@@ -73,11 +73,11 @@ Polyhedral sci-fi shield Shader implemented with HLSL/ShaderGraph and VFX Graph 
 - This will allow to group the faces with little distortion, and maximize overlapping.
 - Generate the UV map with both hexagon and pentagon shapes in.
 
-::image[/res/projects/sci-fi-shield-shader-unity/4.jpg]
+::image[/res/projects/sci-fi-shield-shader-unity/4-blender-uv-map-hexagon-pentagon.jpg]
 
 #### Import into Unity
 
-::image[/res/projects/sci-fi-shield-shader-unity/5.jpg]
+::image[/res/projects/sci-fi-shield-shader-unity/5-unity-icosphere-import.jpg]
 
 ### Texture
 
@@ -85,8 +85,8 @@ Polyhedral sci-fi shield Shader implemented with HLSL/ShaderGraph and VFX Graph 
 - Use the UV Mapping as a reference for creating the Texture for the outlines of the shield.
 - Import the texture in Unity and setup an unlit material for the shield.
 
-::image[/res/projects/sci-fi-shield-shader-unity/6.jpg]
-::image[/res/projects/sci-fi-shield-shader-unity/7.jpg]
+::image[/res/projects/sci-fi-shield-shader-unity/6-affinity-photo-outline-texture.jpg]
+::image[/res/projects/sci-fi-shield-shader-unity/7-unity-shield-material-texture.jpg]
 
 ### Integrate Spaceship from Asset Store
 
@@ -95,8 +95,8 @@ Polyhedral sci-fi shield Shader implemented with HLSL/ShaderGraph and VFX Graph 
 - Delete any assets that are not needed.
 - Setup a scene with the assets.
 
-::image[/res/projects/sci-fi-shield-shader-unity/8.jpg]
-::image[/res/projects/sci-fi-shield-shader-unity/9.jpg]
+::image[/res/projects/sci-fi-shield-shader-unity/8-unity-spaceship-assets.jpg]
+::image[/res/projects/sci-fi-shield-shader-unity/9-unity-spaceship-scene.jpg]
 
 ### Shader
 
@@ -185,7 +185,7 @@ half4 frag(Varyings IN, half facing : VFACE) : SV_Target
 }
 ```
 
-::image[/res/projects/sci-fi-shield-shader-unity/10.jpg]
+::image[/res/projects/sci-fi-shield-shader-unity/10-hlsl-shader.jpg]
 
 ##### Perlin Noise
 
@@ -212,7 +212,7 @@ displacementAmount = clamp(displacementAmount, -_DisplacementAmount, _Displaceme
 float3 displacedPostitionOS =  IN.positionOS.xyz + (IN.normal.xyz * displacementAmount);
 ```
 
-::image[/res/projects/sci-fi-shield-shader-unity/11.jpg]
+::image[/res/projects/sci-fi-shield-shader-unity/11-hlsl-perlin-noise-displacement.jpg]
 
 #### Shader Graph
 
@@ -221,38 +221,38 @@ float3 displacedPostitionOS =  IN.positionOS.xyz + (IN.normal.xyz * displacement
 - Implement the **Back Color** and the **Front Fresnel Color**.
 - Use a **Branch** Node and a **Is Front Face** Node to decide which to use.
 
-::image[/res/projects/sci-fi-shield-shader-unity/12.jpg]
+::image[/res/projects/sci-fi-shield-shader-unity/12-shadergraph-front-back-color.jpg]
 
 ##### Perlin Noise Custom Function Node
 
 - Use a **Custom Function** Node to use the PerlinNoise HLSL Function.
 
-::image[/res/projects/sci-fi-shield-shader-unity/13.jpg]
+::image[/res/projects/sci-fi-shield-shader-unity/13-shadergraph-perlin-noise-custom-function.jpg]
 
 - Use the **X and Y coordinates of the normal in object space** to calculate the perlin noise.
 - **Multiply** the perlin noise value by the **DisplacementAmount**, and then **clamp** it.
 
-::image[/res/projects/sci-fi-shield-shader-unity/14.jpg]
+::image[/res/projects/sci-fi-shield-shader-unity/14-shadergraph-perlin-displacement.jpg]
 
 ##### Vertex Displacement
 
 - **Displace** the **vertices** along the **normals** using this calculated displacement.
 
-::image[/res/projects/sci-fi-shield-shader-unity/15.jpg]
-::image[/res/projects/sci-fi-shield-shader-unity/16.jpg]
+::image[/res/projects/sci-fi-shield-shader-unity/15-shadergraph-vertex-displacement-1.jpg]
+::image[/res/projects/sci-fi-shield-shader-unity/16-shadergraph-vertex-displacement-2.jpg]
 
 ### Animations
 
 - Add basic animations to the mines and the spaceships.
 
-::image[/res/projects/sci-fi-shield-shader-unity/17.jpg]
-::image[/res/projects/sci-fi-shield-shader-unity/18.jpg]
+::image[/res/projects/sci-fi-shield-shader-unity/17-unity-object-animations-1.jpg]
+::image[/res/projects/sci-fi-shield-shader-unity/18-unity-object-animations-2.jpg]
 
 ### VFX Graph
 
 - Install the **Visual Effect Graph** package.
 
-::image[/res/projects/sci-fi-shield-shader-unity/19.jpg]
+::image[/res/projects/sci-fi-shield-shader-unity/19-unity-vfx-graph-package.jpg]
 
 - Enable **"Support for VFX Graph"** in the **Shader Graph**.
 - Make the VFX Graph just spawn one single particle.
@@ -260,7 +260,7 @@ float3 displacedPostitionOS =  IN.positionOS.xyz + (IN.normal.xyz * displacement
 - Set **Size over Lifetime** to create an animation effect.
 - Set **Color over Lifetime** by using **Age over Lifetime** and **Sample Gradient**, and passing these values to the Material Color for the Shield.
 
-::image[/res/projects/sci-fi-shield-shader-unity/20.jpg]
+::image[/res/projects/sci-fi-shield-shader-unity/20-vfx-graph-shield-fade.jpg]
 
 ## References
 
