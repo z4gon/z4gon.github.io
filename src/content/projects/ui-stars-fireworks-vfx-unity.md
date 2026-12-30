@@ -130,9 +130,11 @@ fixed4 frag (v2f IN) : SV_Target
 - Set `Start Lifetime`, `Start Speed`, `Duration`, `Start Size` and `Rate Over Time`.
 - Set `Color over Lifetime` and `Size over Lifetime`.
 
-::image[/res/projects/ui-stars-fireworks-vfx-unity/7.jpg]{caption="Stars particle system"}
-::image[/res/projects/ui-stars-fireworks-vfx-unity/5.jpg]{caption="Color over lifetime"}
-::image[/res/projects/ui-stars-fireworks-vfx-unity/6.jpg]{caption="Size over lifetime"}
+::image[/res/projects/ui-stars-fireworks-vfx-unity/7.jpg]{size="medium" align="left" caption="Stars particle system"}
+::image[/res/projects/ui-stars-fireworks-vfx-unity/5.jpg]{size="medium" align="left" caption="Color over lifetime"}
+::image[/res/projects/ui-stars-fireworks-vfx-unity/6.jpg]{size="medium" caption="Size over lifetime"}
+
+::clear
 ::image[/res/projects/ui-stars-fireworks-vfx-unity/4.jpg]{caption="Stars particle system settings"}
 
 ### Animation for Light Rays and Sign
@@ -152,8 +154,11 @@ fixed4 frag (v2f IN) : SV_Target
 - Use sub emitters to display an explosion and to burst more particles out of the explosion, with trails too.
 - Be sure to have a single `UIParticle` parent object that will manage all child particle systems rendering.
 
-::image[/res/projects/ui-stars-fireworks-vfx-unity/10.jpg]{caption="Fireworks particle system"}
-::image[/res/projects/ui-stars-fireworks-vfx-unity/11.jpg]{caption="Fireworks trails"}
+::image[/res/projects/ui-stars-fireworks-vfx-unity/10.jpg]{size="medium" align="left" caption="Fireworks particle system"}
+::image[/res/projects/ui-stars-fireworks-vfx-unity/11.jpg]{size="medium" align="left" caption="Fireworks trails"}
+
+::clear
+
 ::image[/res/projects/ui-stars-fireworks-vfx-unity/9.jpg]{caption="Fireworks sub emitters"}
 
 ## References
