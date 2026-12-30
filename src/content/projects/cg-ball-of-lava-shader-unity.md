@@ -49,21 +49,21 @@ Ball of Lava Shader implemented with the **Cg** shader programming language for 
 ```c
 v2f vert (appdata_base v)
 {
-      v2f output;
+  v2f output;
 
-      // calculate position of vertices in a sphere of radius
-      float3 normalizedRadialRay = normalize(v.vertex.xyz);
-      float4 spherePos = float4(normalizedRadialRay * _Radius, v.vertex.w);
+  // calculate position of vertices in a sphere of radius
+  float3 normalizedRadialRay = normalize(v.vertex.xyz);
+  float4 spherePos = float4(normalizedRadialRay * _Radius, v.vertex.w);
 
-      // oscillate between the two positions
-      float delta = (sin(_Time.w) + 1.0) / 2.0;
-      float4 oscillatingPos = lerp(v.vertex * 50.0, spherePos, delta);
+  // oscillate between the two positions
+  float delta = (sin(_Time.w) + 1.0) / 2.0;
+  float4 oscillatingPos = lerp(v.vertex * 50.0, spherePos, delta);
 
-      output.vertex = UnityObjectToClipPos(oscillatingPos);
-      // output.position = v.vertex;
-      // output.uv = v.texcoord;
+  output.vertex = UnityObjectToClipPos(oscillatingPos);
+  // output.position = v.vertex;
+  // output.uv = v.texcoord;
 
-      return output;
+  return output;
 }
 ```
 
@@ -83,19 +83,19 @@ v2f vert (appdata_base v)
 
 v2f vert (appdata_base v)
 {
-      ...
+  ...
 
-      // calculate lighting
-      float3 lightDirection = _WorldSpaceLightPos0.xyz;
+  // calculate lighting
+  float3 lightDirection = _WorldSpaceLightPos0.xyz;
 
-      float3 lerpedNormal = lerp(v.normal, normalizedRadialRay, delta);
-      half3 worldNormal = UnityObjectToWorldNormal(lerpedNormal);
+  float3 lerpedNormal = lerp(v.normal, normalizedRadialRay, delta);
+  half3 worldNormal = UnityObjectToWorldNormal(lerpedNormal);
 
-      // dot product between normal and light vector, provide the basis for the lit shading
-      half lightInfluence = max(0, dot(worldNormal, lightDirection)); // avoid negative values
-      output.diff = lightInfluence * _LightColor0;
+  // dot product between normal and light vector, provide the basis for the lit shading
+  half lightInfluence = max(0, dot(worldNormal, lightDirection)); // avoid negative values
+  output.diff = lightInfluence * _LightColor0;
 
-      ...
+  ...
 }
 ```
 
@@ -127,24 +127,24 @@ float4 vertexPosition = float4(displacedPos * 80.0, v.vertex.w);
 ```c
 fixed4 lerpColor(float displacement)
 {
-      fixed4 colors[4] = { _ColorA, _ColorB, _ColorC, _ColorD };
-      float steps[4] = { _ColorStepA, _ColorStepB, _ColorStepC, _ColorStepD };
+  fixed4 colors[4] = { _ColorA, _ColorB, _ColorC, _ColorD };
+  float steps[4] = { _ColorStepA, _ColorStepB, _ColorStepC, _ColorStepD };
 
-      if(displacement <= steps[0]) { return colors[0]; }
-      if(displacement >= steps[3]) { return colors[3]; }
+  if(displacement <= steps[0]) { return colors[0]; }
+  if(displacement >= steps[3]) { return colors[3]; }
 
-      for (int i = 0; i <= 2; i++) {
-            if (steps[i] <= displacement && displacement <= steps[i+1]) {
-            return lerp(
-                  colors[i],
-                  colors[i+1],
-                  (displacement - steps[i])/(steps[i+1] - steps[i])
-            );
-            }
-      }
+  for (int i = 0; i <= 2; i++) {
+    if (steps[i] <= displacement && displacement <= steps[i+1]) {
+      return lerp(
+        colors[i],
+        colors[i+1],
+        (displacement - steps[i])/(steps[i+1] - steps[i])
+      );
+    }
+  }
 
-      // this should never happen
-      return fixed4(0,0,0,1);
+  // this should never happen
+  return fixed4(0,0,0,1);
 }
 ```
 

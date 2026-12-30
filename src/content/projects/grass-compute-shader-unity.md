@@ -63,32 +63,32 @@ Written in HLSL for **Unity 2021.3.10f1**
 ```cs
 public static Mesh GetGrassBladeMesh()
 {
-    var mesh = new Mesh();
+  var mesh = new Mesh();
 
-    // define the vertices
-    mesh.vertices = new Vector3[] {
-        ...
-    };
+  // define the vertices
+  mesh.vertices = new Vector3[] {
+    ...
+  };
 
-    // define the normals
-    Vector3[] normalsArray = new Vector3[mesh.vertices.Length];
-    System.Array.Fill(normalsArray, new Vector3(0, 0, -1));
-    mesh.normals = normalsArray;
+  // define the normals
+  Vector3[] normalsArray = new Vector3[mesh.vertices.Length];
+  System.Array.Fill(normalsArray, new Vector3(0, 0, -1));
+  mesh.normals = normalsArray;
 
-    mesh.uv = new Vector2[] {
-        ...
-    };
+  mesh.uv = new Vector2[] {
+    ...
+  };
 
-    mesh.SetIndices(
-        // counter clock wise so the normals make sense
-        indices: new int[]{
-            ...
-        },
-        topology: MeshTopology.Triangles,
-        submesh: 0
-    );
+  mesh.SetIndices(
+    // counter clock wise so the normals make sense
+    indices: new int[]{
+      ...
+    },
+    topology: MeshTopology.Triangles,
+    submesh: 0
+  );
 
-    return mesh;
+  return mesh;
 }
 ```
 
@@ -102,31 +102,31 @@ public static Mesh GetGrassBladeMesh()
 ```cs
 for (var i = 0; i < grassBlades.Length; i++)
 {
-    var grassBlade = grassBlades[i];
+  var grassBlade = grassBlades[i];
 
-    var localPos = new Vector3(
-        x: Random.Range(-bounds.extents.x, bounds.extents.x),
-        y: 0,
-        z: Random.Range(-bounds.extents.z, bounds.extents.z)
-    );
+  var localPos = new Vector3(
+    x: Random.Range(-bounds.extents.x, bounds.extents.x),
+    y: 0,
+    z: Random.Range(-bounds.extents.z, bounds.extents.z)
+  );
 
-    RaycastHit hit;
-    var didHit = Physics.Raycast(
-        origin: transform.TransformPoint(localPos) + (transform.up * 20),
-        direction: -transform.up,
-        hitInfo: out hit
-    );
+  RaycastHit hit;
+  var didHit = Physics.Raycast(
+    origin: transform.TransformPoint(localPos) + (transform.up * 20),
+    direction: -transform.up,
+    hitInfo: out hit
+  );
 
-    if (didHit)
-    {
-        localPos.y = hit.point.y;
-    }
+  if (didHit)
+  {
+    localPos.y = hit.point.y;
+  }
 
-    grassBlade.position = transform.TransformPoint(localPos);
+  grassBlade.position = transform.TransformPoint(localPos);
 
-    grassBlade.rotationY = Random.Range((float)-System.Math.PI, (float)System.Math.PI);
+  grassBlade.rotationY = Random.Range((float)-System.Math.PI, (float)System.Math.PI);
 
-    grassBlades[i] = grassBlade;
+  grassBlades[i] = grassBlade;
 }
 ```
 
@@ -139,22 +139,22 @@ for (var i = 0; i < grassBlades.Length; i++)
 ```cs
 private void InitializeGrassBladesBuffer()
 {
-    var grassBladeMemorySize = (3 + 1 + 1 + 1) * sizeof(float);
+  var grassBladeMemorySize = (3 + 1 + 1 + 1) * sizeof(float);
 
-    _grassBladesBuffer = new ComputeBuffer(
-        count: _grassBlades.Length,
-        stride: _grassBlades.Length * grassBladeMemorySize
-    );
+  _grassBladesBuffer = new ComputeBuffer(
+    count: _grassBlades.Length,
+    stride: _grassBlades.Length * grassBladeMemorySize
+  );
 
-    _grassBladesBuffer.SetData(_grassBlades);
+  _grassBladesBuffer.SetData(_grassBlades);
 
-    _kernelIndex = ComputeShader.FindKernel("SimulateGrass");
+  _kernelIndex = ComputeShader.FindKernel("SimulateGrass");
 
-    // this will let compute shader access the buffers
-    ComputeShader.SetBuffer(_kernelIndex, "GrassBladesBuffer", _grassBladesBuffer);
+  // this will let compute shader access the buffers
+  ComputeShader.SetBuffer(_kernelIndex, "GrassBladesBuffer", _grassBladesBuffer);
 
-    // this will let the surface shader access the buffer
-    Material.SetBuffer("GrassBladesBuffer", _grassBladesBuffer);
+  // this will let the surface shader access the buffer
+  Material.SetBuffer("GrassBladesBuffer", _grassBladesBuffer);
 }
 ```
 
@@ -167,9 +167,9 @@ private void InitializeGrassBladesBuffer()
 // this will be used by the vertex/fragment shader
 // to get the instance_id and vertex_id
 var args = new int[_argsCount] {
-    (int)_mesh.GetIndexCount(submesh: 0),       // indices of the mesh
-    _grassBladesCount,                          // number of objects to render
-    0,0,0                                       // unused args
+  (int)_mesh.GetIndexCount(submesh: 0),       // indices of the mesh
+  _grassBladesCount,                          // number of objects to render
+  0,0,0                                       // unused args
 };
 ```
 
@@ -206,11 +206,11 @@ Material.SetColor("OldGrassColor", OldGrassColor);
 
 ```cs
 Graphics.DrawMeshInstancedIndirect(
-    mesh: _mesh,
-    submeshIndex: 0,
-    material: Material,
-    bounds: _bounds,
-    bufferWithArgs: _argsBuffer
+  mesh: _mesh,
+  submeshIndex: 0,
+  material: Material,
+  bounds: _bounds,
+  bufferWithArgs: _argsBuffer
 );
 ```
 
@@ -236,18 +236,18 @@ float3 GrassSize;
 [numthreads(1,1,1)]
 void SimulateGrass (uint3 id : SV_DispatchThreadID)
 {
-    GrassBlade grassBlade = GrassBladesBuffer[id.x];
+  GrassBlade grassBlade = GrassBladesBuffer[id.x];
 
-    float3 grassLocalPosition = grassBlade.position - GrassOrigin;
-    float2 uv = float2(
-        (grassLocalPosition.x + (GrassSize.x / 2)) / GrassSize.x,
-        (grassLocalPosition.z + (GrassSize.z / 2)) / GrassSize.z
-    );
+  float3 grassLocalPosition = grassBlade.position - GrassOrigin;
+  float2 uv = float2(
+    (grassLocalPosition.x + (GrassSize.x / 2)) / GrassSize.x,
+    (grassLocalPosition.z + (GrassSize.z / 2)) / GrassSize.z
+  );
 
-    grassBlade.ageNoise = (perlin(uv, AgeNoiseColumns, AgeNoiseRows, 1) + 1) / 2;
-    grassBlade.windNoise = perlin(uv, WindNoiseColumns, WindNoiseRows, Time * WindVelocity);
+  grassBlade.ageNoise = (perlin(uv, AgeNoiseColumns, AgeNoiseRows, 1) + 1) / 2;
+  grassBlade.windNoise = perlin(uv, WindNoiseColumns, WindNoiseRows, Time * WindVelocity);
 
-    GrassBladesBuffer[id.x] = grassBlade;
+  GrassBladesBuffer[id.x] = grassBlade;
 }
 ```
 
@@ -268,17 +268,17 @@ void SimulateGrass (uint3 id : SV_DispatchThreadID)
 
 ```c
 float4 positionVertexInWorld(GrassBlade grassBlade, float4 positionOS) {
-    // generate a translation matrix to move the vertex
-    float4x4 translationMatrix = getTranslation_Matrix(grassBlade.position);
-    float4x4 rotationMatrix = getRotationY_Matrix(grassBlade.rotationY);
-    float4x4 transformationMatrix = mul(translationMatrix, rotationMatrix);
+  // generate a translation matrix to move the vertex
+  float4x4 translationMatrix = getTranslation_Matrix(grassBlade.position);
+  float4x4 rotationMatrix = getRotationY_Matrix(grassBlade.rotationY);
+  float4x4 transformationMatrix = mul(translationMatrix, rotationMatrix);
 
-    // translate the object pos to world pos
-    float4 worldPosition = mul(unity_ObjectToWorld, positionOS);
-    // then use the matrix to translate and rotate it
-    worldPosition = mul(transformationMatrix, worldPosition);
+  // translate the object pos to world pos
+  float4 worldPosition = mul(unity_ObjectToWorld, positionOS);
+  // then use the matrix to translate and rotate it
+  worldPosition = mul(transformationMatrix, worldPosition);
 
-    return worldPosition;
+  return worldPosition;
 }
 ```
 
@@ -293,11 +293,11 @@ float4 positionVertexInWorld(GrassBlade grassBlade, float4 positionOS) {
 
 ```c
 float4 applyWind(GrassBlade grassBlade, float2 uv, float4 worldPosition, float3 windDirection, float windForce) {
-    float3 displaced = worldPosition.xyz + (normalize(windDirection) * windForce * grassBlade.windNoise);
-    float4 displacedByWind = float4(displaced, 1);
+  float3 displaced = worldPosition.xyz + (normalize(windDirection) * windForce * grassBlade.windNoise);
+  float4 displacedByWind = float4(displaced, 1);
 
-    // base of the grass needs to be static on the floor
-    return lerp(worldPosition, displacedByWind, uv.y);
+  // base of the grass needs to be static on the floor
+  return lerp(worldPosition, displacedByWind, uv.y);
 }
 ```
 
@@ -308,52 +308,52 @@ float4 applyWind(GrassBlade grassBlade, float2 uv, float4 worldPosition, float3 
 ```c
 Pass
 {
-    Tags {"LightMode"="ForwardBase"}
+  Tags {"LightMode"="ForwardBase"}
 
-    Cull Off
+  Cull Off
 
-    CGPROGRAM
-    #pragma vertex vert
-    #pragma fragment frag
-    #pragma multi_compile_instancing
-    #pragma multi_compile_fwdbase
+  CGPROGRAM
+  #pragma vertex vert
+  #pragma fragment frag
+  #pragma multi_compile_instancing
+  #pragma multi_compile_fwdbase
 
-    struct Varyings
-    {
-        ...
-        SHADOW_COORDS(1) // put shadows data into TEXCOORD1
-    };
+  struct Varyings
+  {
+    ...
+    SHADOW_COORDS(1) // put shadows data into TEXCOORD1
+  };
 
-    Varyings vert (Attributes IN, uint vertex_id: SV_VERTEXID, uint instance_id: SV_INSTANCEID)
-    {
-        ...
-        TRANSFER_SHADOW(OUT)
-        ...
-    }
+  Varyings vert (Attributes IN, uint vertex_id: SV_VERTEXID, uint instance_id: SV_INSTANCEID)
+  {
+    ...
+    TRANSFER_SHADOW(OUT)
+    ...
+  }
 
-    half4 frag (Varyings IN) : SV_Target
-    {
-        fixed shadow = SHADOW_ATTENUATION(IN);
-        ...
-    }
-    ENDCG
+  half4 frag (Varyings IN) : SV_Target
+  {
+    fixed shadow = SHADOW_ATTENUATION(IN);
+    ...
+  }
+  ENDCG
 }
 
 Pass
 {
-    Tags {"LightMode"="ShadowCaster"}
+  Tags {"LightMode"="ShadowCaster"}
 
-    Cull Off
+  Cull Off
 
-    CGPROGRAM
-    #pragma vertex vert
-    #pragma fragment frag
-    #pragma multi_compile_instancing
-    #pragma multi_compile_shadowcaster
+  CGPROGRAM
+  #pragma vertex vert
+  #pragma fragment frag
+  #pragma multi_compile_instancing
+  #pragma multi_compile_shadowcaster
 
-    ...
+  ...
 
-    ENDCG
+  ENDCG
 }
 ```
 

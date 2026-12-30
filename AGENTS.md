@@ -24,7 +24,7 @@
 
 ## Content style
 
-- Code fences in `src/content`: 2-space indent per level. Never 4.
+- Code fences in `src/content`: tab width 2 spaces, 2-space indent per level. Never 4.
 - Blog posts never have `thumbnail.videoUrl`.
 - Embed media with the `::image`, `::video` and `::youtube` directives — see `src/content/blog/example.md` for attributes (size, align, caption, creditUrl) and usage.
 - After floating images/videos, break wraps with `::clear`.
