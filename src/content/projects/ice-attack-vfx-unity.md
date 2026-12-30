@@ -62,8 +62,8 @@ Using VFX Graph and Shader Graph in Unity **Unity 2021.3.10f1**
 
 [Burning Paper Effect by Gabriel Aguiar](https://www.youtube.com/watch?v=fgJf-gNq-1k)
 
-::video[/res/projects/ice-attack-vfx-unity/3-dissolve-fresnel.mp4]{caption="Dissolve Shader"}
-::video[/res/projects/ice-attack-vfx-unity/4-spike-test.mp4]{caption="Dissolve Shader"}
+::video[/res/projects/ice-attack-vfx-unity/3-dissolve-fresnel.mp4]{caption="Dissolve Quad"}
+::video[/res/projects/ice-attack-vfx-unity/4-spike-test.mp4]{caption="Dissolve Spike"}
 
 ### Shader Graph
 
