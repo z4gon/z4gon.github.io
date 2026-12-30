@@ -23,6 +23,12 @@
     max-height: 600px;
   }
 
+  blockquote {
+    padding: 0 16px;
+    border-left: 4px solid var(--text-color-dim);
+    color: var(--text-color-secondary);
+  }
+
   figure {
     // full content width by default
     width: 100%;
