@@ -48,14 +48,14 @@ Implemented with Shuriken Particle System in **Unity 2021.3.10f1**
   - Stars for the particle emitter
   - Circles for the fireworks emitters
 
-::image[/res/projects/ui-stars-fireworks-vfx-unity/2.jpg]{caption="Design UI elements in Affinity"}
+::image[/res/projects/ui-stars-fireworks-vfx-unity/2-design-ui-elements-in-affinity.jpg]{caption="Design UI elements in Affinity"}
 
 ### Install the UI Particle Package for Particle Systems in the GUI
 
 - Install the package using the github url from this repo https://github.com/mob-sakai/ParticleEffectForUGUI
 - This will allow to render particles from the particle system in the UI Canvas, using a CanvasRenderer.
 
-::image[/res/projects/ui-stars-fireworks-vfx-unity/1.jpg]{caption="Installing the UI Particle package"}
+::image[/res/projects/ui-stars-fireworks-vfx-unity/1-install-ui-particle-package.jpg]{caption="Installing the UI Particle package"}
 
 ### Rainbow Light Rays and Outer Glow
 
@@ -121,7 +121,7 @@ fixed4 frag (v2f IN) : SV_Target
 - Create a Material for it using the `UIAdditive` shader included in the `UI Particle` package.
 - Assign it to the image renderer.
 
-::image[/res/projects/ui-stars-fireworks-vfx-unity/3.jpg]{caption="Outer glow material"}
+::image[/res/projects/ui-stars-fireworks-vfx-unity/3-outer-glow.jpg]{caption="Outer glow material"}
 
 ### Stars Particle System
 
@@ -130,12 +130,12 @@ fixed4 frag (v2f IN) : SV_Target
 - Set `Start Lifetime`, `Start Speed`, `Duration`, `Start Size` and `Rate Over Time`.
 - Set `Color over Lifetime` and `Size over Lifetime`.
 
-::image[/res/projects/ui-stars-fireworks-vfx-unity/7.jpg]{size="medium" align="left" caption="Stars particle system"}
-::image[/res/projects/ui-stars-fireworks-vfx-unity/5.jpg]{size="medium" align="left" caption="Color over lifetime"}
-::image[/res/projects/ui-stars-fireworks-vfx-unity/6.jpg]{size="medium" caption="Size over lifetime"}
+::image[/res/projects/ui-stars-fireworks-vfx-unity/7-stars-particle-system.jpg]{size="medium" align="left" caption="Stars particle system"}
+::image[/res/projects/ui-stars-fireworks-vfx-unity/5-particle-system-main-settings.jpg]{size="medium" align="left" caption="Set Start Lifetime, Start Speed, Duration, Start Size and Rate Over Time"}
+::image[/res/projects/ui-stars-fireworks-vfx-unity/6-color-and-size-over-lifetime.jpg]{size="medium" caption="Color over Lifetime and Size over Lifetime"}
 
 ::clear
-::image[/res/projects/ui-stars-fireworks-vfx-unity/4.jpg]{caption="Stars particle system settings"}
+::image[/res/projects/ui-stars-fireworks-vfx-unity/4-stars-particle-system-settings.jpg]{caption="Stars particle system settings"}
 
 ### Animation for Light Rays and Sign
 
@@ -143,7 +143,7 @@ fixed4 frag (v2f IN) : SV_Target
 - Rotate the Light Rays.
 - Implement a heartbeat animation for the Sign.
 
-::video[/res/projects/ui-stars-fireworks-vfx-unity/8.mp4]{caption="Animation for light rays and sign"}
+::video[/res/projects/ui-stars-fireworks-vfx-unity/8-animation-for-light-rays-and-sign.mp4]{caption="Animation for light rays and sign"}
 
 ### Fireworks Particle System
 
@@ -154,12 +154,12 @@ fixed4 frag (v2f IN) : SV_Target
 - Use sub emitters to display an explosion and to burst more particles out of the explosion, with trails too.
 - Be sure to have a single `UIParticle` parent object that will manage all child particle systems rendering.
 
-::image[/res/projects/ui-stars-fireworks-vfx-unity/10.jpg]{size="medium" align="left" caption="Fireworks particle system"}
-::image[/res/projects/ui-stars-fireworks-vfx-unity/11.jpg]{size="medium" align="left" caption="Fireworks trails"}
+::image[/res/projects/ui-stars-fireworks-vfx-unity/10-fireworks-particle-system.jpg]{size="medium" align="left" caption="Fireworks particle system"}
+::image[/res/projects/ui-stars-fireworks-vfx-unity/11-fireworks-trails.jpg]{size="medium" align="left" caption="Fireworks trails"}
 
 ::clear
 
-::image[/res/projects/ui-stars-fireworks-vfx-unity/9.jpg]{caption="Fireworks sub emitters"}
+::image[/res/projects/ui-stars-fireworks-vfx-unity/9-fireworks-sub-emitters.jpg]{caption="Fireworks sub emitters"}
 
 ## References
 
