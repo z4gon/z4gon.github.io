@@ -41,9 +41,9 @@ Using **Stencil Buffer**, **AlphaToMask** and **Shuriken** Particle System in **
 
 ## Final Version
 
-::image[/res/projects/space-portal-shader-unity/9.jpg]{caption="Final version"}
+::image[/res/projects/space-portal-shader-unity/9-final-version.jpg]{caption="Final version"}
 
-::video[/res/projects/space-portal-shader-unity/10.mp4]{caption="Final version in motion"}
+::video[/res/projects/space-portal-shader-unity/10-final.mp4]{caption="Final version in motion"}
 
 ## Implementation
 
@@ -52,8 +52,8 @@ Using **Stencil Buffer**, **AlphaToMask** and **Shuriken** Particle System in **
 - Model a Hemisphere and a Tunnel.
 - Make sure the UVs are mapped in a cylindrical mapping for the tube, so the vortex effect can be animated across the UV.y coordinates.
 
-::image[/res/projects/space-portal-shader-unity/1.jpg]{caption="Hemisphere mesh and UV map in Blender"}
-::image[/res/projects/space-portal-shader-unity/2.jpg]{caption="Tunnel UVs mapped cylindrically in Blender"}
+::image[/res/projects/space-portal-shader-unity/1-hemisphere-uv-map-blender.jpg]{caption="Hemisphere mesh and UV map in Blender"}
+::image[/res/projects/space-portal-shader-unity/2-tunnel-uv-map-blender.jpg]{caption="Tunnel UVs mapped cylindrically in Blender"}
 
 ### Creating Textures in Affinity
 
@@ -61,7 +61,7 @@ Using **Stencil Buffer**, **AlphaToMask** and **Shuriken** Particle System in **
 - Gradient to make the glow inside the portal entrance.
 - Stripes slightly inclined, matching in the sides, to make a helicoidal Tunnel.
 
-::image[/res/projects/space-portal-shader-unity/3.jpg]{caption="Portal mask, glow and tunnel textures in Affinity"}
+::image[/res/projects/space-portal-shader-unity/3-portal-textures-affinity.jpg]{caption="Portal mask, glow and tunnel textures in Affinity"}
 
 ### Portal Mask Shader
 
@@ -99,7 +99,7 @@ fixed4 frag (Varyings IN) : SV_Target
 }
 ```
 
-::image[/res/projects/space-portal-shader-unity/4.jpg]{caption="Portal mask shader"}
+::image[/res/projects/space-portal-shader-unity/4-portal-mask-shader.jpg]{caption="Portal mask shader"}
 
 ### Tunnel Shader
 
@@ -159,7 +159,7 @@ fixed4 frag (Varyings IN) : SV_Target
 }
 ```
 
-::image[/res/projects/space-portal-shader-unity/5.jpg]{caption="Tunnel shader"}
+::image[/res/projects/space-portal-shader-unity/5-tunnel-shader.jpg]{caption="Tunnel shader"}
 
 ### Hemisphere Shader
 
@@ -191,7 +191,7 @@ fixed4 frag (Varyings IN) : SV_Target
 }
 ```
 
-::image[/res/projects/space-portal-shader-unity/6.jpg]{caption="Hemisphere shader"}
+::image[/res/projects/space-portal-shader-unity/6-hemisphere-shader.jpg]{caption="Hemisphere shader"}
 
 ### Glow Shader
 
@@ -208,7 +208,7 @@ ZWrite Off
 Blend SrcAlpha One
 ```
 
-::image[/res/projects/space-portal-shader-unity/7.jpg]{caption="Glow shader"}
+::image[/res/projects/space-portal-shader-unity/7-glow-shader.jpg]{caption="Glow shader"}
 
 ### Particle System
 
@@ -271,7 +271,7 @@ fixed4 frag (Varyings IN) : SV_Target
 }
 ```
 
-::image[/res/projects/space-portal-shader-unity/8.jpg]{caption="Particle system with color over time"}
+::image[/res/projects/space-portal-shader-unity/8-particle-system-color-over-time.jpg]{caption="Particle system with color over time"}
 
 ## References
 
