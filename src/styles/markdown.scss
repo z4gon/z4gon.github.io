@@ -172,7 +172,7 @@
     font-variant-ligatures: none;
     // 0.8125rem = 13px at the default 16px base, but scales with user prefs
     font-size: 0.8125rem;
-    line-height: 1.6;
+    line-height: 1.35;
 
     // dont hash .line, so it matches astro/shiki
     :global(.line)::before {
