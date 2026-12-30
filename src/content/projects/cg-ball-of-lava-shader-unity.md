@@ -38,7 +38,7 @@ Ball of Lava Shader implemented with the **Cg** shader programming language for 
 
 ## Final Version
 
-::video[/res/projects/cg-ball-of-lava-shader-unity/7.mp4]{caption="Final version"}
+::video[/res/projects/cg-ball-of-lava-shader-unity/7-final-version.mp4]{caption="Final version"}
 
 ---
 
@@ -69,7 +69,7 @@ v2f vert (appdata_base v)
 }
 ```
 
-::video[/res/projects/cg-ball-of-lava-shader-unity/1.mp4]{caption="Oscillating shape-shifting"}
+::video[/res/projects/cg-ball-of-lava-shader-unity/1-oscillating.mp4]{caption="Oscillating shape-shifting"}
 
 ## Lighting
 
@@ -101,7 +101,7 @@ v2f vert (appdata_base v)
 }
 ```
 
-::video[/res/projects/cg-ball-of-lava-shader-unity/2.mp4]{caption="Lighting"}
+::video[/res/projects/cg-ball-of-lava-shader-unity/2-lighting.mp4]{caption="Lighting"}
 
 ## Ball of Lava
 
@@ -150,11 +150,11 @@ fixed4 lerpColor(float displacement)
 }
 ```
 
-::video[/res/projects/cg-ball-of-lava-shader-unity/3.mp4]{caption="Ball of Lava"}
-::video[/res/projects/cg-ball-of-lava-shader-unity/4.mp4]{caption="Ball of Lava"}
-::video[/res/projects/cg-ball-of-lava-shader-unity/5.mp4]{caption="Ball of Lava"}
-::video[/res/projects/cg-ball-of-lava-shader-unity/6.mp4]{caption="Ball of Lava"}
-::video[/res/projects/cg-ball-of-lava-shader-unity/7.mp4]{caption="Ball of Lava"}
+::video[/res/projects/cg-ball-of-lava-shader-unity/3-uv-map.mp4]{caption="UV map"}
+::video[/res/projects/cg-ball-of-lava-shader-unity/4-perlin-noise-displace.mp4]{caption="Perlin noise displacement"}
+::video[/res/projects/cg-ball-of-lava-shader-unity/5-grayscale-height.mp4]{caption="Grayscale height"}
+::video[/res/projects/cg-ball-of-lava-shader-unity/6-change-colors.mp4]{caption="Change colors"}
+::video[/res/projects/cg-ball-of-lava-shader-unity/7-final-version.mp4]{caption="Final version"}
 
 ## References
 
