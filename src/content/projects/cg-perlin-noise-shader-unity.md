@@ -112,13 +112,13 @@ float perlin(
 }
 ```
 
-::video[/res/projects/cg-perlin-noise-shader-unity/1.mp4]
+::video[/res/projects/cg-perlin-noise-shader-unity/1-grid-size.mp4]
 
-::video[/res/projects/cg-perlin-noise-shader-unity/2.mp4]
+::video[/res/projects/cg-perlin-noise-shader-unity/2-intensity.mp4]
 
-::video[/res/projects/cg-perlin-noise-shader-unity/3.mp4]
+::video[/res/projects/cg-perlin-noise-shader-unity/3-speed.mp4]
 
-::video[/res/projects/cg-perlin-noise-shader-unity/4.mp4]
+::video[/res/projects/cg-perlin-noise-shader-unity/4-visualize-vectors.mp4]
 
 ## Random Noise
 
@@ -140,7 +140,7 @@ float random(float2 pixel, float seed)
 }
 ```
 
-::image[/res/projects/cg-perlin-noise-shader-unity/27.gif]
+::image[/res/projects/cg-perlin-noise-shader-unity/27-noise.gif]
 
 ## References
 
