@@ -1,5 +1,6 @@
 ---
 date: '2023-01-15T00:00:00.000Z'
+visible: false
 thumbnail:
   imageUrl: /res/projects/duelyst-2/thumbnail.gif
   videoUrl: /res/projects/duelyst-2/thumbnail.mp4
