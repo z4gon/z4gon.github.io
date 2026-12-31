@@ -2,26 +2,62 @@
 
 // Matches NavBar's min-height.
 $navbar-height: 60px;
-$handle-width: 22px;
-$outline-collapsed-width: 64px;
+$outline-collapsed-width: 48px;
+$outline-expanded-width: 350px;
 
-// Used when collapsed, including the default CSS state before JS runs (no
-// flash). Reuses the expanded list as a vertical stack of bars.
-@mixin collapsedState {
-  --indent-step: 0px;
-
+.outline {
+  // Center under the navbar.
+  position: fixed;
+  top: calc(50% + #{$navbar-height * 0.5});
+  left: 0;
+  transform: translateY(-50%);
+  box-sizing: border-box;
+  // Above the carousel, below the fullscreen viewer.
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
   width: $outline-collapsed-width;
-  flex-direction: row-reverse;
-  align-items: stretch;
+  --indent-step: 0px;
+  max-width: calc(100vw - 20px);
+  // Viewport height minus 140px (20px edges + 100px extra).
+  max-height: calc(100vh - 140px);
+  background-color: var(--bg-content-dark);
+  border: 1px solid var(--panel-border);
+  border-left: none;
+  border-radius: 0 10px 10px 0;
 
   .list {
-    padding: 16px 8px;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 6px;
+    min-height: 0;
+    margin: 0;
+    padding: 16px 12px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    list-style: none;
+  }
+
+  .item {
+    @for $depth from 2 through 6 {
+      &[data-depth='#{$depth}'] {
+        --depth: #{$depth - 1};
+      }
+    }
+    padding-left: calc(var(--depth, 0) * var(--indent-step));
   }
 
   .link {
     position: relative;
+    display: block;
     overflow: hidden;
     white-space: nowrap;
+    color: var(--text-color-dim);
+    font-size: 0.85rem;
+    line-height: 1.3;
+    text-decoration: none;
+    overflow-wrap: anywhere;
 
     .linkText {
       // Visually hide the text; keep it in flow for height, and readable.
@@ -42,111 +78,6 @@ $outline-collapsed-width: 64px;
       background-color: currentColor;
       transform: translateY(-50%);
     }
-  }
-
-  .toggle {
-    position: static;
-    flex-shrink: 0;
-    height: auto;
-    border: none;
-    border-radius: 0;
-    background: none;
-    transform: none;
-  }
-
-  .chevron {
-    transform: rotate(-45deg);
-  }
-}
-
-.outline {
-  // Center under the navbar.
-  position: fixed;
-  top: calc(50% + #{$navbar-height * 0.5});
-  left: 0;
-  transform: translateY(-50%);
-  box-sizing: border-box;
-  // Above the carousel, below the fullscreen viewer.
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  width: 350px;
-  // Leave room for the handle on narrow screens.
-  max-width: calc(100vw - #{$handle-width + 2px});
-  // Viewport height minus 140px (20px edges + 100px extra).
-  max-height: calc(100vh - 140px);
-  background-color: var(--bg-content-dark);
-  border: 1px solid var(--panel-border);
-  border-left: none;
-  border-radius: 0 10px 10px 0;
-
-  .toggle {
-    position: absolute;
-    top: 50%;
-    // Sit on the border so there's no seam.
-    right: -1px;
-    transform: translate(100%, -50%);
-    box-sizing: border-box;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    width: $handle-width;
-    height: 40px;
-    padding: 0;
-    border: 1px solid var(--panel-border);
-    border-left: none;
-    border-radius: 0 8px 8px 0;
-    background-color: var(--bg-content-dark);
-    color: var(--text-color-secondary);
-    font: inherit;
-    cursor: pointer;
-
-    &:hover {
-      color: var(--text-color);
-    }
-  }
-
-  .chevron {
-    flex-shrink: 0;
-    width: 7px;
-    height: 7px;
-    border-right: 1.5px solid currentColor;
-    border-bottom: 1.5px solid currentColor;
-    // Left when open, right when collapsed.
-    transform: rotate(135deg);
-  }
-
-  .list {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    gap: 6px;
-    min-height: 0;
-    margin: 0;
-    padding: 16px 20px;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    list-style: none;
-  }
-
-  .item {
-    // Indent 10px per heading level (h1 = 0).
-    @for $depth from 2 through 6 {
-      &[data-depth='#{$depth}'] {
-        --depth: #{$depth - 1};
-      }
-    }
-    padding-left: calc(var(--depth, 0) * var(--indent-step, 10px));
-  }
-
-  .link {
-    display: block;
-    color: var(--text-color-dim);
-    font-size: 0.85rem;
-    line-height: 1.3;
-    text-decoration: none;
-    overflow-wrap: anywhere;
 
     &:visited {
       color: var(--text-color-dim);
@@ -163,14 +94,27 @@ $outline-collapsed-width: 64px;
     }
   }
 
-  &[data-collapsed='true'] {
-    @include collapsedState;
-  }
+  &:hover,
+  &:focus-within {
+    width: $outline-expanded-width;
+    --indent-step: 10px;
 
-  // Default to collapsed before JS runs, so there's no flash.
-  @include breakpoints.below-desktop {
-    &:not([data-collapsed='false']) {
-      @include collapsedState;
+    .list {
+      padding: 16px 20px;
+    }
+
+    .link {
+      overflow: visible;
+      white-space: normal;
+
+      .linkText {
+        display: inline;
+        clip-path: none;
+      }
+
+      &::before {
+        content: none;
+      }
     }
   }
 

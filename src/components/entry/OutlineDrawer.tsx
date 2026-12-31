@@ -2,10 +2,8 @@ import { useEffect, useState } from 'preact/hooks'
 import type { MarkdownHeading } from 'astro'
 import Link from '../link/Link'
 import classNames from '../../utils/classNames'
-import { isDesktop } from '../../utils/responsive'
 import styles from './OutlineDrawer.module.scss'
 
-const OUTLINE_LIST_ID = 'entry-outline-list'
 // Heading counts as visible once it's within this many px of the top.
 const VISIBLE_HEADING_OFFSET_PX = 100
 
@@ -44,45 +42,13 @@ const OutlineDrawer = ({ headings }: OutlineDrawerProps) => {
     }
   }, [headings])
 
-  // Default picked once on mount; resizing doesn't change it.
-  const [userCollapsed, setUserCollapsed] = useState<boolean | null>(null)
-  const isCollapsed = userCollapsed ?? false
-
-  // Set the default on mount; leave it alone if the user already toggled.
-  useEffect(() => {
-    setUserCollapsed((current) => (current === null ? !isDesktop() : current))
-  }, [])
-
   if (headings.length === 0) {
     return null
   }
 
-  const handleToggle = () => {
-    // Use saved state, or the viewport default if clicked before mount.
-    const currentlyCollapsed = userCollapsed ?? !isDesktop()
-    setUserCollapsed(!currentlyCollapsed)
-  }
-
-  // Unset before mount so CSS can pick the default.
   return (
-    <nav
-      className={styles.outline}
-      aria-label="Table of contents"
-      data-collapsed={
-        userCollapsed === null ? undefined : String(userCollapsed)
-      }
-    >
-      <button
-        type="button"
-        className={styles.toggle}
-        onClick={handleToggle}
-        aria-label="Table of Content"
-        aria-expanded={!isCollapsed}
-        aria-controls={OUTLINE_LIST_ID}
-      >
-        <span className={styles.chevron} aria-hidden="true" />
-      </button>
-      <ol id={OUTLINE_LIST_ID} className={styles.list}>
+    <nav className={styles.outline} aria-label="Table of contents">
+      <ol className={styles.list}>
         {headings.map((heading) => {
           const isActive = heading.slug === visibleSlug
           return (
