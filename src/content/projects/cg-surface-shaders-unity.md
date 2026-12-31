@@ -41,11 +41,11 @@ summary: Lambert Lighting, Blinn-Phong Lighting and Custom Lighting models.
 
 ## Final Version
 
-::video[/res/projects/cg-surface-shaders-unity/4.mp4]
+::video[/res/projects/cg-surface-shaders-unity/4-environment-mapping.mp4]
 
-::video[/res/projects/cg-surface-shaders-unity/8a.mp4]
+::video[/res/projects/cg-surface-shaders-unity/8a-toon-shading-ramp.mp4]
 
-::video[/res/projects/cg-surface-shaders-unity/9.mp4]
+::video[/res/projects/cg-surface-shaders-unity/9-standard-lighting-shader.mp4]
 
 Standard Surface Shaders written in Cg for Unity Built-in RP
 
@@ -88,7 +88,7 @@ Shader "Custom/1_StandardSurface"
 }
 ```
 
-::video[/res/projects/cg-surface-shaders-unity/1.mp4]
+::video[/res/projects/cg-surface-shaders-unity/1-basic-standard-surface.mp4]
 
 ### How Lambert Lighting Works
 
@@ -111,7 +111,7 @@ void surf (Input IN, inout SurfaceOutput o)
 }
 ```
 
-::video[/res/projects/cg-surface-shaders-unity/2.mp4]
+::video[/res/projects/cg-surface-shaders-unity/2-normal-maps.mp4]
 
 ## Fresnel
 
@@ -127,7 +127,7 @@ float fresnel = max(0.0, _FresnelWidth - fresnelDot); // fresnelDot is zero when
 o.Emission = _FresnelColor * pow(fresnel, _FresnelPower);
 ```
 
-::video[/res/projects/cg-surface-shaders-unity/3.mp4]
+::video[/res/projects/cg-surface-shaders-unity/3-fresnel.mp4]
 
 ## Environment Mapping
 
@@ -154,7 +154,7 @@ void surf (Input IN, inout SurfaceOutput o)
 }
 ```
 
-::video[/res/projects/cg-surface-shaders-unity/4.mp4]
+::video[/res/projects/cg-surface-shaders-unity/4-environment-mapping.mp4]
 
 ## Bump Reflections
 
@@ -176,7 +176,7 @@ struct Input
 o.Emission = texCUBE(_SkyBox, WorldReflectionVector(IN, o.Normal)).rgb;
 ```
 
-::video[/res/projects/cg-surface-shaders-unity/5.mp4]
+::video[/res/projects/cg-surface-shaders-unity/5-bump-reflections.mp4]
 
 ## Blinn-Phong
 
@@ -204,7 +204,7 @@ void surf (Input IN, inout SurfaceOutput o)
 }
 ```
 
-::video[/res/projects/cg-surface-shaders-unity/6.mp4]
+::video[/res/projects/cg-surface-shaders-unity/6-blinn-phong.mp4]
 
 ### How Blinn-Phong Lighting Works
 
@@ -234,7 +234,7 @@ half4 LightingMyCustomLambert (SurfaceOutput s, half3 lightDir, half atten){
 }
 ```
 
-::video[/res/projects/cg-surface-shaders-unity/7.mp4]
+::video[/res/projects/cg-surface-shaders-unity/7-custom-lambert.mp4]
 
 ## Toon Shading
 
@@ -274,9 +274,9 @@ Pass {
 }
 ```
 
-::video[/res/projects/cg-surface-shaders-unity/8a.mp4]
+::video[/res/projects/cg-surface-shaders-unity/8a-toon-shading-ramp.mp4]
 
-::video[/res/projects/cg-surface-shaders-unity/8b.mp4]
+::video[/res/projects/cg-surface-shaders-unity/8b-toon-shading-outline.mp4]
 
 ## Standard Lighting Shader
 
@@ -304,7 +304,7 @@ void surf (Input IN, inout SurfaceOutputStandard o)
 }
 ```
 
-::video[/res/projects/cg-surface-shaders-unity/9.mp4]
+::video[/res/projects/cg-surface-shaders-unity/9-standard-lighting-shader.mp4]
 
 ## With Vertex Shader
 
@@ -322,7 +322,7 @@ void vert(inout appdata_full v)
 }
 ```
 
-::video[/res/projects/cg-surface-shaders-unity/10.mp4]
+::video[/res/projects/cg-surface-shaders-unity/10-with-vertex-shader.mp4]
 
 ## Manual Light Shadow
 
@@ -395,7 +395,7 @@ Pass
 }
 ```
 
-::image[/res/projects/cg-surface-shaders-unity/11.png]
+::image[/res/projects/cg-surface-shaders-unity/11-manual-light-shadow.png]
 
 ## References
 
