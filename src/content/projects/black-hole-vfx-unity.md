@@ -44,7 +44,7 @@ Implemented with Shader Graph, Shuriken Particle System and VFX Graph for the UR
 ::video[/res/projects/black-hole-vfx-unity/black-hole-orbiting-camera.mp4]{caption="Black hole rotating, orbiting camera" align="right" size="medium"}
 ::clear
 
-::image[/res/projects/black-hole-vfx-unity/black-hole-finished.jpg]{size="large" caption="Finished black hole"}
+::image[/res/projects/black-hole-vfx-unity/black-hole-finished.jpg]{size="large"}
 
 <br/>
 
@@ -104,7 +104,7 @@ Implemented with Shader Graph, Shuriken Particle System and VFX Graph for the UR
 - Make the particles **rotate** with **Rotation over Lifetime**.
 - Make the particles spawn with random rotation and size, between two given numbers.
 
-::image[/res/projects/black-hole-vfx-unity/twirl-particle-system.jpg]{caption="Twirl particle system setup"}
+::image[/res/projects/black-hole-vfx-unity/twirl-particle-system.jpg]
 
 ### Rotating Particles VFX Graph
 

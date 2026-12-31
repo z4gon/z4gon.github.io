@@ -48,7 +48,7 @@ Polyhedral sci-fi shield Shader implemented with HLSL/ShaderGraph and VFX Graph 
 
 ::image[/res/projects/sci-fi-shield-shader-unity/21-final-version.jpg]{caption="Final shield effect in Unity"}
 
-::video[/res/projects/sci-fi-shield-shader-unity/1-final.mp4]{caption="Final version preview"}
+::video[/res/projects/sci-fi-shield-shader-unity/1-final.mp4]
 
 ::video[/res/projects/sci-fi-shield-shader-unity/2-colors.mp4]{caption="Shield color variations"}
 
@@ -221,13 +221,13 @@ float3 displacedPostitionOS =  IN.positionOS.xyz + (IN.normal.xyz * displacement
 - Implement the **Back Color** and the **Front Fresnel Color**.
 - Use a **Branch** Node and a **Is Front Face** Node to decide which to use.
 
-::image[/res/projects/sci-fi-shield-shader-unity/12-shadergraph-front-back-color.jpg]{caption="Front and back color branch in Shader Graph"}
+::image[/res/projects/sci-fi-shield-shader-unity/12-shadergraph-front-back-color.jpg]
 
 ##### Perlin Noise Custom Function Node
 
 - Use a **Custom Function** Node to use the PerlinNoise HLSL Function.
 
-::image[/res/projects/sci-fi-shield-shader-unity/13-shadergraph-perlin-noise-custom-function.jpg]{caption="Perlin noise custom function node in Shader Graph"}
+::image[/res/projects/sci-fi-shield-shader-unity/13-shadergraph-perlin-noise-custom-function.jpg]
 
 - Use the **X and Y coordinates of the normal in object space** to calculate the perlin noise.
 - **Multiply** the perlin noise value by the **DisplacementAmount**, and then **clamp** it.
@@ -238,8 +238,8 @@ float3 displacedPostitionOS =  IN.positionOS.xyz + (IN.normal.xyz * displacement
 
 - **Displace** the **vertices** along the **normals** using this calculated displacement.
 
-::image[/res/projects/sci-fi-shield-shader-unity/15-shadergraph-vertex-displacement-1.jpg]{caption="Vertex displacement node setup in Shader Graph"}
-::image[/res/projects/sci-fi-shield-shader-unity/16-shadergraph-vertex-displacement-2.jpg]{caption="Vertex displacement output in Shader Graph"}
+::image[/res/projects/sci-fi-shield-shader-unity/15-shadergraph-vertex-displacement-1.jpg]
+::image[/res/projects/sci-fi-shield-shader-unity/16-shadergraph-vertex-displacement-2.jpg]
 
 ### Animations
 

@@ -46,17 +46,17 @@ Using VFX Graph and Shader Graph in Unity **Unity 2021.3.10f1**
 
 [Ice Attack VFX by Gabriel Aguiar](https://www.youtube.com/watch?v=gfOaGvNQ28U)
 
-::video[/res/projects/ice-attack-vfx-unity/1-ground-textures.mp4]{caption="Ground Textures"}
+::video[/res/projects/ice-attack-vfx-unity/1-ground-textures.mp4]
 
 ### Ground Textures Sub VFX Graph
 
-::image[/res/projects/ice-attack-vfx-unity/graphs/ground-texture-sub-graph-vfx.png]{size="large" caption="Ground Textures Sub VFX Graph"}
+::image[/res/projects/ice-attack-vfx-unity/graphs/ground-texture-sub-graph-vfx.png]{size="large"}
 
 ## Spike Mesh
 
 ### Blender 3D Modeling
 
-::video[/res/projects/ice-attack-vfx-unity/2-spike-mesh.mp4]{caption="Spike Mesh Modeling"}
+::video[/res/projects/ice-attack-vfx-unity/2-spike-mesh.mp4]
 
 ### Dissolve/Fresnel Shader
 
@@ -67,21 +67,21 @@ Using VFX Graph and Shader Graph in Unity **Unity 2021.3.10f1**
 
 ### Shader Graph
 
-::image[/res/projects/ice-attack-vfx-unity/graphs/dissolve-fresnel-shader-graph.png]{caption="Dissolve Fresnel Shader Graph"}
+::image[/res/projects/ice-attack-vfx-unity/graphs/dissolve-fresnel-shader-graph.png]
 
 ### Spike VFX
 
-::video[/res/projects/ice-attack-vfx-unity/5-spikes.mp4]{caption="Spike VFX"}
+::video[/res/projects/ice-attack-vfx-unity/5-spikes.mp4]
 
 ### Spikes Sub VFX Graph
 
-::image[/res/projects/ice-attack-vfx-unity/graphs/spikes-sub-graph-vfx.png]{size="large" caption="Spike Sub VFX Graph"}
+::image[/res/projects/ice-attack-vfx-unity/graphs/spikes-sub-graph-vfx.png]{size="large"}
 
 ## Snow Mesh
 
 ### Blender 3D Modeling
 
-::video[/res/projects/ice-attack-vfx-unity/6-snow-mesh.mp4]{caption="Spike Mesh Modeling"}
+::video[/res/projects/ice-attack-vfx-unity/6-snow-mesh.mp4]
 
 ### Snow + Spike VFX
 
@@ -89,19 +89,19 @@ Using VFX Graph and Shader Graph in Unity **Unity 2021.3.10f1**
 
 ### Snow Sub VFX Graph
 
-::image[/res/projects/ice-attack-vfx-unity/graphs/snow-sub-graph-vfx.png]{size="large" caption="Snow Sub VFX Graph"}
+::image[/res/projects/ice-attack-vfx-unity/graphs/snow-sub-graph-vfx.png]{size="large"}
 
 ## 3 Waves
 
-::video[/res/projects/ice-attack-vfx-unity/8-waves.mp4]{caption="3 Waves"}
+::video[/res/projects/ice-attack-vfx-unity/8-waves.mp4]
 
 ### Wave Sub VFX Graph
 
-::image[/res/projects/ice-attack-vfx-unity/graphs/wave-sub-graph-vfx.png]{size="large" caption="Wave VFX Graph"}
+::image[/res/projects/ice-attack-vfx-unity/graphs/wave-sub-graph-vfx.png]{size="large"}
 
 ### Main VFX Graph
 
-::image[/res/projects/ice-attack-vfx-unity/graphs/main-vfx-graph.png]{size="full" caption="Main VFX Graph"}
+::image[/res/projects/ice-attack-vfx-unity/graphs/main-vfx-graph.png]{size="full"}
 
 ## Implementation explained
 

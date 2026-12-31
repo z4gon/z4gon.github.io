@@ -61,7 +61,7 @@ Made with Shader Graph in **Unity 2022.3.3f1**.
 
 Calculates the depth of the water using the Scene Depth node and the Screen Postion node. Then scales it down and clamps it to a 0..1 value to be able to use it for lerping colors later.
 
-::image[/res/projects/water-shader-unity/depth_fade_sub_graph.png]{caption="Depth fade sub graph"}
+::image[/res/projects/water-shader-unity/depth_fade_sub_graph.png]
 
 ### Understanding Fragment Depth vs Scene Depth (Depth Texture)
 
@@ -69,7 +69,7 @@ Calculates the depth of the water using the Scene Depth node and the Screen Post
 
 How objects that are occluded by the object with the shader are used by the shader.
 
-::image[/res/projects/water-shader-unity/fragment_depth_vs_scene_depth.png]{caption="Fragment depth vs Scene depth"}
+::image[/res/projects/water-shader-unity/fragment_depth_vs_scene_depth.png]
 
 ### Water color section (lerp)
 
@@ -77,7 +77,7 @@ How objects that are occluded by the object with the shader are used by the shad
 
 Lerp between shallow water color and deep water color, using the Depth Fade sub graph.
 
-::image[/res/projects/water-shader-unity/water_color_section.png]{caption="Water color section"}
+::image[/res/projects/water-shader-unity/water_color_section.png]
 
 ## Refraction effect
 
@@ -97,7 +97,7 @@ Apply refractions to the Scene Depth calculation.
 
 Tiles and offsets UV coordinates given a speed and a scale.
 
-::image[/res/projects/water-shader-unity/uv_movement_sub_graph.png]{caption="UV Movement sub graph"}
+::image[/res/projects/water-shader-unity/uv_movement_sub_graph.png]
 
 ### Refraction section (normal gradient with scene color)
 
@@ -105,7 +105,7 @@ Tiles and offsets UV coordinates given a speed and a scale.
 
 Generate a normals map from a time looped gradient noise, then add it to the Screen Position to displace it. Use these UVs from screen position to get a displaced and deformed Scene Color from objects behind.
 
-::image[/res/projects/water-shader-unity/water_refraction_section.png]{caption="Water Refraction section"}
+::image[/res/projects/water-shader-unity/water_refraction_section.png]
 
 ## Foam effect
 
@@ -113,7 +113,7 @@ Generate a normals map from a time looped gradient noise, then add it to the Scr
 
 Looped gradient noise, stepped by the depth fade calculation. Then lerped with the depth fade colors, and finally lerped with the refraction of the scene color.
 
-::video[/res/projects/water-shader-unity/water_foam.mp4]{caption="Foam effect"}
+::video[/res/projects/water-shader-unity/water_foam.mp4]
 
 ### Foam section (stepped gradient noise)
 
@@ -123,7 +123,7 @@ Generate a Depth Fade 0..1 value, to then use as Step against a looped gradient 
 
 Finally use this stepped alpha for the foam, and lerp the water depth colors with the foam color, using this stepped alpha.
 
-::image[/res/projects/water-shader-unity/water_foam_section.png]{caption="Water Foam section"}
+::image[/res/projects/water-shader-unity/water_foam_section.png]
 
 ## Waves effect
 
@@ -131,7 +131,7 @@ Finally use this stepped alpha for the foam, and lerp the water depth colors wit
 
 Normal vectors transformed with a gradient noise. Then added to the position vectors to displace the geometry.
 
-::video[/res/projects/water-shader-unity/water_waves.mp4]{caption="Waves effect"}
+::video[/res/projects/water-shader-unity/water_waves.mp4]
 
 ### Waves section (displacing the geometry)
 
@@ -139,13 +139,13 @@ Normal vectors transformed with a gradient noise. Then added to the position vec
 
 Time loop a gradient noise to transform the normal vectors, then add these vectors to the position vector.
 
-::image[/res/projects/water-shader-unity/water_waves_section.png]{caption="Water Waves section"}
+::image[/res/projects/water-shader-unity/water_waves_section.png]
 
 ## Complete Graph
 
 All the sections working together.
 
-::image[/res/projects/water-shader-unity/complete_graph.png]{caption="Complete Graph"}
+::image[/res/projects/water-shader-unity/complete_graph.png]
 
 ## Scene objects setup
 
@@ -153,7 +153,7 @@ Integrating low poly assets from the asset store.
 
 [Low-Poly Simple Nature Pack](https://assetstore.unity.com/packages/3d/environments/landscapes/low-poly-simple-nature-pack-162153)
 
-::image[/res/projects/water-shader-unity/scene_objects.gif]{caption="Scene objects setup"}
+::image[/res/projects/water-shader-unity/scene_objects.gif]
 
 ## Implementation explained
 

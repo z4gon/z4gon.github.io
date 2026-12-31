@@ -41,9 +41,9 @@ Using **Stencil Buffer**, **AlphaToMask** and **Shuriken** Particle System in **
 
 ## Final Version
 
-::image[/res/projects/space-portal-shader-unity/9-final-version.jpg]{caption="Final version"}
+::image[/res/projects/space-portal-shader-unity/9-final-version.jpg]
 
-::video[/res/projects/space-portal-shader-unity/10-final.mp4]{caption="Final version in motion"}
+::video[/res/projects/space-portal-shader-unity/10-final.mp4]
 
 ## Implementation
 
@@ -99,7 +99,7 @@ fixed4 frag (Varyings IN) : SV_Target
 }
 ```
 
-::image[/res/projects/space-portal-shader-unity/4-portal-mask-shader.jpg]{caption="Portal mask shader"}
+::image[/res/projects/space-portal-shader-unity/4-portal-mask-shader.jpg]
 
 ### Tunnel Shader
 
@@ -159,7 +159,7 @@ fixed4 frag (Varyings IN) : SV_Target
 }
 ```
 
-::image[/res/projects/space-portal-shader-unity/5-tunnel-shader.jpg]{caption="Tunnel shader"}
+::image[/res/projects/space-portal-shader-unity/5-tunnel-shader.jpg]
 
 ### Hemisphere Shader
 
@@ -191,7 +191,7 @@ fixed4 frag (Varyings IN) : SV_Target
 }
 ```
 
-::image[/res/projects/space-portal-shader-unity/6-hemisphere-shader.jpg]{caption="Hemisphere shader"}
+::image[/res/projects/space-portal-shader-unity/6-hemisphere-shader.jpg]
 
 ### Glow Shader
 
@@ -208,7 +208,7 @@ ZWrite Off
 Blend SrcAlpha One
 ```
 
-::image[/res/projects/space-portal-shader-unity/7-glow-shader.jpg]{caption="Glow shader"}
+::image[/res/projects/space-portal-shader-unity/7-glow-shader.jpg]
 
 ### Particle System
 
@@ -271,7 +271,7 @@ fixed4 frag (Varyings IN) : SV_Target
 }
 ```
 
-::image[/res/projects/space-portal-shader-unity/8-particle-system-color-over-time.jpg]{caption="Particle system with color over time"}
+::image[/res/projects/space-portal-shader-unity/8-particle-system-color-over-time.jpg]
 
 ## References
 

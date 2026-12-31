@@ -39,9 +39,9 @@ Made with HLSL and ShaderGraph for the URP in **Unity 2021.3.10f1**
 
 ## Final Version
 
-::image[/res/projects/character-skin-transition-shader-unity/11-final-version.jpg]{caption="Final version"}
+::image[/res/projects/character-skin-transition-shader-unity/11-final-version.jpg]
 
-::video[/res/projects/character-skin-transition-shader-unity/12-final-version-in-motion.mp4]{caption="Final version in motion"}
+::video[/res/projects/character-skin-transition-shader-unity/12-final-version-in-motion.mp4]
 
 ## Implementation
 
@@ -59,7 +59,7 @@ Made with HLSL and ShaderGraph for the URP in **Unity 2021.3.10f1**
 - Implement a custom function that transitions between the two textures that define the different suits.
 
 ::image[/res/projects/character-skin-transition-shader-unity/3-skin-transition-unity.jpg]{caption="Applied Lit Shader Graph"}
-::image[/res/projects/character-skin-transition-shader-unity/4-shader-graph.jpg]{caption="Lit Shader Graph"}
+::image[/res/projects/character-skin-transition-shader-unity/4-shader-graph.jpg]
 
 #### HLSL Custom Function
 
@@ -96,7 +96,7 @@ void TransitionTextures_half(
 }
 ```
 
-::image[/res/projects/character-skin-transition-shader-unity/5-hlsl-custom-function.jpg]{caption="HLSL custom function"}
+::image[/res/projects/character-skin-transition-shader-unity/5-hlsl-custom-function.jpg]
 
 #### Sub Graph
 
@@ -104,7 +104,7 @@ void TransitionTextures_half(
 - This sub graph will be reused for **Albedo** and **Emission**.
 - Because we also need to transition the Emission to match the main texture change.
 
-::image[/res/projects/character-skin-transition-shader-unity/6-sub-graph.jpg]{caption="Sub Graph"}
+::image[/res/projects/character-skin-transition-shader-unity/6-sub-graph.jpg]
 
 #### HDR
 
@@ -115,7 +115,7 @@ void TransitionTextures_half(
 
 ::image[/res/projects/character-skin-transition-shader-unity/7-hdr-color-intensity.jpg]{caption="HDR Bloom"}
 
-::image[/res/projects/character-skin-transition-shader-unity/8-hdr-urp-asset.jpg]{size="medium" caption="HDR Settings"}
+::image[/res/projects/character-skin-transition-shader-unity/8-hdr-urp-asset.jpg]{size="medium"}
 
 #### Fresnel
 
@@ -163,7 +163,7 @@ fixed4 frag (v2f i) : SV_Target
 }
 ```
 
-::image[/res/projects/character-skin-transition-shader-unity/9-fresnel.jpg]{caption="Fresnel"}
+::image[/res/projects/character-skin-transition-shader-unity/9-fresnel.jpg]
 
 ### C# Script
 

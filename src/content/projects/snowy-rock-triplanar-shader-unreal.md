@@ -43,9 +43,9 @@ Implemented with Triplanar Projection and Normals Orientation in **Unreal Engine
 
 ## Final Version
 
-::image[/res/projects/snowy-rock-triplanar-shader-unreal/24-final-result.jpg]{caption="Final result"}
+::image[/res/projects/snowy-rock-triplanar-shader-unreal/24-final-result.jpg]
 
-::video[/res/projects/snowy-rock-triplanar-shader-unreal/1-final-result.mp4]{caption="Final result in motion"}
+::video[/res/projects/snowy-rock-triplanar-shader-unreal/1-final-result.mp4]
 
 ## Implementation
 
@@ -82,7 +82,7 @@ Implemented with Triplanar Projection and Normals Orientation in **Unreal Engine
 
 - Implement a basic material using each of the textures for the corresponding property in the shader.
 
-::image[/res/projects/snowy-rock-triplanar-shader-unreal/4-basic-rock-material.jpg]{caption="Basic rock material"}
+::image[/res/projects/snowy-rock-triplanar-shader-unreal/4-basic-rock-material.jpg]
 
 #### Triplanar Projection Material
 
@@ -117,7 +117,7 @@ Implemented with Triplanar Projection and Normals Orientation in **Unreal Engine
 - We can then reuse this in other materials.
 - In the main **Triplanar Surface** **Material**, we now use the **Triplanar Projection** **Material Function** for each of the texures.
 
-::image[/res/projects/snowy-rock-triplanar-shader-unreal/11-triplanar-projection-material-function.jpg]{caption="Triplanar Projection material function"}
+::image[/res/projects/snowy-rock-triplanar-shader-unreal/11-triplanar-projection-material-function.jpg]
 ::image[/res/projects/snowy-rock-triplanar-shader-unreal/12-triplanar-material.jpg]{caption="Triplanar material using the function"}
 
 ### Material Instances
@@ -125,7 +125,7 @@ Implemented with Triplanar Projection and Normals Orientation in **Unreal Engine
 - By making instances of a base material, we just change the parametrized textures and values.
 - Make a material instance of the Triplanar Surface Material, to implement the Rock Material Instance.
 
-::image[/res/projects/snowy-rock-triplanar-shader-unreal/13-rock-material-instance.jpg]{caption="Rock material instance"}
+::image[/res/projects/snowy-rock-triplanar-shader-unreal/13-rock-material-instance.jpg]
 ::image[/res/projects/snowy-rock-triplanar-shader-unreal/14-rock-material-instance-applied.jpg]{caption="Rock material instance applied"}
 
 ### Snow Material
@@ -168,7 +168,7 @@ Implemented with Triplanar Projection and Normals Orientation in **Unreal Engine
 
 - Final result.
 
-::image[/res/projects/snowy-rock-triplanar-shader-unreal/24-final-result.jpg]{caption="Final result"}
+::image[/res/projects/snowy-rock-triplanar-shader-unreal/24-final-result.jpg]
 
 ## References
 

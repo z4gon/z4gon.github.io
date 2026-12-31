@@ -38,7 +38,7 @@ Ball of Lava Shader implemented with the **Cg** shader programming language for 
 
 ## Final Version
 
-::video[/res/projects/cg-ball-of-lava-shader-unity/7-final-version.mp4]{caption="Final version"}
+::video[/res/projects/cg-ball-of-lava-shader-unity/7-final-version.mp4]
 
 ## Oscillating shape-shifting
 
@@ -67,7 +67,7 @@ v2f vert (appdata_base v)
 }
 ```
 
-::video[/res/projects/cg-ball-of-lava-shader-unity/1-oscillating.mp4]{caption="Oscillating shape-shifting"}
+::video[/res/projects/cg-ball-of-lava-shader-unity/1-oscillating.mp4]
 
 ## Lighting
 
@@ -99,7 +99,7 @@ v2f vert (appdata_base v)
 }
 ```
 
-::video[/res/projects/cg-ball-of-lava-shader-unity/2-lighting.mp4]{caption="Lighting"}
+::video[/res/projects/cg-ball-of-lava-shader-unity/2-lighting.mp4]
 
 ## Ball of Lava
 

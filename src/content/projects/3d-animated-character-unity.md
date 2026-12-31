@@ -47,9 +47,9 @@ Modelled, Textured and Animated in Blender, later setup in **Unity 2021.3.10f1**
 
 ## Final Version
 
-::image[/res/projects/3d-animated-character-unity/34-final-result.jpg]{caption="Final result"}
+::image[/res/projects/3d-animated-character-unity/34-final-result.jpg]
 
-::video[/res/projects/3d-animated-character-unity/samus.mp4]{caption="Final result in motion"}
+::video[/res/projects/3d-animated-character-unity/samus.mp4]
 
 ## Implementation
 
@@ -144,7 +144,7 @@ Modelled, Textured and Animated in Blender, later setup in **Unity 2021.3.10f1**
 - Add the bone constraint for inverse kinematics, pointing to these bones.
 - Use IK for simplifying the complex movements in the animations.
 
-::image[/res/projects/3d-animated-character-unity/20-inverse-kinematics.jpg]{caption="Inverse kinematics setup"}
+::image[/res/projects/3d-animated-character-unity/20-inverse-kinematics.jpg]
 
 ### Animation
 
@@ -158,31 +158,31 @@ Modelled, Textured and Animated in Blender, later setup in **Unity 2021.3.10f1**
 
 - A slow animation showing the character while idle, it includes a weigh shift between the legs, and the head looking towards the distance.
 
-::image[/res/projects/3d-animated-character-unity/21-idle-animation.jpg]{caption="Idle animation"}
+::image[/res/projects/3d-animated-character-unity/21-idle-animation.jpg]
 
 #### Walking Animation
 
 - A full walking cycle, with torso movement included.
 
-::image[/res/projects/3d-animated-character-unity/24-walking-animation.jpg]{caption="Walking animation"}
+::image[/res/projects/3d-animated-character-unity/24-walking-animation.jpg]
 
 #### Running Animation
 
 - A full running cycle, with torso movement included.
 
-::image[/res/projects/3d-animated-character-unity/25-running-animation.jpg]{caption="Running animation"}
+::image[/res/projects/3d-animated-character-unity/25-running-animation.jpg]
 
 #### Fight Combo Animation
 
 - A full martial arts combo with fist punches, uppercut, and leg movements.
 
-::image[/res/projects/3d-animated-character-unity/26-fight-combo-animation.jpg]{caption="Fight combo animation"}
+::image[/res/projects/3d-animated-character-unity/26-fight-combo-animation.jpg]
 
 #### Level Up Animation
 
 - Levitation animation for level ups.
 
-::image[/res/projects/3d-animated-character-unity/35-level-up-animation.jpg]{caption="Level up animation"}
+::image[/res/projects/3d-animated-character-unity/35-level-up-animation.jpg]
 
 #### Fighting Stance Animation
 
@@ -190,7 +190,7 @@ Modelled, Textured and Animated in Blender, later setup in **Unity 2021.3.10f1**
 - After finishing an attack, if a certain amount of time passes without performing any other attack, the character will transition to the idle animation.
 - Walking and running also trigger this fighting stance state.
 
-::image[/res/projects/3d-animated-character-unity/27-fighting-stance-animation.jpg]{caption="Fighting stance animation"}
+::image[/res/projects/3d-animated-character-unity/27-fighting-stance-animation.jpg]
 
 ### Importing Animations into Unity
 
@@ -210,7 +210,7 @@ Modelled, Textured and Animated in Blender, later setup in **Unity 2021.3.10f1**
 
 - Use the Third Person Character controller asset.
 
-::image[/res/projects/3d-animated-character-unity/30-third-person-controller.jpg]{caption="Third Person Character Controller"}
+::image[/res/projects/3d-animated-character-unity/30-third-person-controller.jpg]
 
 #### Input System
 

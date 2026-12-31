@@ -58,20 +58,20 @@ A ground slash attack vfx implemented with a Mesh, decal textures, VFX Graph and
 
 ### Spawn over distance and leave a trail
 
-::video[/res/projects/ground-slash-vfx-unity/6-spawn-over-distance.mp4]{caption="Spawn over Distance"}
-::video[/res/projects/ground-slash-vfx-unity/7-spawn-trail.mp4]{caption="Trail"}
+::video[/res/projects/ground-slash-vfx-unity/6-spawn-over-distance.mp4]
+::video[/res/projects/ground-slash-vfx-unity/7-spawn-trail.mp4]
 
 ### Decals
 
-::video[/res/projects/ground-slash-vfx-unity/8-decals.mp4]{caption="Decals"}
+::video[/res/projects/ground-slash-vfx-unity/8-decals.mp4]
 
 ## First Person Character Controller
 
-::video[/res/projects/ground-slash-vfx-unity/9-first-person-character-controller.mp4]{caption="First Person Character Controller"}
+::video[/res/projects/ground-slash-vfx-unity/9-first-person-character-controller.mp4]
 
 ## Adjust Dynamically to Terrain
 
-::video[/res/projects/ground-slash-vfx-unity/10-ground-shooter-script.mp4]{caption="Adjust Dynamically to Terrain"}
+::video[/res/projects/ground-slash-vfx-unity/10-ground-shooter-script.mp4]
 
 ## Debris
 
@@ -86,7 +86,7 @@ A ground slash attack vfx implemented with a Mesh, decal textures, VFX Graph and
 
 ### VFX Graph
 
-::image[/res/projects/ground-slash-vfx-unity/graphs/vfx-graph.png]{caption="VFX Graph"}
+::image[/res/projects/ground-slash-vfx-unity/graphs/vfx-graph.png]
 
 ## Implementation explained
 
