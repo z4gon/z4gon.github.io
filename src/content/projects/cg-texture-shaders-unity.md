@@ -48,7 +48,7 @@ _MainTexture("Main Texture", 2D) = "white" {}
 fixed3 color = tex2D(_MainTexture, uv).rgb;
 ```
 
-::image[/res/projects/cg-texture-shaders-unity/1.gif]{}
+::image[/res/projects/cg-texture-shaders-unity/1-simple-2d-texture.gif]{}
 
 ### Flip Texture
 
@@ -61,7 +61,7 @@ float2 uv = float2(
 );
 ```
 
-::video[/res/projects/cg-texture-shaders-unity/1b.mp4]{}
+::video[/res/projects/cg-texture-shaders-unity/1b-flip-texture.mp4]{}
 
 ### Grayscale
 
@@ -71,7 +71,7 @@ float2 uv = float2(
 fixed3 color = _Grayscale ? texColor.rrr : texColor.rgb;
 ```
 
-::image[/res/projects/cg-texture-shaders-unity/1c.gif]{}
+::image[/res/projects/cg-texture-shaders-unity/1c-grayscale.gif]{}
 
 ### Rotate Texture
 
@@ -82,7 +82,7 @@ float2x2 rotation = getRotationMatrix2D(UNITY_PI * _RotationAngle);
 uv = mul(uv - _RotationCenter.xy, rotation) + _RotationCenter.xy;
 ```
 
-::video[/res/projects/cg-texture-shaders-unity/1d.mp4]{}
+::video[/res/projects/cg-texture-shaders-unity/1d-rotate-texture.mp4]{}
 
 ## Ripple Effect
 
@@ -112,7 +112,7 @@ fixed4 frag (v2f i) : COLOR
 }
 ```
 
-::video[/res/projects/cg-texture-shaders-unity/2.mp4]{}
+::video[/res/projects/cg-texture-shaders-unity/2-ripple-effect.mp4]{}
 
 ## Ripple Transition
 
@@ -166,7 +166,7 @@ float4 blend = lerp(texColorA, texColorB, currentFade);
 fixed3 color = blend.rgb;
 ```
 
-::video[/res/projects/cg-texture-shaders-unity/3.mp4]{}
+::video[/res/projects/cg-texture-shaders-unity/3-ripple-transition.mp4]{}
 
 ### References
 
