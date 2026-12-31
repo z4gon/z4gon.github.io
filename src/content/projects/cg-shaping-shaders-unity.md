@@ -42,10 +42,6 @@ summary: Simple Unlit Shaders in the Built-in RP in Unity.
 - SONAR gradient using atan2 and angles subtraction to measure the angle in radians from the SONAR line.
 - Using Cg semantics for compatibility with different GPU hardware.
 
-## Final Version
-
-::video[/res/projects/cg-shaping-shaders-unity/thumbnail.mp4]
-
 A collection of Shaping Shaders written in **Cg** for the **Built-in RP** in Unity, from basic to advanced.
 
 ## Simple Red Unlit Shader
