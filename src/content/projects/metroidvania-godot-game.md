@@ -5,17 +5,6 @@ thumbnail:
   imageUrl: /res/projects/metroidvania-godot-game/thumbnail.gif
   videoUrl: /res/projects/metroidvania-godot-game/thumbnail.mp4
 metaImageUrl: /res/projects/metroidvania-godot-game/thumbnail.gif
-carousel:
-  imagesUrls:
-    - /res/projects/metroidvania-godot-game/0.jpg
-    - /res/projects/metroidvania-godot-game/5.jpg
-    - /res/projects/metroidvania-godot-game/4.jpg
-    - /res/projects/metroidvania-godot-game/3.jpg
-    - /res/projects/metroidvania-godot-game/2.jpg
-    - /res/projects/metroidvania-godot-game/1.jpg
-  videosUrls:
-    - /res/projects/metroidvania-godot-game/1.mp4
-    - /res/projects/metroidvania-godot-game/2.mp4
 title: Metroidvania Game in Godot Engine
 subtitle: Made with Godot Engine 3.5.1
 tags:
@@ -57,11 +46,11 @@ A basic game made in Godot, following the course: https://heartbeast-gamedev-sch
 
 ## Final Version
 
-::video[/res/projects/metroidvania-godot-game/10-metroidvania-finished-1.mp4]{caption="Final version gameplay 1"}
+::video[/res/projects/metroidvania-godot-game/10-metroidvania-finished-1.mp4]{caption="Fighting Enemies"}
 
-::video[/res/projects/metroidvania-godot-game/10-metroidvania-finished-2.mp4]{caption="Final version gameplay 2"}
+::video[/res/projects/metroidvania-godot-game/10-metroidvania-finished-2.mp4]{caption="Boss Encounter Part 1" autoplay="false"}
 
-::video[/res/projects/metroidvania-godot-game/10-metroidvania-finished-3.mp4]{caption="Final version gameplay 3"}
+::video[/res/projects/metroidvania-godot-game/10-metroidvania-finished-3.mp4]{caption="Boss Encounter Part 2" autoplay="false"}
 
 ## Player Movement
 
@@ -960,6 +949,8 @@ func position_player_on_next_level(exit_door: Door, next_level: Level):
 
 - Implement a movement very similar to the `FlyEnemy`, except for the Boss will only move horizontally and try to position on top of the player.
 - Make the Boss fire `EnemyBullets` at the player if on range.
+
+::image[/res/projects/metroidvania-godot-game/0.jpg]{caption="Boss fight in the arena"}
 
 ## Triggers and Door Blocks
 
