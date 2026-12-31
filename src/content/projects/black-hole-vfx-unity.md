@@ -123,7 +123,7 @@ Implemented with Shader Graph, Shuriken Particle System and VFX Graph for the UR
 - Make the **blend** mode **additive**.
 - Set the **color over life** to **fade in** and **out**.
 
-::image[/res/projects/black-hole-vfx-unity/vfx-output-particle-quad.jpg]{caption="Output Particle Quad with additive blend and color over life"}
+::image[/res/projects/black-hole-vfx-unity/vfx-output-particle-quad.jpg]{size="medium" caption="Output Particle Quad with additive blend and color over life"}
 
 - Set the **size over life** for particles in the update particle section.
 
