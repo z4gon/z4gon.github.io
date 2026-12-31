@@ -25,7 +25,7 @@ summary: Standard Surface Shader using alpha:blend to control the transparency.
 
 ## Final Version
 
-::video[/res/projects/cg-transparency-shaders-unity/11.mp4]
+::video[/res/projects/cg-transparency-shaders-unity/11-skybox-reflection-final.mp4]
 
 ## Overview
 
@@ -52,7 +52,7 @@ Written in Cg for the Built-in RP in **Unity 2021.3.10f1**
 
 ### Create a texture with alpha channel
 
-::video[/res/projects/cg-transparency-shaders-unity/1.mp4]
+::video[/res/projects/cg-transparency-shaders-unity/01-create-alpha-texture.mp4]
 
 ### Write the first Pass of the Standard Surface Channel
 
@@ -83,8 +83,8 @@ void surf (Input IN, inout SurfaceOutput o)
 ENDCG
 ```
 
-::video[/res/projects/cg-transparency-shaders-unity/2.mp4]
-::video[/res/projects/cg-transparency-shaders-unity/3.mp4]
+::video[/res/projects/cg-transparency-shaders-unity/02-first-pass-transparent.mp4]
+::video[/res/projects/cg-transparency-shaders-unity/03-first-pass-alpha-fade.mp4]
 
 ### Write a second Pass for the Shadows
 
@@ -101,14 +101,14 @@ CGPROGRAM
 ENDCG
 ```
 
-::video[/res/projects/cg-transparency-shaders-unity/4.mp4]
-::video[/res/projects/cg-transparency-shaders-unity/5.mp4]
+::video[/res/projects/cg-transparency-shaders-unity/04-second-pass-shadows.mp4]
+::video[/res/projects/cg-transparency-shaders-unity/05-second-pass-shadows-alphatest.mp4]
 
 ## Using Unlit Shader
 
 ### Create a mesh
 
-::video[/res/projects/cg-transparency-shaders-unity/6.mp4]
+::video[/res/projects/cg-transparency-shaders-unity/06-create-mesh.mp4]
 
 ### Normal Map and GrabPass
 
@@ -164,8 +164,8 @@ fixed4 frag (v2f i) : SV_Target
 }
 ```
 
-::video[/res/projects/cg-transparency-shaders-unity/7.mp4]
-::video[/res/projects/cg-transparency-shaders-unity/8.mp4]
+::video[/res/projects/cg-transparency-shaders-unity/07-grabpass-refraction.mp4]
+::video[/res/projects/cg-transparency-shaders-unity/08-grabpass-normal-map-distortion.mp4]
 
 ### Sky Box reflection
 
@@ -192,8 +192,8 @@ color = color * grabColor + (reflectionColor * _ReflectionStrength);
 return lerp(grabColor, color * grabColor, _TransparencyStrength);
 ```
 
-::video[/res/projects/cg-transparency-shaders-unity/11.mp4]
-::video[/res/projects/cg-transparency-shaders-unity/10.mp4]
+::video[/res/projects/cg-transparency-shaders-unity/11-skybox-reflection-final.mp4]
+::video[/res/projects/cg-transparency-shaders-unity/10-skybox-reflection.mp4]
 
 ### References
 
