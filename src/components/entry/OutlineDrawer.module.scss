@@ -46,11 +46,11 @@ $outline-expanded-width: 350px;
     list-style: none;
   }
 
-  // indent deeper headings; collapsed state sets the step to zero
+  // indent headings
   .item {
     @for $depth from 2 through 6 {
       &[data-depth='#{$depth}'] {
-        --depth: #{$depth - 1};
+        --depth: #{$depth - 2};
       }
     }
     padding-left: calc(var(--depth, 0) * var(--indent-step));
@@ -108,10 +108,6 @@ $outline-expanded-width: 350px;
   &:focus-within {
     width: $outline-expanded-width;
     --indent-step: 10px;
-
-    .list {
-      padding: 16px 20px;
-    }
 
     .link {
       .linkText {
