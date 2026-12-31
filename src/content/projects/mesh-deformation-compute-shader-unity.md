@@ -22,7 +22,7 @@ summary: Mesh deformation achieved with a compute shader.
 
 ## Final Version
 
-::video[/res/projects/mesh-deformation-compute-shader-unity/1.mp4]{caption="Mesh deformed with the Compute Shader"}
+::video[/res/projects/mesh-deformation-compute-shader-unity/1-final.mp4]{caption="Mesh deformed with the Compute Shader"}
 
 ## Overview
 
