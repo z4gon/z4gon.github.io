@@ -50,7 +50,7 @@ Made with HLSL and ShaderGraph for the URP in **Unity 2021.3.10f1**
 - Using Affinity Photo, create alternative versions of the Albedo and Emission textures for the character.
 
 ::image[/res/projects/character-skin-transition-shader-unity/1.jpg]{caption="Alternative textures in Affinity Photo"}
-::image[/res/projects/character-skin-transition-shader-unity/2.jpg]{caption="Alternative textures in Affinity Photo"}
+::image[/res/projects/character-skin-transition-shader-unity/2.jpg]{caption="Models with the textures in Unity"}
 
 ### Shader Graph
 
@@ -58,7 +58,7 @@ Made with HLSL and ShaderGraph for the URP in **Unity 2021.3.10f1**
 - Connect the **Albedo**, **Emission** and **Normal Map**.
 - Implement a custom function that transitions between the two textures that define the different suits.
 
-::image[/res/projects/character-skin-transition-shader-unity/3.jpg]{caption="Lit Shader Graph"}
+::image[/res/projects/character-skin-transition-shader-unity/3.jpg]{caption="Applied Lit Shader Graph"}
 ::image[/res/projects/character-skin-transition-shader-unity/4.jpg]{caption="Lit Shader Graph"}
 
 #### HLSL Custom Function
@@ -113,9 +113,9 @@ void TransitionTextures_half(
 - This enables a larger range of color intensity.
 - The Bloom Post Processing effect will pick this up and create a Glow effect.
 
-::image[/res/projects/character-skin-transition-shader-unity/7.jpg]{caption="HDR"}
+::image[/res/projects/character-skin-transition-shader-unity/7.jpg]{caption="HDR Bloom"}
 
-::image[/res/projects/character-skin-transition-shader-unity/8.jpg]{caption="HDR"}
+::image[/res/projects/character-skin-transition-shader-unity/8.jpg]{caption="HDR Settings"}
 
 #### Fresnel
 
@@ -190,7 +190,7 @@ public class ThresholdPositionSetter : MonoBehaviour
 }
 ```
 
-::image[/res/projects/character-skin-transition-shader-unity/10.jpg]{caption="C# script"}
+::image[/res/projects/character-skin-transition-shader-unity/10.jpg]{caption="C# script passing Y position"}
 
 ## References
 
