@@ -43,9 +43,9 @@ VFX for the item box from the Mario Kart games, implemented both in Shader Graph
 
 ## Final Version
 
-::image[/res/projects/mario-kart-item-box-vfx/14.gif]{caption="Final version"}
+::image[/res/projects/mario-kart-item-box-vfx/14-final-version.gif]{caption="Final version"}
 
-::video[/res/projects/mario-kart-item-box-vfx/13.mp4]{caption="Final version"}
+::video[/res/projects/mario-kart-item-box-vfx/13-final-version.mp4]{caption="Final version"}
 
 ## Pure HLSL Implemenation
 
@@ -75,7 +75,7 @@ half4 frag(Varyings IN) : SV_Target
 }
 ```
 
-::video[/res/projects/mario-kart-item-box-vfx/7.mp4]{caption="Animated Rainbow Colors in pure HLSL"}
+::video[/res/projects/mario-kart-item-box-vfx/7-hlsl-rainbow-colors.mp4]{caption="Animated Rainbow Colors in pure HLSL"}
 
 ### Fresnel and BlinnPhong in pure HLSL
 
@@ -153,7 +153,7 @@ void ComputeBlinnPhong_half(half3 lightDir, half3 normal, half3 viewDir, out hal
 }
 ```
 
-::video[/res/projects/mario-kart-item-box-vfx/10.mp4]{caption="Fresnel and BlinnPhong in pure HLSL"}
+::video[/res/projects/mario-kart-item-box-vfx/10-hlsl-fresnel-blinn-phong.mp4]{caption="Fresnel and BlinnPhong in pure HLSL"}
 
 ## Shader Graph Implementation
 
@@ -167,13 +167,13 @@ void ComputeBlinnPhong_half(half3 lightDir, half3 normal, half3 viewDir, out hal
 
 #### Graph
 
-::image[/res/projects/mario-kart-item-box-vfx/14-color-graph.png]{caption="Color Graph"}
+::image[/res/projects/mario-kart-item-box-vfx/14-shadergraph-rainbow-colors.png]{caption="Color Graph"}
 
 #### Result
 
-::video[/res/projects/mario-kart-item-box-vfx/5.mp4]{caption="Result"}
+::video[/res/projects/mario-kart-item-box-vfx/5-shadergraph-rainbow-colors.mp4]{caption="Result"}
 
-::video[/res/projects/mario-kart-item-box-vfx/6.mp4]{caption="Result"}
+::video[/res/projects/mario-kart-item-box-vfx/6-shadergraph-rainbow-colors.mp4]{caption="Result"}
 
 ### Fresnel and BlinnPhong in ShaderGraph
 
@@ -215,13 +215,13 @@ void ComputeBlinnPhong_half(half3 lightDir, half3 normal, half3 viewDir, out hal
 
 #### Graph
 
-::image[/res/projects/mario-kart-item-box-vfx/15-fresnel-blinn-phong-graph.png]{caption="Fresnel and BlinnPhong Graph"}
+::image[/res/projects/mario-kart-item-box-vfx/15-shadergraph-fresnel-blinn-phong.png]{caption="Fresnel and BlinnPhong Graph"}
 
 #### Result
 
-::video[/res/projects/mario-kart-item-box-vfx/8.mp4]{caption="Result"}
+::video[/res/projects/mario-kart-item-box-vfx/8-shadergraph-fresnel-blinn-phong.mp4]{caption="Result"}
 
-::video[/res/projects/mario-kart-item-box-vfx/9.mp4]{caption="Result"}
+::video[/res/projects/mario-kart-item-box-vfx/9-shadergraph-fresnel-blinn-phong.mp4]{caption="Result"}
 
 ## Particle System
 
@@ -232,26 +232,26 @@ void ComputeBlinnPhong_half(half3 lightDir, half3 normal, half3 viewDir, out hal
   - Set `Rate Over Time` to zero in the `Emission` section.
     - Create one burst with just one particle.
 
-::video[/res/projects/mario-kart-item-box-vfx/11.mp4]{caption="Particle System"}
+::video[/res/projects/mario-kart-item-box-vfx/11-particle-system.mp4]{caption="Particle System"}
 
 ## Animation
 
 - Create an `Animation Controller` and an idle `Animation`.
 - Modify the curves so that the rotation is smooth and varies over time.
 
-::video[/res/projects/mario-kart-item-box-vfx/12.mp4]{caption="Animation"}
+::video[/res/projects/mario-kart-item-box-vfx/12-animation.mp4]{caption="Animation"}
 
 ## Creating the Textures
 
-::video[/res/projects/mario-kart-item-box-vfx/1.mp4]{caption="Creating the Textures"}
+::video[/res/projects/mario-kart-item-box-vfx/1-creating-textures.mp4]{caption="Creating the Textures"}
 
-::video[/res/projects/mario-kart-item-box-vfx/2.mp4]{caption="Creating the Textures"}
+::video[/res/projects/mario-kart-item-box-vfx/2-creating-textures.mp4]{caption="Creating the Textures"}
 
-::video[/res/projects/mario-kart-item-box-vfx/3.mp4]{caption="Creating the Textures"}
+::video[/res/projects/mario-kart-item-box-vfx/3-creating-textures.mp4]{caption="Creating the Textures"}
 
 ## Creating the Mesh
 
-::video[/res/projects/mario-kart-item-box-vfx/4.mp4]{caption="Creating the Mesh"}
+::video[/res/projects/mario-kart-item-box-vfx/4-creating-mesh.mp4]{caption="Creating the Mesh"}
 
 ## References
 
