@@ -38,8 +38,10 @@ const ALIGN_CLASS: Record<FigureAlign, string> = {
 // Clicking the image link opens the viewer through the delegated click handler
 // in FullscreenImageCarousel (markdown output is static HTML, not an island).
 // ::video[/res/clip.mp4]{size="small" caption="A clip"} is the same with
-// <video src controls muted playsinline>. figcaption when caption or creditUrl
-// is set; the credit link text is always "credit". alt falls back to caption.
+// <video src controls muted playsinline autoplay loop>. Pass autoplay="false"
+// or loop="false" to disable either attribute. figcaption when caption or
+// creditUrl is set; the credit link text is always "credit". alt falls back to
+// caption.
 export default defineMdastPlugin({
   name: 'media-figure',
   leafDirective: (node, ctx) => {
@@ -76,13 +78,22 @@ export default defineMdastPlugin({
     }
 
     const isImage = node.name === 'image'
+    const isAttrFalse = (value: string | null | undefined) =>
+      value?.trim().toLowerCase() === 'false'
     const media: RetagParagraph = {
       type: 'paragraph',
       data: {
         hName: isImage ? 'img' : 'video',
         hProperties: isImage
           ? { src, alt: attrs.alt?.trim() || caption || '' }
-          : { src, controls: true, muted: true, playsInline: true },
+          : {
+              src,
+              controls: true,
+              muted: true,
+              playsInline: true,
+              autoplay: !isAttrFalse(attrs.autoplay),
+              loop: !isAttrFalse(attrs.loop),
+            },
       },
       children: [],
     }
