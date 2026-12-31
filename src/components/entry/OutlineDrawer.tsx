@@ -47,20 +47,35 @@ const OutlineDrawer = ({ headings }: OutlineDrawerProps) => {
   // keep the active outline link in view
   useEffect(() => {
     const list = listRef.current
-    // find the highlighted link inside the list
-    const active = list?.querySelector<HTMLElement>('[aria-current="location"]')
-    if (!list || !active) {
+    if (!list) {
       return
     }
-    // measure the list and link bounds
-    const listRect = list.getBoundingClientRect()
-    const activeRect = active.getBoundingClientRect()
-    // scroll up when the link sits above the list
-    if (activeRect.top < listRect.top) {
-      list.scrollTop -= listRect.top - activeRect.top
-    } else if (activeRect.bottom > listRect.bottom) {
-      // scroll down when the link sits below the list
-      list.scrollTop += activeRect.bottom - listRect.bottom
+    const revealActive = () => {
+      // find the highlighted link inside the list
+      const active = list.querySelector<HTMLElement>(
+        '[aria-current="location"]',
+      )
+      if (!active) {
+        return
+      }
+      // measure the list and link bounds
+      const listRect = list.getBoundingClientRect()
+      const activeRect = active.getBoundingClientRect()
+      // scroll up when the link sits above the list
+      if (activeRect.top < listRect.top) {
+        list.scrollTop -= listRect.top - activeRect.top
+      } else if (activeRect.bottom > listRect.bottom) {
+        // scroll down when the link sits below the list
+        list.scrollTop += activeRect.bottom - listRect.bottom
+      }
+    }
+    revealActive()
+    // rerun after the list expands on hover or focus
+    list.addEventListener('mouseenter', revealActive)
+    list.addEventListener('focusin', revealActive)
+    return () => {
+      list.removeEventListener('mouseenter', revealActive)
+      list.removeEventListener('focusin', revealActive)
     }
   }, [visibleSlug, headings])
 

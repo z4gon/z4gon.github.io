@@ -4,6 +4,8 @@
 $navbar-height: 60px;
 $outline-collapsed-width: 48px;
 $outline-collapsed-padding-x: 12px;
+$link-font-size: 0.85rem;
+$link-line-height: 1.3;
 // Bar spans the collapsed list's inner width.
 $outline-bar-width: $outline-collapsed-width - $outline-collapsed-padding-x * 2;
 $outline-expanded-width: 350px;
@@ -31,7 +33,7 @@ $outline-expanded-width: 350px;
   border-left: none;
   border-radius: 0 10px 10px 0;
 
-  // scrolls independently when too many headings
+  // dont scroll when collapsed
   .list {
     display: flex;
     flex: 1;
@@ -41,18 +43,27 @@ $outline-expanded-width: 350px;
     margin: 0;
     padding: 16px $outline-collapsed-padding-x;
     overflow-x: hidden;
-    overflow-y: auto;
+    overflow-y: hidden;
     overscroll-behavior: contain;
     list-style: none;
   }
 
-  // indent headings
+  // compact rows shrink to fit collapsed bars in the available height
   .item {
     @for $depth from 2 through 6 {
       &[data-depth='#{$depth}'] {
         --depth: #{$depth - 2};
       }
     }
+
+    // allow to fill the vertical space as it changes
+    flex-shrink: 1;
+    height: $link-font-size * $link-line-height;
+    min-height: 0;
+
+    // when too compact, just clip
+    overflow: hidden;
+
     padding-left: calc(var(--depth, 0) * var(--indent-step));
   }
 
@@ -64,8 +75,9 @@ $outline-expanded-width: 350px;
     white-space: nowrap;
     text-overflow: ellipsis;
     color: var(--text-color-dim);
-    font-size: 0.85rem;
-    line-height: 1.3;
+    font-size: $link-font-size;
+    line-height: $link-line-height;
+    height: 100%; // let bar vertically center
     text-decoration: none;
 
     // hide the chars but keep their line height and available to screen readers
@@ -109,7 +121,21 @@ $outline-expanded-width: 350px;
     width: $outline-expanded-width;
     --indent-step: 10px;
 
+    .list {
+      // scrolls independently when expanded with too many headings
+      overflow-y: auto;
+    }
+
+    .item {
+      // dont shrink items when expanded, each line should keep the letter height
+      flex-shrink: 0;
+      height: auto;
+    }
+
     .link {
+      // natural height here too
+      height: auto;
+
       .linkText {
         display: inline;
         clip-path: none;
