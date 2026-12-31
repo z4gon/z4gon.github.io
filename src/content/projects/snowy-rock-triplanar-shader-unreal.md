@@ -43,9 +43,9 @@ Implemented with Triplanar Projection and Normals Orientation in **Unreal Engine
 
 ## Final Version
 
-::image[/res/projects/snowy-rock-triplanar-shader-unreal/24.jpg]{caption="Final result"}
+::image[/res/projects/snowy-rock-triplanar-shader-unreal/24-final-result.jpg]{caption="Final result"}
 
-::video[/res/projects/snowy-rock-triplanar-shader-unreal/1.mp4]{caption="Final result in motion"}
+::video[/res/projects/snowy-rock-triplanar-shader-unreal/1-final-result.mp4]{caption="Final result in motion"}
 
 ## Implementation
 
@@ -54,17 +54,17 @@ Implemented with Triplanar Projection and Normals Orientation in **Unreal Engine
 - Model Meshes in Blender for the Rocks and the Ground.
 - Ensure Normals are pointing to the right direction.
 
-::image[/res/projects/snowy-rock-triplanar-shader-unreal/1.jpg]{caption="Rock meshes modeled in Blender"}
+::image[/res/projects/snowy-rock-triplanar-shader-unreal/1-model-meshes-blender.jpg]{caption="Rock meshes modeled in Blender"}
 
 - Export as FBX and then import into Unreal Engine.
 
-::image[/res/projects/snowy-rock-triplanar-shader-unreal/2.jpg]{caption="Import FBX in Unreal from Blender export"}
+::image[/res/projects/snowy-rock-triplanar-shader-unreal/2-import-fbx-unreal.jpg]{caption="Import FBX in Unreal from Blender export"}
 
 ### Setup Scene
 
 - Set the terrain and the rocks.
 
-::image[/res/projects/snowy-rock-triplanar-shader-unreal/3.jpg]{caption="Rocks and terrain set in the scene"}
+::image[/res/projects/snowy-rock-triplanar-shader-unreal/3-setup-scene.jpg]{caption="Rocks and terrain set in the scene"}
 
 - **Directional Light** to simulate the Sun.
 - **Exponential Height Fog** to replace the default black background.
@@ -72,7 +72,7 @@ Implemented with Triplanar Projection and Normals Orientation in **Unreal Engine
 - **Sky Light** for Ambient Lighting.
 - **Post Processing Volume** to tweak the Auto Exposure.
 
-::image[/res/projects/snowy-rock-triplanar-shader-unreal/25.jpg]{caption="Lighting and atmosphere setup"}
+::image[/res/projects/snowy-rock-triplanar-shader-unreal/25-lighting-and-atmosphere.jpg]{caption="Lighting and atmosphere setup"}
 
 ### Import Textures
 
@@ -82,7 +82,7 @@ Implemented with Triplanar Projection and Normals Orientation in **Unreal Engine
 
 - Implement a basic material using each of the textures for the corresponding property in the shader.
 
-::image[/res/projects/snowy-rock-triplanar-shader-unreal/4.jpg]{caption="Basic rock material"}
+::image[/res/projects/snowy-rock-triplanar-shader-unreal/4-basic-rock-material.jpg]{caption="Basic rock material"}
 
 #### Triplanar Projection Material
 
@@ -90,12 +90,12 @@ Implemented with Triplanar Projection and Normals Orientation in **Unreal Engine
 - Using the Red and Green channels means using the X,Y plane, thus projecting from the Z direction (Up, Down).
 - This projection doesn't depend on object scale, UV maps, or anything.
 
-::image[/res/projects/snowy-rock-triplanar-shader-unreal/5.jpg]{caption="World Position plane projection"}
-::image[/res/projects/snowy-rock-triplanar-shader-unreal/6.jpg]{caption="Triplanar projection from the Z axis"}
+::image[/res/projects/snowy-rock-triplanar-shader-unreal/5-world-position-projection.jpg]{caption="World Position plane projection"}
+::image[/res/projects/snowy-rock-triplanar-shader-unreal/6-projection-z-axis.jpg]{caption="Triplanar projection from the Z axis"}
 
 - Repeating the process for all the 3 dimensions gives us the 3 projections we need.
 
-::image[/res/projects/snowy-rock-triplanar-shader-unreal/7.jpg]{caption="Projections on all three axes"}
+::image[/res/projects/snowy-rock-triplanar-shader-unreal/7-three-axis-projections.jpg]{caption="Projections on all three axes"}
 
 ##### Normal Masking
 
@@ -103,12 +103,12 @@ Implemented with Triplanar Projection and Normals Orientation in **Unreal Engine
 - Getting the absolute value of the Blue coordinate of the Normals, gives us a mask to blend in the Z projection.
 - Using a power function we make the blending band smoother.
 
-::image[/res/projects/snowy-rock-triplanar-shader-unreal/8.jpg]{caption="Normal orientation masking in the Z projection"}
-::image[/res/projects/snowy-rock-triplanar-shader-unreal/9.jpg]{caption="Normal mask with power function"}
+::image[/res/projects/snowy-rock-triplanar-shader-unreal/8-normal-masking-z-projection.jpg]{caption="Normal orientation masking in the Z projection"}
+::image[/res/projects/snowy-rock-triplanar-shader-unreal/9-normal-mask-power-function.jpg]{caption="Normal mask with power function"}
 
 - Multiplying each mask to the corresponding projection, then blending them all together by adding the colors, gives us the triplanar projection.
 
-::image[/res/projects/snowy-rock-triplanar-shader-unreal/10.jpg]{caption="Combined triplanar projection"}
+::image[/res/projects/snowy-rock-triplanar-shader-unreal/10-combined-triplanar-projection.jpg]{caption="Combined triplanar projection"}
 
 ##### TriplanarProjection Material Function
 
@@ -117,16 +117,16 @@ Implemented with Triplanar Projection and Normals Orientation in **Unreal Engine
 - We can then reuse this in other materials.
 - In the main **Triplanar Surface** **Material**, we now use the **Triplanar Projection** **Material Function** for each of the texures.
 
-::image[/res/projects/snowy-rock-triplanar-shader-unreal/11.jpg]{caption="Triplanar Projection material function"}
-::image[/res/projects/snowy-rock-triplanar-shader-unreal/12.jpg]{caption="Triplanar material using the function"}
+::image[/res/projects/snowy-rock-triplanar-shader-unreal/11-triplanar-projection-material-function.jpg]{caption="Triplanar Projection material function"}
+::image[/res/projects/snowy-rock-triplanar-shader-unreal/12-triplanar-material.jpg]{caption="Triplanar material using the function"}
 
 ### Material Instances
 
 - By making instances of a base material, we just change the parametrized textures and values.
 - Make a material instance of the Triplanar Surface Material, to implement the Rock Material Instance.
 
-::image[/res/projects/snowy-rock-triplanar-shader-unreal/13.jpg]{caption="Rock material instance"}
-::image[/res/projects/snowy-rock-triplanar-shader-unreal/14.jpg]{caption="Rock material instance applied"}
+::image[/res/projects/snowy-rock-triplanar-shader-unreal/13-rock-material-instance.jpg]{caption="Rock material instance"}
+::image[/res/projects/snowy-rock-triplanar-shader-unreal/14-rock-material-instance-applied.jpg]{caption="Rock material instance applied"}
 
 ### Snow Material
 
@@ -135,8 +135,8 @@ Implemented with Triplanar Projection and Normals Orientation in **Unreal Engine
 - The **Subsurface **Color represents the subsurface scattering color.
 - **Opacity** will dictate how much subsurface scattering will happen.
 
-::image[/res/projects/snowy-rock-triplanar-shader-unreal/15.jpg]{caption="Snow material with subsurface scattering"}
-::image[/res/projects/snowy-rock-triplanar-shader-unreal/16.jpg]{caption="Subsurface Scattering"}
+::image[/res/projects/snowy-rock-triplanar-shader-unreal/15-snow-material-subsurface.jpg]{caption="Snow material with subsurface scattering"}
+::image[/res/projects/snowy-rock-triplanar-shader-unreal/16-subsurface-scattering.jpg]{caption="Subsurface Scattering"}
 
 ### Snowy Rock Material
 
@@ -144,31 +144,31 @@ Implemented with Triplanar Projection and Normals Orientation in **Unreal Engine
 
 - Implement two **Material Functions** that will output **MakeMaterialAttributes** for both the **Snow** and **Rock** **Materials**.
 
-::image[/res/projects/snowy-rock-triplanar-shader-unreal/17.jpg]{caption="Snow material function"}
-::image[/res/projects/snowy-rock-triplanar-shader-unreal/18.jpg]{caption="Rock material function"}
+::image[/res/projects/snowy-rock-triplanar-shader-unreal/17-snow-material-function.jpg]{caption="Snow material function"}
+::image[/res/projects/snowy-rock-triplanar-shader-unreal/18-rock-material-function.jpg]{caption="Rock material function"}
 
 #### Masking Roughness
 
 - Use a texture to clamp values of 0,1 based on the threshold desired for the amount of snow.
 
-::image[/res/projects/snowy-rock-triplanar-shader-unreal/19.jpg]{caption="Snow mask from texture threshold"}
+::image[/res/projects/snowy-rock-triplanar-shader-unreal/19-snow-mask-texture.jpg]{caption="Snow mask from texture threshold"}
 
 - Mask again, this time using the Blue channel of the vertex normal, to just get the sides that are pointing up in world space.
 
-::image[/res/projects/snowy-rock-triplanar-shader-unreal/20.jpg]{caption="Masking with the Blue channel of the vertex normal"}
+::image[/res/projects/snowy-rock-triplanar-shader-unreal/20-mask-vertex-normal-blue-channel.jpg]{caption="Masking with the Blue channel of the vertex normal"}
 
 - Use a height map to make the transition more natural, following the shapes of the texture.
 
-::image[/res/projects/snowy-rock-triplanar-shader-unreal/21.jpg]{caption="Height lerp on the snow mask"}
+::image[/res/projects/snowy-rock-triplanar-shader-unreal/21-snow-mask-height-lerp.jpg]{caption="Height lerp on the snow mask"}
 
 - Multiply all these masks together to get the final mask used to blend the two **Material Properties**.
 
-::image[/res/projects/snowy-rock-triplanar-shader-unreal/22.jpg]{caption="Final combined snow mask"}
-::image[/res/projects/snowy-rock-triplanar-shader-unreal/23.jpg]{caption="Snowy rock material result"}
+::image[/res/projects/snowy-rock-triplanar-shader-unreal/22-combined-snow-mask.jpg]{caption="Final combined snow mask"}
+::image[/res/projects/snowy-rock-triplanar-shader-unreal/23-snowy-rock-material-result.jpg]{caption="Snowy rock material result"}
 
 - Final result.
 
-::image[/res/projects/snowy-rock-triplanar-shader-unreal/24.jpg]{caption="Final result"}
+::image[/res/projects/snowy-rock-triplanar-shader-unreal/24-final-result.jpg]{caption="Final result"}
 
 ## References
 
