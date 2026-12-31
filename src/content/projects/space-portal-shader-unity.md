@@ -81,21 +81,21 @@ Blend SrcAlpha OneMinusSrcAlpha
 
 Stencil
 {
-    Ref 2
-    Comp Always
-    Pass Replace
+  Ref 2
+  Comp Always
+  Pass Replace
 }
 ```
 
 ```c
 fixed4 frag (Varyings IN) : SV_Target
 {
-    // sample the texture
-    fixed4 col = tex2D(_MainTex, IN.uv);
+  // sample the texture
+  fixed4 col = tex2D(_MainTex, IN.uv);
 
-    if (col.a < 0.1) discard;
+  if (col.a < 0.1) discard;
 
-    return fixed4(0, 0, 0, col.a);
+  return fixed4(0, 0, 0, col.a);
 }
 ```
 
@@ -132,8 +132,8 @@ Blend SrcAlpha One
 
 Stencil
 {
-    Ref 2
-    Comp Equal
+  Ref 2
+  Comp Equal
 }
 ```
 
@@ -145,17 +145,17 @@ Stencil
 ```c
 fixed4 frag (Varyings IN) : SV_Target
 {
-    // offset across y coordinate in uvs to animate the helicoidal tunnel
-    float2 uv = float2(IN.uv.x, IN.uv.y + (_Time.y * _Velocity));
+  // offset across y coordinate in uvs to animate the helicoidal tunnel
+  float2 uv = float2(IN.uv.x, IN.uv.y + (_Time.y * _Velocity));
 
-    // sample the texture
-    fixed4 col = tex2D(_MainTex, uv);
-    col = col * _Color * _Intensity;
+  // sample the texture
+  fixed4 col = tex2D(_MainTex, uv);
+  col = col * _Color * _Intensity;
 
-    // fade out towards the higher UV.y values
-    float alpha = col.a * smoothstep(_FadePosition, _FadePosition + _FadeThickness, IN.uv.y);
+  // fade out towards the higher UV.y values
+  float alpha = col.a * smoothstep(_FadePosition, _FadePosition + _FadeThickness, IN.uv.y);
 
-    return fixed4(col.rgb, alpha);
+  return fixed4(col.rgb, alpha);
 }
 ```
 
@@ -175,8 +175,8 @@ Cull Front
 
 Stencil
 {
-    Ref 2
-    Comp Equal
+  Ref 2
+  Comp Equal
 }
 ```
 
@@ -185,9 +185,9 @@ Stencil
 ```c
 fixed4 frag (Varyings IN) : SV_Target
 {
-    // sample the texture
-    fixed4 col = tex2D(_MainTex, IN.uv + (_Time.y * _Velocity));
-    return col * _Color;
+  // sample the texture
+  fixed4 col = tex2D(_MainTex, IN.uv + (_Time.y * _Velocity));
+  return col * _Color;
 }
 ```
 
@@ -230,8 +230,8 @@ Cull Front
 
 Stencil
 {
-    Ref 2
-    Comp Equal
+  Ref 2
+  Comp Equal
 }
 ```
 
@@ -244,30 +244,30 @@ Stencil
 ```c
 struct Attributes
 {
-    ...
-    fixed4 color        : COLOR;
+  ...
+  fixed4 color        : COLOR;
 };
 
 struct Varyings
 {
-    ...
-    fixed4 color        : COLOR;
+  ...
+  fixed4 color        : COLOR;
 };
 
 
 Varyings vert (Attributes IN)
 {
-    ...
-    OUT.color = IN.color;
-    ...
+  ...
+  OUT.color = IN.color;
+  ...
 }
 
 fixed4 frag (Varyings IN) : SV_Target
 {
-    ...
-    // sample the texture
-    fixed4 texel = tex2D(_MainTex, IN.uv);
-    return texel * IN.color * _Color * _Intensity;
+  ...
+  // sample the texture
+  fixed4 texel = tex2D(_MainTex, IN.uv);
+  return texel * IN.color * _Color * _Intensity;
 }
 ```
 

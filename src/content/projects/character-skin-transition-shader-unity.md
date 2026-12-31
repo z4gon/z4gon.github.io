@@ -72,27 +72,27 @@ Made with HLSL and ShaderGraph for the URP in **Unity 2021.3.10f1**
 
 ```hlsl
 void TransitionTextures_half(
-    in half4 primaryTextureColor,
-    in half4 secondaryTextureColor,
-    in float3 fragmentWorldPosition,
-    in float thresholdWorldPositionY,
-    in float thresholdWidth,
-    in half4 thresholdColor,
-    out half4 outputColor
+  in half4 primaryTextureColor,
+  in half4 secondaryTextureColor,
+  in float3 fragmentWorldPosition,
+  in float thresholdWorldPositionY,
+  in float thresholdWidth,
+  in half4 thresholdColor,
+  out half4 outputColor
 )
 {
-    if(fragmentWorldPosition.y > thresholdWorldPositionY + thresholdWidth)
-    {
-        outputColor = secondaryTextureColor;
-    } else if (
-        thresholdWorldPositionY - thresholdWidth <= fragmentWorldPosition.y &&
-        thresholdWorldPositionY + thresholdWidth >= fragmentWorldPosition.y)
-    {
-        outputColor = thresholdColor;
-    } else
-    {
-        outputColor = primaryTextureColor;
-    }
+  if(fragmentWorldPosition.y > thresholdWorldPositionY + thresholdWidth)
+  {
+    outputColor = secondaryTextureColor;
+  } else if (
+    thresholdWorldPositionY - thresholdWidth <= fragmentWorldPosition.y &&
+    thresholdWorldPositionY + thresholdWidth >= fragmentWorldPosition.y)
+  {
+    outputColor = thresholdColor;
+  } else
+  {
+    outputColor = primaryTextureColor;
+  }
 }
 ```
 
@@ -141,25 +141,25 @@ LOD 100
 ```c
 v2f vert (appdata v)
 {
-    v2f o;
-    o.vertex = UnityObjectToClipPos(v.vertex);
+  v2f o;
+  o.vertex = UnityObjectToClipPos(v.vertex);
 
-    float4 worldPos = mul(unity_ObjectToWorld, v.vertex);
-    o.viewDir = float4(_WorldSpaceCameraPos - worldPos.xyz, 0);
+  float4 worldPos = mul(unity_ObjectToWorld, v.vertex);
+  o.viewDir = float4(_WorldSpaceCameraPos - worldPos.xyz, 0);
 
-    o.worldNormal = UnityObjectToWorldNormal(v.normal);
-    return o;
+  o.worldNormal = UnityObjectToWorldNormal(v.normal);
+  return o;
 }
 
 fixed4 frag (v2f i) : SV_Target
 {
-    // fresnelDot is zero when normal is 90 deg angle from view dir
-    float fresnelDot = dot(i.worldNormal, normalize(i.viewDir));
+  // fresnelDot is zero when normal is 90 deg angle from view dir
+  float fresnelDot = dot(i.worldNormal, normalize(i.viewDir));
 
-    fresnelDot = saturate(fresnelDot); // clamp to 0,1
-    float fresnelPow = pow(1.0f - fresnelDot, _FresnelPower );
+  fresnelDot = saturate(fresnelDot); // clamp to 0,1
+  float fresnelPow = pow(1.0f - fresnelDot, _FresnelPower );
 
-    return fresnelPow * _FresnelColor;
+  return fresnelPow * _FresnelColor;
 }
 ```
 
@@ -173,20 +173,20 @@ fixed4 frag (v2f i) : SV_Target
 [RequireComponent(typeof(SkinnedMeshRenderer))]
 public class ThresholdPositionSetter : MonoBehaviour
 {
-    public Transform ThresholdObject;
-    private Material _material;
+  public Transform ThresholdObject;
+  private Material _material;
 
-    // Start is called before the first frame update
-    void Start()
-    {
-        _material = GetComponent<SkinnedMeshRenderer>().material;
-    }
+  // Start is called before the first frame update
+  void Start()
+  {
+    _material = GetComponent<SkinnedMeshRenderer>().material;
+  }
 
-    // Update is called once per frame
-    void Update()
-    {
-        _material.SetFloat("_ThresholdPositionY", ThresholdObject.transform.position.y);
-    }
+  // Update is called once per frame
+  void Update()
+  {
+    _material.SetFloat("_ThresholdPositionY", ThresholdObject.transform.position.y);
+  }
 }
 ```
 
