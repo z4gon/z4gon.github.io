@@ -26,7 +26,7 @@ summary: Clipping pixels on gemoetry using Perlin Noise.
 
 ::video[/res/projects/cg-clipping-shader/thumbnail.mp4]
 
-::video[/res/projects/cg-clipping-shader/2.mp4]
+::video[/res/projects/cg-clipping-shader/2-final-version.mp4]
 
 ## Overview
 
@@ -71,7 +71,7 @@ With the Cg programming language for the Built-in RP for **Unity 2021.3.10f1**
    }
    ```
 
-   ::video[/res/projects/cg-clipping-shader/3a.mp4]
+   ::video[/res/projects/cg-clipping-shader/3a-perlin-noise.mp4]
 
 1. **Cosine**
 
@@ -88,7 +88,7 @@ With the Cg programming language for the Built-in RP for **Unity 2021.3.10f1**
    }
    ```
 
-   ::video[/res/projects/cg-clipping-shader/3b.mp4]
+   ::video[/res/projects/cg-clipping-shader/3b-cosine-clipping.mp4]
 
 1. **Shadow Casting**
 
