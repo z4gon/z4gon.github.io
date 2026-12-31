@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'preact/hooks'
+import { useEffect, useRef, useState } from 'preact/hooks'
 import type { MarkdownHeading } from 'astro'
 import Link from '../link/Link'
 import classNames from '../../utils/classNames'
@@ -13,12 +13,14 @@ interface OutlineDrawerProps {
 
 const OutlineDrawer = ({ headings }: OutlineDrawerProps) => {
   const [visibleSlug, setVisibleSlug] = useState<string>()
+  const listRef = useRef<HTMLOListElement>(null)
 
+  // track the last heading scrolled past the top offset
   useEffect(() => {
     const updateVisible = () => {
       let current = headings[0]?.slug
 
-      // Last heading that scrolled past that point.
+      // pick the last heading above the threshold
       for (const { slug } of headings) {
         const element = document.getElementById(slug)
         if (!element) {
@@ -42,13 +44,33 @@ const OutlineDrawer = ({ headings }: OutlineDrawerProps) => {
     }
   }, [headings])
 
+  // keep the active outline link in view
+  useEffect(() => {
+    const list = listRef.current
+    // find the highlighted link inside the list
+    const active = list?.querySelector<HTMLElement>('[aria-current="location"]')
+    if (!list || !active) {
+      return
+    }
+    // measure the list and link bounds
+    const listRect = list.getBoundingClientRect()
+    const activeRect = active.getBoundingClientRect()
+    // scroll up when the link sits above the list
+    if (activeRect.top < listRect.top) {
+      list.scrollTop -= listRect.top - activeRect.top
+    } else if (activeRect.bottom > listRect.bottom) {
+      // scroll down when the link sits below the list
+      list.scrollTop += activeRect.bottom - listRect.bottom
+    }
+  }, [visibleSlug, headings])
+
   if (headings.length === 0) {
     return null
   }
 
   return (
     <nav className={styles.outline} aria-label="Table of contents">
-      <ol className={styles.list}>
+      <ol ref={listRef} className={styles.list}>
         {headings.map((heading) => {
           const isActive = heading.slug === visibleSlug
           return (
