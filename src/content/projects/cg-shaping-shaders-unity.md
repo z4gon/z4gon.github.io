@@ -127,7 +127,7 @@ SubShader
 }
 ```
 
-::image[/res/projects/cg-shaping-shaders-unity/shaderlab-properties.png]
+::image[/res/projects/cg-shaping-shaders-unity/shaderlab-properties.png]{size="medium"}
 ::image[/res/projects/cg-shaping-shaders-unity/3-with-exposed-properties-in-shaderlab.gif]
 
 ## Interpolated UVs
