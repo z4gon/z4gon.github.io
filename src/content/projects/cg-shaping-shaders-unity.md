@@ -64,7 +64,7 @@ fixed4 frag (v2f_img i) : SV_Target
 }
 ```
 
-::image[/res/projects/cg-shaping-shaders-unity/1.gif]
+::image[/res/projects/cg-shaping-shaders-unity/1-simple-red-unlit-shader.gif]
 
 ## Color Over Time
 
@@ -90,7 +90,7 @@ fixed4 frag (v2f_img i) : SV_Target
 }
 ```
 
-::image[/res/projects/cg-shaping-shaders-unity/2.gif]
+::image[/res/projects/cg-shaping-shaders-unity/2-color-over-time.gif]
 
 ## With Exposed Properties in ShaderLab
 
@@ -132,7 +132,7 @@ SubShader
 ```
 
 ::image[/res/projects/cg-shaping-shaders-unity/shaderlab-properties.png]
-::image[/res/projects/cg-shaping-shaders-unity/3.gif]
+::image[/res/projects/cg-shaping-shaders-unity/3-with-exposed-properties-in-shaderlab.gif]
 
 ## Interpolated UVs
 
@@ -149,7 +149,7 @@ fixed4 frag (v2f_img i) : SV_Target
 }
 ```
 
-::video[/res/projects/cg-shaping-shaders-unity/4.mp4]
+::video[/res/projects/cg-shaping-shaders-unity/4-interpolated-uvs.mp4]
 
 ## Custom Data from Vertex Shader
 
@@ -197,7 +197,7 @@ fixed4 frag (v2f i) : SV_Target
 }
 ```
 
-::image[/res/projects/cg-shaping-shaders-unity/5.gif]
+::image[/res/projects/cg-shaping-shaders-unity/5-custom-data-from-vertex-shader.gif]
 
 ## Step
 
@@ -217,7 +217,7 @@ fixed4 frag (v2f i) : SV_Target
 }
 ```
 
-::image[/res/projects/cg-shaping-shaders-unity/6.gif]
+::image[/res/projects/cg-shaping-shaders-unity/6-step.gif]
 
 ### Smoothstep
 
@@ -236,7 +236,7 @@ fixed4 frag (v2f i) : SV_Target
 }
 ```
 
-::video[/res/projects/cg-shaping-shaders-unity/6b.mp4]
+::video[/res/projects/cg-shaping-shaders-unity/6b-smoothstep.mp4]
 
 ## Circle
 
@@ -255,7 +255,7 @@ fixed4 frag (v2f i) : SV_Target
 }
 ```
 
-::video[/res/projects/cg-shaping-shaders-unity/7.mp4]
+::video[/res/projects/cg-shaping-shaders-unity/7-circle.mp4]
 
 ## Square
 
@@ -284,11 +284,11 @@ fixed4 frag (v2f i) : SV_Target
 }
 ```
 
-::image[/res/projects/cg-shaping-shaders-unity/8.gif]
+::image[/res/projects/cg-shaping-shaders-unity/8-square.gif]
 
 ### Rectangle
 
-::image[/res/projects/cg-shaping-shaders-unity/8b.gif]
+::image[/res/projects/cg-shaping-shaders-unity/8b-rectangle.gif]
 
 ### Rectangles
 
@@ -303,7 +303,7 @@ fixed4 frag (v2f i) : SV_Target
 }
 ```
 
-::video[/res/projects/cg-shaping-shaders-unity/8c.mp4]
+::video[/res/projects/cg-shaping-shaders-unity/8c-rectangles.mp4]
 
 ## Follow Mouse
 
@@ -336,7 +336,7 @@ fixed4 frag (v2f i) : SV_Target
 }
 ```
 
-::video[/res/projects/cg-shaping-shaders-unity/9.mp4]
+::video[/res/projects/cg-shaping-shaders-unity/9-follow-mouse.mp4]
 
 ## Moving Square
 
@@ -359,7 +359,7 @@ fixed4 frag (v2f i) : SV_Target
 }
 ```
 
-::video[/res/projects/cg-shaping-shaders-unity/10.mp4]
+::video[/res/projects/cg-shaping-shaders-unity/10-moving-square.mp4]
 
 ## Rotating Square
 
@@ -394,7 +394,7 @@ fixed4 frag (v2f i) : SV_Target
 }
 ```
 
-::image[/res/projects/cg-shaping-shaders-unity/11.gif]
+::image[/res/projects/cg-shaping-shaders-unity/11-rotating-square.gif]
 
 ### Square Change Anchor
 
@@ -414,7 +414,7 @@ float rect(float2 position, float2 center, float2 size, float2 anchor = 0)
 
 ```
 
-::video[/res/projects/cg-shaping-shaders-unity/11b.mp4]
+::video[/res/projects/cg-shaping-shaders-unity/11b-square-change-anchor.mp4]
 
 ## Scaling Square
 
@@ -448,7 +448,7 @@ fixed4 frag (v2f i) : SV_Target
 }
 ```
 
-::video[/res/projects/cg-shaping-shaders-unity/12.mp4]
+::video[/res/projects/cg-shaping-shaders-unity/12-scaling-square.mp4]
 
 ## Tiling
 
@@ -480,7 +480,7 @@ fixed4 frag (v2f i) : SV_Target
 }
 ```
 
-::video[/res/projects/cg-shaping-shaders-unity/13.mp4]
+::video[/res/projects/cg-shaping-shaders-unity/13-tiling.mp4]
 
 ## Moved Circle
 
@@ -505,7 +505,7 @@ fixed4 frag (v2f i) : SV_Target
 }
 ```
 
-::video[/res/projects/cg-shaping-shaders-unity/14.mp4]
+::video[/res/projects/cg-shaping-shaders-unity/14-moved-circle.mp4]
 
 ### Soft Circle
 
@@ -544,7 +544,7 @@ fixed4 frag (v2f i) : SV_Target
 }
 ```
 
-::image[/res/projects/cg-shaping-shaders-unity/14b.gif]
+::image[/res/projects/cg-shaping-shaders-unity/14b-soft-circle.gif]
 
 ## Outlined Circle
 
@@ -571,7 +571,7 @@ fixed4 frag (v2f i) : SV_Target
 }
 ```
 
-::video[/res/projects/cg-shaping-shaders-unity/15.mp4]
+::video[/res/projects/cg-shaping-shaders-unity/15-outlined-circle.mp4]
 
 ## Draw Line
 
@@ -606,7 +606,7 @@ fixed4 frag (v2f i) : SV_Target
 }
 ```
 
-::image[/res/projects/cg-shaping-shaders-unity/16.gif]
+::image[/res/projects/cg-shaping-shaders-unity/16-draw-line.gif]
 
 ### Draw Line with UVs
 
@@ -623,7 +623,7 @@ fixed4 frag (v2f i) : SV_Target
 }
 ```
 
-::video[/res/projects/cg-shaping-shaders-unity/16b.mp4]
+::video[/res/projects/cg-shaping-shaders-unity/16b-draw-line-with-uvs.mp4]
 
 ## Draw Sinusoidal
 
@@ -647,7 +647,7 @@ fixed4 frag (v2f i) : SV_Target
 }
 ```
 
-::video[/res/projects/cg-shaping-shaders-unity/17.mp4]
+::video[/res/projects/cg-shaping-shaders-unity/17-draw-sinusoidal.mp4]
 
 ## Sonar Radar
 
@@ -735,11 +735,11 @@ fixed4 frag (v2f i) : SV_Target
 }
 ```
 
-::video[/res/projects/cg-shaping-shaders-unity/20.mp4]
+::video[/res/projects/cg-shaping-shaders-unity/20-sonar-radar.mp4]
 
 ## Polygons
 
-::video[/res/projects/cg-shaping-shaders-unity/19.mp4]
+::video[/res/projects/cg-shaping-shaders-unity/19-polygons.mp4]
 
 ### References
 
