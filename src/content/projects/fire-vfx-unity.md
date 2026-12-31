@@ -48,29 +48,29 @@ Fire, smoke and sparks vfx using VFX Graph in Unity **Unity 2021.3.10f1**
 
 ### Flipbook Animation
 
-::video[/res/projects/fire-vfx-unity/flipbook-animation.mp4]{caption="Flipbook Animation"}
+::video[/res/projects/fire-vfx-unity/flipbook-animation.mp4]
 
 ### Face Camera Plane
 
-::video[/res/projects/fire-vfx-unity/face-camera.mp4]{caption="Face Camera Plane"}
+::video[/res/projects/fire-vfx-unity/face-camera.mp4]
 
 ### Size over Life, Wind and Drag Forces
 
-::video[/res/projects/fire-vfx-unity/size-over-life-wind-and-drag-forces.mp4]{caption="Size over Life, Wind and Drag Forces"}
+::video[/res/projects/fire-vfx-unity/size-over-life-wind-and-drag-forces.mp4]
 
 ### Color Multiply and Color over Life
 
-::video[/res/projects/fire-vfx-unity/color.mp4]{caption="Color Multiply and Color over Life"}
+::video[/res/projects/fire-vfx-unity/color.mp4]
 
 ### Normal Maps
 
 #### Without Normal Maps
 
-::video[/res/projects/fire-vfx-unity/no-normals.mp4]{caption="Without Normal Maps"}
+::video[/res/projects/fire-vfx-unity/no-normals.mp4]
 
 #### With Normal Maps
 
-::video[/res/projects/fire-vfx-unity/with-normals.mp4]{caption="With Normal Maps"}
+::video[/res/projects/fire-vfx-unity/with-normals.mp4]
 
 #### Fire/Smoke VFX Graph
 
@@ -84,11 +84,11 @@ Fire, smoke and sparks vfx using VFX Graph in Unity **Unity 2021.3.10f1**
 
 ### Lighting
 
-::video[/res/projects/fire-vfx-unity/lighting.mp4]{caption="Lighting"}
+::video[/res/projects/fire-vfx-unity/lighting.mp4]
 
 ### Sparks
 
-::video[/res/projects/fire-vfx-unity/sparks.mp4]{caption="Sparks"}
+::video[/res/projects/fire-vfx-unity/sparks.mp4]
 
 #### Sparks VFX Graph
 
