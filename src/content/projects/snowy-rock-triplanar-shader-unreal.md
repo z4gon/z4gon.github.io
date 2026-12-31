@@ -58,7 +58,7 @@ Implemented with Triplanar Projection and Normals Orientation in **Unreal Engine
 
 - Export as FBX and then import into Unreal Engine.
 
-::image[/res/projects/snowy-rock-triplanar-shader-unreal/2.jpg]{caption="FBX export from Blender"}
+::image[/res/projects/snowy-rock-triplanar-shader-unreal/2.jpg]{caption="Import FBX in Unreal from Blender export"}
 
 ### Setup Scene
 
@@ -136,7 +136,7 @@ Implemented with Triplanar Projection and Normals Orientation in **Unreal Engine
 - **Opacity** will dictate how much subsurface scattering will happen.
 
 ::image[/res/projects/snowy-rock-triplanar-shader-unreal/15.jpg]{caption="Snow material with subsurface scattering"}
-::image[/res/projects/snowy-rock-triplanar-shader-unreal/16.jpg]{caption="Snow material properties"}
+::image[/res/projects/snowy-rock-triplanar-shader-unreal/16.jpg]{caption="Subsurface Scattering"}
 
 ### Snowy Rock Material
 
@@ -144,8 +144,8 @@ Implemented with Triplanar Projection and Normals Orientation in **Unreal Engine
 
 - Implement two **Material Functions** that will output **MakeMaterialAttributes** for both the **Snow** and **Rock** **Materials**.
 
-::image[/res/projects/snowy-rock-triplanar-shader-unreal/17.jpg]{caption="Rock material function"}
-::image[/res/projects/snowy-rock-triplanar-shader-unreal/18.jpg]{caption="Snow material function"}
+::image[/res/projects/snowy-rock-triplanar-shader-unreal/17.jpg]{caption="Snow material function"}
+::image[/res/projects/snowy-rock-triplanar-shader-unreal/18.jpg]{caption="Rock material function"}
 
 #### Masking Roughness
 
