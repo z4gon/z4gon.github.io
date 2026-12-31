@@ -43,11 +43,6 @@ summary: Standard Surface Shader using alpha:blend to control the transparency.
 
 Written in Cg for the Built-in RP in **Unity 2021.3.10f1**
 
-## Shaders
-
-- [Using Standard Surface Shader](#using-standard-surface-shader)
-- [Using Unlit Shader](#using-unlit-shader)
-
 ## Using Standard Surface Shader
 
 ### Create a texture with alpha channel
