@@ -21,9 +21,9 @@ summary: 'In Built-in RP using Surface Shader and the Hull/Domain/Geometry shade
 
 ## Final Version
 
-::image[/res/projects/tessellation-unity/4.gif]
+::image[/res/projects/tessellation-unity/4-hdrp-lit-tessellation.gif]
 
-::image[/res/projects/tessellation-unity/5.gif]
+::image[/res/projects/tessellation-unity/5-hdrp-lit-tessellation.gif]
 
 ## Overview
 
@@ -53,9 +53,9 @@ summary: 'In Built-in RP using Surface Shader and the Hull/Domain/Geometry shade
 1. Create a low poly mesh in blender.
 1. Ensure the UV map is setup correctly.
 
-::video[/res/projects/tessellation-unity/1.mp4]
+::video[/res/projects/tessellation-unity/1-low-poly-mesh.mp4]
 
-::image[/res/projects/tessellation-unity/2.gif]
+::image[/res/projects/tessellation-unity/2-uv-map.gif]
 
 ### Surface Shader
 
@@ -92,7 +92,7 @@ void surf (Input IN, inout SurfaceOutputStandard o)
 ENDCG
 ```
 
-::image[/res/projects/tessellation-unity/3.gif]
+::image[/res/projects/tessellation-unity/3-surface-shader.gif]
 
 ### Tessellation
 
