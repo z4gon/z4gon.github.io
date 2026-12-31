@@ -21,7 +21,7 @@ summary: Implement a dynamic window (x-Ray) effect using stencil buffer.
 
 ## Final Version
 
-::video[/res/projects/cg-stencil-buffer-unity/1.mp4]{caption="X-Ray effect using the Stencil Buffer"}
+::video[/res/projects/cg-stencil-buffer-unity/x-ray-effect.mp4]{caption="X-Ray effect using the Stencil Buffer"}
 
 ## Overview
 
@@ -55,7 +55,7 @@ Stencil {
 }
 ```
 
-::image[/res/projects/cg-stencil-buffer-unity/1.png]
+::image[/res/projects/cg-stencil-buffer-unity/x-ray-window.png]
 
 ### See Through Cube
 
@@ -85,8 +85,6 @@ Pass
   ENDCG
 }
 ```
-
-::video[/res/projects/cg-stencil-buffer-unity/1.mp4]
 
 ## References
 
