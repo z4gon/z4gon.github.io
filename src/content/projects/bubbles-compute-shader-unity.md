@@ -22,7 +22,7 @@ summary: 2D pixelated bubbles simulated with a Compute Shader.
 
 ## Final Version
 
-::video[/res/projects/bubbles-compute-shader-unity/10.mp4]{caption="Bubbles simulated with the Compute Shader"}
+::video[/res/projects/bubbles-compute-shader-unity/10-final.mp4]{caption="Bubbles simulated with the Compute Shader"}
 
 ## Overview
 
@@ -136,7 +136,7 @@ _renderer.material.SetTexture("_MainTex", _renderTexture);
 computeShader.Dispatch(_kernelIndex, x, y, 1);
 ```
 
-::video[/res/projects/bubbles-compute-shader-unity/1.mp4]
+::video[/res/projects/bubbles-compute-shader-unity/1-dispatch.mp4]
 
 ## Multiple Kernels
 
@@ -161,7 +161,7 @@ void SolidYellow (uint3 id : SV_DispatchThreadID)
 }
 ```
 
-::video[/res/projects/bubbles-compute-shader-unity/2.mp4]
+::video[/res/projects/bubbles-compute-shader-unity/2-multiple-kernels.mp4]
 
 ## Using Group ID and Thread ID
 
@@ -190,7 +190,7 @@ void SplitScreen (uint3 id : SV_DispatchThreadID)
 }
 ```
 
-::video[/res/projects/bubbles-compute-shader-unity/3.mp4]
+::video[/res/projects/bubbles-compute-shader-unity/3-quadrants.mp4]
 
 ### Circle
 
@@ -210,7 +210,7 @@ void Circle (uint3 id : SV_DispatchThreadID)
 }
 ```
 
-::image[/res/projects/bubbles-compute-shader-unity/4.png]
+::image[/res/projects/bubbles-compute-shader-unity/4-circle.png]
 
 ### Square
 
@@ -234,7 +234,7 @@ void Square (uint3 id : SV_DispatchThreadID)
 }
 ```
 
-::image[/res/projects/bubbles-compute-shader-unity/5.png]
+::image[/res/projects/bubbles-compute-shader-unity/5-square.png]
 
 ## Passing values to the Compute Shader
 
@@ -268,9 +268,9 @@ float3 CirclePositionAndRadius;
 float4 RectPositionAndSize;
 ```
 
-::image[/res/projects/bubbles-compute-shader-unity/6.png]
+::image[/res/projects/bubbles-compute-shader-unity/6-square-inspector.png]
 
-::image[/res/projects/bubbles-compute-shader-unity/7.png]
+::image[/res/projects/bubbles-compute-shader-unity/7-circle-inspector.png]
 
 ## Bubbles
 
@@ -327,7 +327,7 @@ void drawCircle(uint2 center, uint radius, float4 color, RWTexture2D<float4> out
 }
 ```
 
-::image[/res/projects/bubbles-compute-shader-unity/8.png]
+::image[/res/projects/bubbles-compute-shader-unity/8-bresenham-circle.png]
 
 ### Share Texture between Kernels
 
@@ -380,7 +380,7 @@ void RandomBubbles (uint3 id : SV_DispatchThreadID)
 computeShader.SetFloat("Time", Time.time);
 ```
 
-::video[/res/projects/bubbles-compute-shader-unity/9.mp4]
+::video[/res/projects/bubbles-compute-shader-unity/9-random-bubbles.mp4]
 
 ## ComputeBuffer and StructuredBuffer
 
