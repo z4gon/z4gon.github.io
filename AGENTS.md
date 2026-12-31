@@ -15,6 +15,7 @@
 - Use the `Link` component (`src/components/Link`) instead of raw `<a>` elements in Preact components.
 - Never hardcode site data (URLs, identity, strings) in components; source it from `src/config.ts`, Astro config, or collection data.
 - Always prefer one main default export per file; use named exports only for secondary items.
+- Write comments in lowercase with no trailing period.
 - Type Preact functional components like this: `const Foo = ({ bar }: FooProps) => ...` — annotate the props parameter, don't annotate the const.
 - Trust deprecation messages literally: try importing the suggested replacement from the package namespace (e.g. `import type { HTMLAttributes } from "preact"`) before assuming it doesn't exist.
 - Keep SCSS nested to mirror the corresponding HTML structure.
