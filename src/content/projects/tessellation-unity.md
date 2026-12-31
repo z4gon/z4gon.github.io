@@ -19,12 +19,6 @@ author: z4gon
 summary: 'In Built-in RP using Surface Shader and the Hull/Domain/Geometry shader stages, using the #pragma directive for tessellation.'
 ---
 
-## Final Version
-
-::image[/res/projects/tessellation-unity/4-hdrp-lit-tessellation.gif]
-
-::image[/res/projects/tessellation-unity/5-hdrp-lit-tessellation.gif]
-
 ## Overview
 
 - In Built-in RP using Surface Shader and the Hull/Domain/Geometry shader stages, using the #pragma directive for tessellation.
@@ -37,6 +31,10 @@ summary: 'In Built-in RP using Surface Shader and the Hull/Domain/Geometry shade
 
 1. Configure the project for using HDRP, see [migration steps](https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@7.1/manual/Upgrading-To-HDRP.html) from Built-in RP here.
 1. Create a Material and set it to use the `HDRP/LitTessellation` shader.
+
+::image[/res/projects/tessellation-unity/4-hdrp-lit-tessellation.gif]
+
+::image[/res/projects/tessellation-unity/5-hdrp-lit-tessellation.gif]
 
 ## Implementation explained for Built-in RP
 
