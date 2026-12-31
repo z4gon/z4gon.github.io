@@ -115,7 +115,7 @@ void TransitionTextures_half(
 
 ::image[/res/projects/character-skin-transition-shader-unity/7-hdr-color-intensity.jpg]{caption="HDR Bloom"}
 
-::image[/res/projects/character-skin-transition-shader-unity/8-hdr-urp-asset.jpg]{caption="HDR Settings"}
+::image[/res/projects/character-skin-transition-shader-unity/8-hdr-urp-asset.jpg]{size="medium" caption="HDR Settings"}
 
 #### Fresnel
 
