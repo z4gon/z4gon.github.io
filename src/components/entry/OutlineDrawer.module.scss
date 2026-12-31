@@ -3,23 +3,55 @@
 // Matches NavBar's min-height.
 $navbar-height: 60px;
 $handle-width: 22px;
-// 16px icon + 8px gap + 7px chevron + 24px padding + 1px border.
-$outline-collapsed-width: 56px;
+$outline-collapsed-width: 64px;
 
-// Used when collapsed, including the default CSS state before JS runs (no flash).
-@mixin collapsedToggle {
-  position: static;
-  transform: none;
-  width: auto;
-  height: auto;
-  padding: 8px 12px;
-  border: none;
-  border-radius: inherit;
-  background: none;
-  gap: 8px;
+// Used when collapsed, including the default CSS state before JS runs (no
+// flash). Reuses the expanded list as a vertical stack of bars.
+@mixin collapsedState {
+  --indent-step: 0px;
 
-  .listIcon {
-    display: block;
+  width: $outline-collapsed-width;
+  flex-direction: row-reverse;
+  align-items: stretch;
+
+  .list {
+    padding: 16px 8px;
+  }
+
+  .link {
+    position: relative;
+    overflow: hidden;
+    white-space: nowrap;
+
+    .linkText {
+      // Visually hide the text; keep it in flow for height, and readable.
+      display: inline-block;
+      vertical-align: top;
+      clip-path: inset(50%);
+    }
+
+    // draw the bars
+    &::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      border-radius: 2px;
+      background-color: currentColor;
+      transform: translateY(-50%);
+    }
+  }
+
+  .toggle {
+    position: static;
+    flex-shrink: 0;
+    height: auto;
+    border: none;
+    border-radius: 0;
+    background: none;
+    transform: none;
   }
 
   .chevron {
@@ -75,13 +107,6 @@ $outline-collapsed-width: 56px;
     }
   }
 
-  .listIcon {
-    display: none;
-    flex-shrink: 0;
-    width: 16px;
-    height: 16px;
-  }
-
   .chevron {
     flex-shrink: 0;
     width: 7px;
@@ -109,9 +134,10 @@ $outline-collapsed-width: 56px;
     // Indent 10px per heading level (h1 = 0).
     @for $depth from 2 through 6 {
       &[data-depth='#{$depth}'] {
-        padding-left: ($depth - 1) * 10px;
+        --depth: #{$depth - 1};
       }
     }
+    padding-left: calc(var(--depth, 0) * var(--indent-step, 10px));
   }
 
   .link {
@@ -138,29 +164,13 @@ $outline-collapsed-width: 56px;
   }
 
   &[data-collapsed='true'] {
-    width: $outline-collapsed-width;
-
-    .list {
-      display: none;
-    }
-
-    .toggle {
-      @include collapsedToggle;
-    }
+    @include collapsedState;
   }
 
   // Default to collapsed before JS runs, so there's no flash.
   @include breakpoints.below-desktop {
     &:not([data-collapsed='false']) {
-      width: $outline-collapsed-width;
-
-      .list {
-        display: none;
-      }
-
-      .toggle {
-        @include collapsedToggle;
-      }
+      @include collapsedState;
     }
   }
 

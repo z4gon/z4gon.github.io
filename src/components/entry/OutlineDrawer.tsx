@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'preact/hooks'
 import type { MarkdownHeading } from 'astro'
-import ListIcon from '../icons/ListIcon'
 import Link from '../link/Link'
 import classNames from '../../utils/classNames'
 import { isDesktop } from '../../utils/responsive'
@@ -81,7 +80,6 @@ const OutlineDrawer = ({ headings }: OutlineDrawerProps) => {
         aria-expanded={!isCollapsed}
         aria-controls={OUTLINE_LIST_ID}
       >
-        <ListIcon className={styles.listIcon} />
         <span className={styles.chevron} aria-hidden="true" />
       </button>
       <ol id={OUTLINE_LIST_ID} className={styles.list}>
@@ -98,7 +96,7 @@ const OutlineDrawer = ({ headings }: OutlineDrawerProps) => {
                 className={classNames(styles.link, isActive && styles.active)}
                 aria-current={isActive ? 'location' : undefined}
               >
-                {heading.text}
+                <span className={styles.linkText}>{heading.text}</span>
               </Link>
             </li>
           )
