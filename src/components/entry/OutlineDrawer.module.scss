@@ -1,3 +1,5 @@
+@use '../../styles/breakpoints' as breakpoints;
+
 // Matches NavBar's min-height.
 $navbar-height: 60px;
 $outline-collapsed-width: 48px;
@@ -114,5 +116,9 @@ $outline-expanded-width: 350px;
         content: none;
       }
     }
+  }
+
+  @include breakpoints.mobile {
+    display: none;
   }
 }
