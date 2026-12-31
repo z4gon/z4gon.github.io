@@ -74,11 +74,13 @@ Fire, smoke and sparks vfx using VFX Graph in Unity **Unity 2021.3.10f1**
 
 #### Fire/Smoke VFX Graph
 
-::image[/res/projects/fire-vfx-unity/graphs/fire-smoke-spawn-initialize.png]{caption="Spawn and Initialize"}
+::image[/res/projects/fire-vfx-unity/graphs/fire-smoke-spawn-initialize.png]{size="medium" align="left" caption="Spawn and Initialize"}
 
-::image[/res/projects/fire-vfx-unity/graphs/fire-smoke-update.png]{caption="Update"}
+::image[/res/projects/fire-vfx-unity/graphs/fire-smoke-update.png]{size="medium" align="right" caption="Update"}
 
-::image[/res/projects/fire-vfx-unity/graphs/fire-smoke-output.png]{caption="Output"}
+::clear
+
+::image[/res/projects/fire-vfx-unity/graphs/fire-smoke-output.png]{size="medium" caption="Output"}
 
 ### Lighting
 
@@ -90,11 +92,13 @@ Fire, smoke and sparks vfx using VFX Graph in Unity **Unity 2021.3.10f1**
 
 #### Sparks VFX Graph
 
-::image[/res/projects/fire-vfx-unity/graphs/sparks-spawn-initialize.png]{caption="Spawn and Initialize"}
+::image[/res/projects/fire-vfx-unity/graphs/sparks-spawn-initialize.png]{size="medium" align="left" caption="Spawn and Initialize"}
 
-::image[/res/projects/fire-vfx-unity/graphs/sparks-update.png]{caption="Update"}
+::image[/res/projects/fire-vfx-unity/graphs/sparks-update.png]{size="medium" align="right" caption="Update"}
 
-::image[/res/projects/fire-vfx-unity/graphs/sparks-output.png]{caption="Output"}
+::clear
+
+::image[/res/projects/fire-vfx-unity/graphs/sparks-output.png]{size="medium" caption="Output"}
 
 ## Implementation explained
 
