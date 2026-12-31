@@ -332,8 +332,8 @@ func update_animations(input_vector: Vector2, wall_collision_sign: int):
   - Define the `Bitmask` to tell the Autotile how to piece together the tiles.
   - Define the `Collision` to tell the Autotile where to put colliders.
 
-::image[/res/projects/metroidvania-godot-game/1.jpg]{caption="TileSet region and autotile configuration"}
-::image[/res/projects/metroidvania-godot-game/2.jpg]{caption="TileSet bitmask and collision setup"}
+::image[/res/projects/metroidvania-godot-game/1-tileset-region-autotile.jpg]{caption="TileSet region and autotile configuration"}
+::image[/res/projects/metroidvania-godot-game/2-tileset-bitmask-collision.jpg]{caption="TileSet bitmask and collision setup"}
 
 ## Slope Tiles
 
@@ -343,8 +343,8 @@ func update_animations(input_vector: Vector2, wall_collision_sign: int):
   - To fix the awkward connections, disable `Autotile` and place individual tiles from the main `Autotile`
   - You can `Flip Horizontally` to achieve creative solutions, remember to always `Clear Transform` to not mess the autotile.
 
-::image[/res/projects/metroidvania-godot-game/3.jpg]{caption="Slope tile collisions"}
-::image[/res/projects/metroidvania-godot-game/4.jpg]{caption="Slope tiles placed in the world"}
+::image[/res/projects/metroidvania-godot-game/3-slope-tile-collisions.jpg]{caption="Slope tile collisions"}
+::image[/res/projects/metroidvania-godot-game/4-slope-tiles-placed.jpg]{caption="Slope tiles placed in the world"}
 
 ## Dust VFX (Scene Inheritance)
 
@@ -939,7 +939,7 @@ func position_player_on_next_level(exit_door: Door, next_level: Level):
 - Create `Custom` `Bones` across the legs, make sure to add an extra `Position2D` at the end of each leg.
 - Make `IK Chains` to be able to control the legs by their `Position2D` at the ends.
 
-::image[/res/projects/metroidvania-godot-game/5.jpg]{caption="Boss enemy rigging with bones and IK chains"}
+::image[/res/projects/metroidvania-godot-game/5-boss-enemy-rigging.jpg]{caption="Boss enemy rigging with bones and IK chains"}
 
 ## Boss Enemy Animation
 
@@ -950,7 +950,7 @@ func position_player_on_next_level(exit_door: Door, next_level: Level):
 - Implement a movement very similar to the `FlyEnemy`, except for the Boss will only move horizontally and try to position on top of the player.
 - Make the Boss fire `EnemyBullets` at the player if on range.
 
-::image[/res/projects/metroidvania-godot-game/0.jpg]{caption="Boss fight in the arena"}
+::image[/res/projects/metroidvania-godot-game/0-boss-fight.jpg]{caption="Boss fight in the arena"}
 
 ## Triggers and Door Blocks
 
